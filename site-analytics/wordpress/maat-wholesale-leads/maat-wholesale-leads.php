@@ -776,6 +776,9 @@ function maat_wl_b24_retry_pending() {
         if (!is_array($lead) || ($lead['bitrix']['status'] ?? '') !== 'pending') {
             continue;
         }
+        if (($lead['bitrix']['error'] ?? '') === 'Нет ключа доступа Битрикс24') {
+            continue;
+        }
         $before = wp_json_encode($lead['bitrix']);
         maat_wl_b24_push($leads[$index]);
         if (wp_json_encode($leads[$index]['bitrix'] ?? null) !== $before) {
@@ -1232,44 +1235,54 @@ function maat_wl_admin_page() {
     $b24_notice = '';
     if (isset($_POST['maat_b24_save']) && check_admin_referer('maat_b24_settings')) {
         $posted = trim((string) wp_unslash($_POST['maat_b24_webhook'] ?? ''));
-        if ($posted !== '') {
+        if ($posted === '') {
+            $b24_notice = maat_wl_b24_webhook() === '' ? 'Нет ключа доступа Битрикс24' : 'Ключ уже сохранён. Очередь не отправлялась.';
+        } else {
             $clean = esc_url_raw($posted);
             if ($clean === '' || stripos($clean, 'https://') !== 0) {
                 $b24_notice = 'Ключ должен быть https-адресом входящего вебхука.';
             } else {
                 update_option(MAAT_B24_WEBHOOK, trailingslashit($clean), false);
                 delete_option(MAAT_B24_SOURCE);
-                $b24_notice = 'Ключ сохранён на сервере.';
+                $b24_notice = 'Ключ сохранён на сервере. Очередь не отправлялась.';
             }
         }
-        if ($b24_notice === '' || $b24_notice === 'Ключ сохранён на сервере.') {
-            if (maat_wl_b24_webhook() === '') {
-                $b24_notice = 'Нет ключа доступа Битрикс24';
-            } else {
-                maat_wl_b24_retry_now();
-                if ($b24_notice === '') {
-                    $b24_notice = 'Повторная отправка выполнена.';
-                }
-            }
+    }
+    if (isset($_POST['maat_b24_retry']) && check_admin_referer('maat_b24_retry')) {
+        if (maat_wl_b24_webhook() === '') {
+            $b24_notice = 'Нет ключа доступа Битрикс24';
+        } else {
+            maat_wl_b24_retry_now();
+            $b24_notice = 'Повторная отправка очереди выполнена.';
         }
     }
     $b24_saved = maat_wl_b24_webhook() !== '';
     $pending = 0;
+    $failed = 0;
     foreach (maat_wl_read() as $stored_lead) {
-        if (is_array($stored_lead) && ($stored_lead['bitrix']['status'] ?? '') === 'pending') {
+        if (!is_array($stored_lead) || strpos((string) ($stored_lead['externalId'] ?? ''), 'fluentform:3:') !== 0) {
+            continue;
+        }
+        $b24_status = $stored_lead['bitrix']['status'] ?? '';
+        if ($b24_status === 'pending') {
             $pending++;
+        } elseif ($b24_status === 'error') {
+            $failed++;
         }
     }
     echo '<h2>Битрикс24</h2>';
     if ($b24_notice !== '') {
         echo '<div class="notice notice-info"><p>' . esc_html($b24_notice) . '</p></div>';
     }
-    echo '<p>Входящий вебхук хранится только на сервере и не попадает в заявку, письмо и репозиторий.</p>';
+    echo '<p>Входящий вебхук хранится только на сервере и не попадает в заявку, письмо и репозиторий. Сохранение ключа не отправляет очередь.</p>';
     echo '<form method="post">';
     wp_nonce_field('maat_b24_settings');
     echo '<p><label>Входящий вебхук CRM<br><input type="password" name="maat_b24_webhook" value="" autocomplete="off" class="regular-text" placeholder="' . esc_attr($b24_saved ? 'Ключ уже сохранён' : 'https://портал.bitrix24.ru/rest/1/код/') . '"></label></p>';
-    echo '<p>' . ($b24_saved ? 'Ключ сохранён.' : 'Ключ не задан.') . ' Ожидают отправки: ' . (int) $pending . '.</p>';
-    echo '<p><button class="button button-primary" name="maat_b24_save" value="1">Сохранить ключ и повторить отправку</button></p></form></div>';
+    echo '<p><button class="button button-primary" name="maat_b24_save" value="1">Сохранить ключ</button></p></form>';
+    echo '<form method="post">';
+    wp_nonce_field('maat_b24_retry');
+    echo '<p>' . ($b24_saved ? 'Ключ сохранён.' : 'Ключ не задан.') . ' Ожидают отправки: ' . (int) $pending . '. Ошибки: ' . (int) $failed . '.</p>';
+    echo '<p><button class="button" name="maat_b24_retry" value="1">Повторить отправку очереди</button></p></form></div>';
 }
 
 function maat_wl_master_chat() {
