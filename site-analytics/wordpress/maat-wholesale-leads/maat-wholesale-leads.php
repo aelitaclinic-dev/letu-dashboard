@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MAAT Wholesale Leads
  * Description: Рабочие оптовые заявки после входа, приём формы № 3, уведомление в MAX и передача новой заявки в Битрикс24. На сайте этот файл подключён сниппетом, второй раз плагин включать не нужно.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: MA Distribution
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -808,6 +808,188 @@ function maat_wl_b24_retry_now() {
     maat_wl_write($leads);
 }
 
+function maat_wl_b24_status_map($entity) {
+    $data = maat_wl_b24_call('crm.status.list', array(
+        'filter' => array('ENTITY_ID' => $entity),
+        'order' => array('SORT' => 'ASC'),
+    ));
+    if (is_wp_error($data)) {
+        return $data;
+    }
+    $map = array();
+    $rows = isset($data['result']) && is_array($data['result']) ? $data['result'] : array();
+    foreach ($rows as $row) {
+        if (!is_array($row) || ($row['STATUS_ID'] ?? '') === '') {
+            continue;
+        }
+        $map[(string) $row['STATUS_ID']] = array(
+            'name' => (string) ($row['NAME'] ?? $row['STATUS_ID']),
+            'sort' => (int) ($row['SORT'] ?? 0),
+        );
+    }
+    return $map;
+}
+
+function maat_wl_b24_funnel_deals() {
+    $deals = array();
+    $start = 0;
+    for ($page = 0; $page < 40; $page++) {
+        $data = maat_wl_b24_call('crm.deal.list', array(
+            'filter' => array('CATEGORY_ID' => 2),
+            'select' => array('ID', 'STAGE_ID', 'SOURCE_ID', 'CONTACT_ID'),
+            'order' => array('ID' => 'ASC'),
+            'start' => $start,
+        ));
+        if (is_wp_error($data)) {
+            return $data;
+        }
+        $rows = isset($data['result']) && is_array($data['result']) ? $data['result'] : array();
+        foreach ($rows as $row) {
+            if (is_array($row)) {
+                $deals[] = $row;
+            }
+        }
+        if (!isset($data['next'])) {
+            return array('deals' => $deals, 'truncated' => false);
+        }
+        $start = (int) $data['next'];
+    }
+    return array('deals' => $deals, 'truncated' => true);
+}
+
+function maat_wl_b24_funnel_summary() {
+    if (maat_wl_b24_webhook() === '') {
+        return new WP_Error('maat_b24_key', 'Нет ключа доступа Битрикс24', array('status' => 503));
+    }
+    $categories = maat_wl_b24_call('crm.dealcategory.list', array());
+    if (is_wp_error($categories)) {
+        return $categories;
+    }
+    $funnel_name = '';
+    $funnel_names = array('0' => 'Общая воронка');
+    $rows = isset($categories['result']) && is_array($categories['result']) ? $categories['result'] : array();
+    foreach ($rows as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+        $funnel_names[(string) ($row['ID'] ?? '')] = (string) ($row['NAME'] ?? '');
+    }
+    $funnel_name = $funnel_names['2'] ?? '';
+    if ($funnel_name === '') {
+        return new WP_Error('maat_b24_funnel', 'Воронка ID 2 не найдена', array('status' => 502));
+    }
+    $stages = maat_wl_b24_status_map('DEAL_STAGE_2');
+    if (is_wp_error($stages)) {
+        return $stages;
+    }
+    $sources = maat_wl_b24_status_map('SOURCE');
+    if (is_wp_error($sources)) {
+        return $sources;
+    }
+    $loaded = maat_wl_b24_funnel_deals();
+    if (is_wp_error($loaded)) {
+        return $loaded;
+    }
+    $stage_counts = array();
+    foreach ($stages as $id => $stage) {
+        $stage_counts[$id] = 0;
+    }
+    $source_counts = array();
+    $total = 0;
+    $test_seen = false;
+    foreach ($loaded['deals'] as $deal) {
+        if ((int) ($deal['ID'] ?? 0) === 2) {
+            $test_seen = true;
+            continue;
+        }
+        $total++;
+        $stage_id = (string) ($deal['STAGE_ID'] ?? '');
+        if (!isset($stage_counts[$stage_id])) {
+            $stage_counts[$stage_id] = 0;
+        }
+        $stage_counts[$stage_id]++;
+        $source_id = (string) ($deal['SOURCE_ID'] ?? '');
+        if (!isset($source_counts[$source_id])) {
+            $source_counts[$source_id] = 0;
+        }
+        $source_counts[$source_id]++;
+    }
+    $stage_rows = array();
+    foreach ($stage_counts as $id => $count) {
+        $stage_rows[] = array(
+            'id' => (string) $id,
+            'name' => isset($stages[$id]['name']) ? $stages[$id]['name'] : ($id === '' ? 'Не указана' : (string) $id),
+            'count' => $count,
+            'sort' => isset($stages[$id]['sort']) ? $stages[$id]['sort'] : 100000,
+        );
+    }
+    usort($stage_rows, function ($left, $right) {
+        if ($left['sort'] === $right['sort']) {
+            return strcmp($left['name'], $right['name']);
+        }
+        return $left['sort'] <=> $right['sort'];
+    });
+    foreach ($stage_rows as $index => $row) {
+        unset($stage_rows[$index]['sort']);
+    }
+    $source_rows = array();
+    foreach ($source_counts as $id => $count) {
+        $source_rows[] = array(
+            'id' => (string) $id,
+            'name' => isset($sources[$id]['name']) ? $sources[$id]['name'] : ($id === '' ? 'Не указан' : (string) $id),
+            'count' => $count,
+        );
+    }
+    usort($source_rows, function ($left, $right) {
+        if ($left['count'] === $right['count']) {
+            return strcmp($left['name'], $right['name']);
+        }
+        return $right['count'] <=> $left['count'];
+    });
+    $check_deal = maat_wl_b24_call('crm.deal.get', array('id' => 2));
+    if (is_wp_error($check_deal)) {
+        $check = array('id' => 2, 'error' => $check_deal->get_error_message());
+    } else {
+        $deal = isset($check_deal['result']) && is_array($check_deal['result']) ? $check_deal['result'] : array();
+        $category_id = (string) ($deal['CATEGORY_ID'] ?? '');
+        $stage_id = (string) ($deal['STAGE_ID'] ?? '');
+        $source_id = (string) ($deal['SOURCE_ID'] ?? '');
+        $stage_name = isset($stages[$stage_id]['name']) ? $stages[$stage_id]['name'] : $stage_id;
+        if ($category_id !== '2') {
+            $other_stages = maat_wl_b24_status_map($category_id === '0' ? 'DEAL_STAGE' : 'DEAL_STAGE_' . $category_id);
+            if (!is_wp_error($other_stages) && isset($other_stages[$stage_id]['name'])) {
+                $stage_name = $other_stages[$stage_id]['name'];
+            }
+        }
+        $linked = (int) ($deal['CONTACT_ID'] ?? 0) > 0;
+        if (!$linked) {
+            $items = maat_wl_b24_call('crm.deal.contact.items.get', array('id' => 2));
+            $linked = !is_wp_error($items) && !empty($items['result']);
+        }
+        $check = array(
+            'id' => 2,
+            'funnelId' => (int) $category_id,
+            'funnelName' => $funnel_names[$category_id] ?? ('Воронка ' . $category_id),
+            'stageId' => $stage_id,
+            'stageName' => $stage_name !== '' ? $stage_name : 'Не указана',
+            'sourceId' => $source_id,
+            'sourceName' => isset($sources[$source_id]['name']) ? $sources[$source_id]['name'] : ($source_id === '' ? 'Не указан' : $source_id),
+            'contactAttached' => $linked,
+            'excluded' => true,
+        );
+    }
+    return array(
+        'funnel' => array('id' => 2, 'name' => $funnel_name),
+        'total' => $total,
+        'excludedTestDealId' => 2,
+        'testDealSeenInFunnel' => $test_seen,
+        'truncated' => !empty($loaded['truncated']),
+        'stages' => $stage_rows,
+        'sources' => $source_rows,
+        'check' => $check,
+    );
+}
+
 function maat_wl_lead_from_response($submission_id, $response, $created_at) {
     $submission_id = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $submission_id);
     if ($submission_id === '') {
@@ -1038,6 +1220,24 @@ add_action('rest_api_init', function () {
         },
     ));
 
+    register_rest_route('maat/v1', '/wholesale-leads/bitrix-funnel', array(
+        'methods' => 'GET',
+        'permission_callback' => 'maat_wl_can',
+        'callback' => function () {
+            nocache_headers();
+            $summary = maat_wl_b24_funnel_summary();
+            if (is_wp_error($summary)) {
+                $data = $summary->get_error_data();
+                $status = is_array($data) && isset($data['status']) ? (int) $data['status'] : 502;
+                if ($status < 400) {
+                    $status = 502;
+                }
+                return new WP_Error($summary->get_error_code(), $summary->get_error_message(), array('status' => $status));
+            }
+            return $summary;
+        },
+    ));
+
     register_rest_route('maat/v1', '/wholesale-leads/menu-cause', array(
         'methods' => 'GET',
         'permission_callback' => 'maat_wl_can',
@@ -1073,10 +1273,52 @@ add_shortcode('maat_wholesale_leads', function () {
     }
     nocache_headers();
     $nonce = wp_create_nonce('wp_rest');
-    return '<div id="wl-work"></div><script>window.MAAT_LEADS=' . wp_json_encode(array(
+    $settings = wp_json_encode(array(
         'api' => esc_url_raw(rest_url('maat/v1/wholesale-leads')),
         'nonce' => $nonce,
-    )) . ';</script><script src="https://aelitaclinic-dev.github.io/letu-dashboard/wholesale-leads.js?v=20261128-leads-review"></script>';
+    ));
+    return '<section id="maat-b24-summary" class="maat-b24" aria-live="polite"><h2>Воронка Битрикс24</h2><p class="maat-b24-state">Читаю сделки…</p></section>'
+        . '<style>.maat-b24{margin:0 0 18px;padding:16px 18px;background:#fff;border:1px solid #efe6d4;border-radius:16px;color:#1c1c1c}.maat-b24 h2,.maat-b24 h3{margin:0 0 8px}.maat-b24 h3{font-size:1rem}.maat-b24-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.maat-b24 table{width:100%;border-collapse:collapse}.maat-b24 td{padding:6px 0;border-bottom:1px solid #f3ecdf}.maat-b24 td:last-child{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:700px){.maat-b24-cols{grid-template-columns:1fr}}</style>'
+        . '<div id="wl-work"></div><script>window.MAAT_LEADS=' . $settings . ';</script>'
+        . '<script src="https://aelitaclinic-dev.github.io/letu-dashboard/wholesale-leads.js?v=20261128-leads-review"></script>'
+        . <<<'JS'
+<script>
+(function () {
+  var root = document.getElementById("maat-b24-summary");
+  var settings = window.MAAT_LEADS || {};
+  var state = root && root.querySelector(".maat-b24-state");
+  if (!root || !state || !settings.api) return;
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"]/g, function (char) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[char];
+    });
+  }
+  function rows(items) {
+    if (!items || !items.length) return "<tr><td>Нет заявок</td><td>0</td></tr>";
+    return items.map(function (item) {
+      return "<tr><td>" + esc(item.name || item.id) + "</td><td>" + esc(item.count) + "</td></tr>";
+    }).join("");
+  }
+  function show(data) {
+    var check = data.check || {};
+    var proof = check.error
+      ? "Проверка чтения сделки № 2: " + esc(check.error)
+      : "Проверка чтения: сделка № " + esc(check.id) + ", воронка «" + esc(check.funnelName) + "», стадия «" + esc(check.stageName) + "», источник «" + esc(check.sourceName) + "», " + (check.contactAttached ? "контакт привязан" : "контакт не привязан") + ". В рабочие итоги не входит.";
+    state.outerHTML = "<p>Воронка «" + esc(data.funnel && data.funnel.name) + "», ID " + esc(data.funnel && data.funnel.id) + ". Рабочих заявок: <b>" + esc(data.total) + "</b>." + (data.truncated ? " Показана первая часть списка." : "") + "</p><p>" + proof + "</p><div class=\"maat-b24-cols\"><div><h3>Стадии</h3><table>" + rows(data.stages) + "</table></div><div><h3>Источники</h3><table>" + rows(data.sources) + "</table></div></div>";
+  }
+  fetch(settings.api + "/bitrix-funnel", {credentials: "same-origin", headers: {"X-WP-Nonce": settings.nonce || ""}})
+    .then(function (response) { return response.json().then(function (data) { return {ok: response.ok, data: data}; }); })
+    .then(function (result) {
+      if (!result.ok) {
+        state.textContent = (result.data && result.data.message) || "Не удалось прочитать воронку.";
+        return;
+      }
+      show(result.data);
+    })
+    .catch(function () { state.textContent = "Не удалось прочитать воронку."; });
+})();
+</script>
+JS;
 });
 
 add_action('wp_enqueue_scripts', function () {
