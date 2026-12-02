@@ -76,7 +76,7 @@ function boot(pathname, extra) {
   append(block, form);
   const input = append(form, element("input", "", {type: "text"}));
   const header = append(doc.body, element("div", "", {"data-elementor-type": "header"}));
-  const phone = append(header, element("a", "Телефон", {href: "tel:+79154920163"}));
+  const phone = append(header, element("a", "Телефон", {href: "tel:+79254920163"}));
   const email = append(doc.body, element("a", "Почта", {href: "mailto:prokerastase@yandex.ru?subject=secret"}));
   const messenger = append(doc.body, element("a", "Telegram", {href: "http://t.me/maat_distribution"}));
   const cta = append(doc.body, element("a", "Получить прайс", {href: "#price-form"}));
