@@ -2105,13 +2105,51 @@
     return DATA.businessExpenses || { records: [], entities: [], categories: [], channels: [], methods: [], unitAlready: [], note: "" };
   }
 
+  var expenseServerRecords = null;
+  var expenseRevision = 0;
+  var expenseAbsorbed = false;
+  var expenseLoadError = "";
+  function expenseRemote() {
+    return window.MAAT_DASH && window.MAAT_DASH.request && window.MAAT_DASH.expenses;
+  }
+  function loadExpenseOverrides() {
+    if (expenseRemote()) {
+      if (!expenseServerRecords) {
+        var result = window.MAAT_DASH.request("GET", window.MAAT_DASH.expenses);
+        if (result.status < 200 || result.status >= 300) throw new Error("Не удалось прочитать расходы с сервера.");
+        expenseRevision = result.data.revision || 0;
+        expenseServerRecords = Array.isArray(result.data.records) ? result.data.records : [];
+      }
+      if (!expenseAbsorbed) {
+        expenseAbsorbed = true;
+        var localRows = [];
+        try { localRows = JSON.parse(localStorage.getItem(EXPENSE_KEY) || "[]"); } catch (error) { localRows = []; }
+        if (!Array.isArray(localRows)) localRows = [];
+        var known = {};
+        expenseServerRecords.forEach(function (row) { if (row && row.id) known[row.id] = row; });
+        var additions = localRows.filter(function (row) { return row && row.id && !known[row.id]; });
+        if (additions.length && window.MAAT_DASH.migrate) {
+          var moved = window.MAAT_DASH.request("POST", window.MAAT_DASH.migrate, {collection: "expenses", records: additions});
+          if (moved.status >= 200 && moved.status < 300) {
+            expenseRevision = moved.data.revision;
+            expenseServerRecords = moved.data.records || expenseServerRecords;
+          }
+        }
+      }
+      return expenseServerRecords;
+    }
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(EXPENSE_KEY) || "[]"); } catch (error) { saved = []; }
+    return Array.isArray(saved) ? saved : [];
+  }
   function loadExpenses() {
     var seeds = expenseBook().records || [];
     var saved = [];
     try {
-      saved = JSON.parse(localStorage.getItem(EXPENSE_KEY) || "[]");
+      saved = loadExpenseOverrides();
     } catch (error) {
       saved = [];
+      expenseLoadError = error.message || "Не удалось прочитать расходы с сервера.";
     }
     if (!Array.isArray(saved)) saved = [];
     var byId = {};
@@ -2138,10 +2176,21 @@
 
   function saveExpenseOverride(row) {
     var saved = [];
-    try { saved = JSON.parse(localStorage.getItem(EXPENSE_KEY) || "[]"); } catch (error) { saved = []; }
+    if (expenseRemote()) saved = (expenseServerRecords || []).slice();
+    else {
+      try { saved = JSON.parse(localStorage.getItem(EXPENSE_KEY) || "[]"); } catch (error) { saved = []; }
+    }
     if (!Array.isArray(saved)) saved = [];
     var next = saved.filter(function (item) { return item.id !== row.id; });
     next.push(row);
+    if (expenseRemote()) {
+      var result = window.MAAT_DASH.request("PUT", window.MAAT_DASH.expenses, {baseRevision: expenseRevision, records: next});
+      if (result.status === 409) throw new Error("Записи изменились в другой вкладке. Сохраните введённое в заметку и обновите страницу перед повторным вводом.");
+      if (result.status < 200 || result.status >= 300) throw new Error("Сервер не сохранил расход. Проверьте соединение и повторите.");
+      expenseRevision = result.data.revision;
+      expenseServerRecords = result.data.records || next;
+      return;
+    }
     localStorage.setItem(EXPENSE_KEY, JSON.stringify(next));
   }
 
@@ -2470,6 +2519,7 @@
       return "<li>" + esc(item.name) + " — " + esc(item.detail) + ". " + esc(item.status) + ".</li>";
     }).join("");
     return "<section id='expenses'><div class='unit-heading'><h2>Расходы бизнеса</h2><span class='unit-date'>ИП и ООО отдельно</span></div>"
+      + (expenseLoadError ? "<p class='warn' role='alert'>" + esc(expenseLoadError) + "</p>" : "")
       + "<div class='unit-intro'><strong>Здесь платежи и расходы периода не смешиваются.</strong> ИП и ООО не складываются в одну прибыль. " + esc(book.note || "") + " Новые записи сохраняются только в этом браузере. Цены, карточки и остатки в магазинах не меняются.</div>"
       + (window.BankLedger && expenseEntity !== "ip" ? window.BankLedger.expensePanel(filters.category) : "")
       + "<nav class='market-sections' aria-label='Страницы расходов'><a href='#expenses'>Все расходы</a>" + book.categories.filter(function(c) { return ["declarations","bank-fees","taxes","courier","marking","services","unclassified","fines"].indexOf(c.id) >= 0; }).map(function(c) { return "<a href='#expenses/" + esc(c.id) + "/ooo'>" + esc(c.label) + "</a>"; }).join("") + "</nav>"
@@ -2680,7 +2730,8 @@
         else if (key !== "channel" && !record[key]) record.needs.push(key);
       });
       if (record.amountKop == null) record.needs.push("amount");
-      saveExpenseOverride(record);
+      try { saveExpenseOverride(record); }
+      catch (saveError) { error.textContent = saveError.message; return; }
       expenseEditing = null;
       render();
     });
