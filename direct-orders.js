@@ -31,7 +31,7 @@
   const fulfillment = {unknown: 'Не указано', new: 'Не начато', progress: 'В работе', done: 'Выполнен', cancelled: 'Отменён'};
   const state = {
     db: null, editor: null, openedId: null, message: '', error: '', storageError: '',
-    remoteSettled: false, remoteError: false,
+    remoteSettled: false, remoteError: false, conflicts: [], revision: 0, serverLoaded: false, absorbed: false,
     filters: {from: '', to: '', client: '', payment: 'all', fulfillment: 'all'}
   };
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -392,7 +392,58 @@
     if (draft._sharedBase) order._sharedBase = draft._sharedBase;
     return validateOrder(order);
   }
+  function serverOn() { return !!(window.MAAT_DASH && window.MAAT_DASH.request && window.MAAT_DASH.directOrders); }
+  function fingerprint(value) {
+    if (Array.isArray(value)) return '[' + value.map(fingerprint).join(',') + ']';
+    if (value && typeof value === 'object') return '{' + Object.keys(value).filter(key => key !== '_sharedBase' && key !== 'updatedAt').sort().map(key => JSON.stringify(key) + ':' + fingerprint(value[key])).join(',') + '}';
+    return JSON.stringify(value);
+  }
+  function absorbBrowserOrders() {
+    if (state.absorbed) return;
+    state.absorbed = true;
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (error) { return; }
+    if (!local || !Array.isArray(local.orders)) return;
+    const additions = [];
+    state.conflicts = state.conflicts || [];
+    local.orders.forEach(order => {
+      if (!order || typeof order.id !== 'string') return;
+      const found = state.db.orders.find(item => item.id === order.id);
+      if (!found) additions.push(order);
+      else if (fingerprint(found) !== fingerprint(order)) state.conflicts.push({id: order.id, reference: order.client || order.number || order.id, local: order});
+    });
+    if (!additions.length) return;
+    const result = window.MAAT_DASH.request('POST', window.MAAT_DASH.migrate, {collection: 'direct-orders', orders: additions});
+    if (result.status < 200 || result.status >= 300) {
+      state.storageError = 'Локальные прямые заказы не перенесены на сервер. Данные на сервере не заменены.';
+      return;
+    }
+    state.revision = result.data.revision;
+    try { state.db = validate(result.data.book); } catch (error) { state.storageError = 'Перенос не применён: ' + error.message; }
+  }
   function read() {
+    if (serverOn()) {
+      if (state.serverLoaded) return state.db;
+      const result = window.MAAT_DASH.request('GET', window.MAAT_DASH.directOrders);
+      if (result.status === 401 || result.status === 403) {
+        state.storageError = 'Прямые заказы закрыты. Войдите с правами сотрудника.';
+        return empty();
+      }
+      if (result.status < 200 || result.status >= 300) {
+        state.storageError = 'Не удалось прочитать прямые заказы с сервера. Данные не перезаписаны.';
+        return empty();
+      }
+      try { state.db = validate(result.data.book || empty()); }
+      catch (error) {
+        state.storageError = 'Серверные прямые заказы не прошли проверку. Данные не перезаписаны. ' + error.message;
+        return empty();
+      }
+      state.revision = result.data.revision || 0;
+      state.serverLoaded = true;
+      state.remoteSettled = true;
+      absorbBrowserOrders();
+      return state.db;
+    }
     try {
       const raw = localStorage.getItem(KEY);
       return raw ? validate(JSON.parse(raw)) : empty();
@@ -404,6 +455,17 @@
   function save(db) {
     validate(db);
     db.updatedAt = new Date().toISOString();
+    if (serverOn()) {
+      const result = window.MAAT_DASH.request('PUT', window.MAAT_DASH.directOrders, {baseRevision: state.revision, orders: db.orders});
+      if (result.status === 409) fail('Записи изменились в другой вкладке. Обновите страницу перед повторным вводом.');
+      if (result.status < 200 || result.status >= 300) fail('Сервер не сохранил заказ. Проверьте соединение и повторите.' + (result.data && result.data.message ? ' ' + result.data.message : ''));
+      state.revision = result.data.revision;
+      db.updatedAt = result.data.updatedAt || db.updatedAt;
+      state.db = db;
+      state.storageError = '';
+      state.error = '';
+      return;
+    }
     try {
       const current = localStorage.getItem(KEY);
       if (current && JSON.parse(current).updatedAt !== state.db.updatedAt) fail('Записи изменились в другой вкладке. Обновите страницу перед повторным вводом.');
@@ -539,7 +601,7 @@
     const offer = wholesaleOffer();
     const wholesaleNotice = '<p class="pb-help"><strong>Действующая оптовая цена с ' + day(offer.effectiveFrom) + '</strong> · '
       + esc(offer.name) + ' (' + esc(offer.sku) + ') · <strong>' + money(offer.priceMinor) + '</strong> за шт.</p>';
-    container.innerHTML = '<div class="pb-page do-page" id="do-root"><div class="pb-heading"><div><a class="do-back" href="#purchases">← К закупкам</a><p class="market-eyebrow">MA DISTRIBUTION / ПРЯМЫЕ ЗАКАЗЫ</p><h2>Прямые заказы клиентов</h2><p>Заказы сторонних клиентов, оформленные лично или через переписку.</p></div><button class="pb-primary" type="button" data-action="new-order">＋ Новый заказ</button></div>' + wholesaleNotice + '<div class="pb-storage"><span>Общий файл сайта доступен с другого устройства. Правки этой страницы сохраняются в браузере и остаются после обновления · ' + esc(saved) + '</span><div><button type="button" data-action="backup">Сохранить копию</button></div></div>' + (state.storageError ? '<p class="pb-error" role="alert">' + esc(state.storageError) + '</p>' : '') + '<p class="pb-message" role="status">' + esc(state.message) + '</p>' + (state.error ? '<p class="pb-error" role="alert">' + esc(state.error) + '</p>' : '') + '<div class="pb-kpis">' + kpi('Заказов', pending ? '<strong>…</strong>' : '<strong>' + summary.count + '</strong>', 'В выбранных фильтрах') + kpi('Сумма заказов', amount(summary && summary.sumKop, pending), 'Сумма заказов, не оплата') + kpi('Фактически оплачено', amount(summary && summary.paidKop, pending), esc(paidNote)) + kpi('Задолженность', amount(summary && summary.debtKop, pending), esc(debtNote)) + '</div><form class="do-filters" id="do-filters"><label>Период с<input type="date" name="from" value="' + esc(state.filters.from) + '"></label><label>Период по<input type="date" name="to" value="' + esc(state.filters.to) + '"></label><label>Клиент<select name="client">' + options([['', 'Все клиенты'], ...clients.map(client => [client, client])], state.filters.client) + '</select></label><label>Статус оплаты<select name="payment">' + options([['all', 'Все статусы'], ...Object.entries(payments)], state.filters.payment) + '</select></label><label>Статус выполнения<select name="fulfillment">' + options([['all', 'Все статусы'], ...Object.entries(fulfillment)], state.filters.fulfillment) + '</select></label></form>' + (filtered.undated ? '<p class="pb-help">Заказов без даты, они не входят в выбранный период: ' + filtered.undated + '.</p>' : '') + editor() + '<div class="do-list">' + (filtered.orders.length ? filtered.orders.map(orderCard).join('') : '<div class="pb-empty"><span class="pb-empty-icon" aria-hidden="true">✎</span><h3>' + (state.db.orders.length ? 'В этих фильтрах заказов нет' : 'Прямых заказов пока нет') + '</h3><p>' + (state.db.orders.length ? 'Сбросьте период, клиента или статус.' : 'Добавьте заказ клиента, оформленный лично или в переписке.') + '</p></div>') + '</div><details class="pb-calculation"><summary>Как считаем сумму, оплату, задолженность и прибыль</summary><p>Сумма заказов — это сумма поля «Общая сумма». Она не подтверждает получение денег.</p><p>Фактически оплаченная сумма складывается только из заказов, где оплата указана. Пустое значение в сумму нулём не входит. Если таких заказов нет, показатель — «Не указано».</p><p>Задолженность считается только при известном статусе оплаты и согласованной сумме: не оплачен, частично оплачен или оплачен. Заказ со статусом «Не указано» в задолженность не входит.</p><p>Прибыль прямого заказа: цена продажи минус средняя закупка и доставка партии из журнала закупок, минус этикетка на флакон. Коробочка не входит, если товар ушёл в одной коробке. Налог не вычитается, если оплата на личную карту. Доставка клиенту не вычитается, если её оплатил клиент. Комиссия площадки не применяется. Если доставка до Москвы по позиции ещё не стоит в принятой партии, прибыль по ней — верхняя оценка.</p></details><datalist id="do-catalog">' + catalog().map(item => '<option value="' + esc(item.sku) + '">' + esc(item.name) + '</option>').join('') + '</datalist><datalist id="do-clients">' + clients.map(client => '<option value="' + esc(client) + '"></option>').join('') + '</datalist></div>';
+    container.innerHTML = '<div class="pb-page do-page" id="do-root"><div class="pb-heading"><div><a class="do-back" href="#purchases">← К закупкам</a><p class="market-eyebrow">MA DISTRIBUTION / ПРЯМЫЕ ЗАКАЗЫ</p><h2>Прямые заказы клиентов</h2><p>Заказы сторонних клиентов, оформленные лично или через переписку.</p></div><button class="pb-primary" type="button" data-action="new-order">＋ Новый заказ</button></div>' + wholesaleNotice + '<div class="pb-storage"><span>' + (serverOn() ? 'Правки сохраняются на сервере и открываются после входа с любого устройства' : 'Общий файл сайта доступен с другого устройства. Правки этой страницы сохраняются в браузере и остаются после обновления') + ' · ' + esc(saved) + '</span><div><button type="button" data-action="backup">Сохранить копию</button></div></div>' + (state.storageError ? '<p class="pb-error" role="alert">' + esc(state.storageError) + '</p>' : '') + '<p class="pb-message" role="status">' + esc(state.message) + '</p>' + (state.error ? '<p class="pb-error" role="alert">' + esc(state.error) + '</p>' : '') + ((state.conflicts || []).length ? '<section class="pb-editor"><h3>Конфликтующие версии</h3><ul>' + state.conflicts.map(item => '<li><strong>' + esc(item.reference) + '</strong> — версия этого браузера отличается от сервера. <button type="button" data-keep-server="' + esc(item.id) + '">Оставить серверную</button> <button type="button" data-take-local="' + esc(item.id) + '">Заменить серверную этой версией</button></li>').join('') + '</ul></section>' : '') + '<div class="pb-kpis">' + kpi('Заказов', pending ? '<strong>…</strong>' : '<strong>' + summary.count + '</strong>', 'В выбранных фильтрах') + kpi('Сумма заказов', amount(summary && summary.sumKop, pending), 'Сумма заказов, не оплата') + kpi('Фактически оплачено', amount(summary && summary.paidKop, pending), esc(paidNote)) + kpi('Задолженность', amount(summary && summary.debtKop, pending), esc(debtNote)) + '</div><form class="do-filters" id="do-filters"><label>Период с<input type="date" name="from" value="' + esc(state.filters.from) + '"></label><label>Период по<input type="date" name="to" value="' + esc(state.filters.to) + '"></label><label>Клиент<select name="client">' + options([['', 'Все клиенты'], ...clients.map(client => [client, client])], state.filters.client) + '</select></label><label>Статус оплаты<select name="payment">' + options([['all', 'Все статусы'], ...Object.entries(payments)], state.filters.payment) + '</select></label><label>Статус выполнения<select name="fulfillment">' + options([['all', 'Все статусы'], ...Object.entries(fulfillment)], state.filters.fulfillment) + '</select></label></form>' + (filtered.undated ? '<p class="pb-help">Заказов без даты, они не входят в выбранный период: ' + filtered.undated + '.</p>' : '') + editor() + '<div class="do-list">' + (filtered.orders.length ? filtered.orders.map(orderCard).join('') : '<div class="pb-empty"><span class="pb-empty-icon" aria-hidden="true">✎</span><h3>' + (state.db.orders.length ? 'В этих фильтрах заказов нет' : 'Прямых заказов пока нет') + '</h3><p>' + (state.db.orders.length ? 'Сбросьте период, клиента или статус.' : 'Добавьте заказ клиента, оформленный лично или в переписке.') + '</p></div>') + '</div><details class="pb-calculation"><summary>Как считаем сумму, оплату, задолженность и прибыль</summary><p>Сумма заказов — это сумма поля «Общая сумма». Она не подтверждает получение денег.</p><p>Фактически оплаченная сумма складывается только из заказов, где оплата указана. Пустое значение в сумму нулём не входит. Если таких заказов нет, показатель — «Не указано».</p><p>Задолженность считается только при известном статусе оплаты и согласованной сумме: не оплачен, частично оплачен или оплачен. Заказ со статусом «Не указано» в задолженность не входит.</p><p>Прибыль прямого заказа: цена продажи минус средняя закупка и доставка партии из журнала закупок, минус этикетка на флакон. Коробочка не входит, если товар ушёл в одной коробке. Налог не вычитается, если оплата на личную карту. Доставка клиенту не вычитается, если её оплатил клиент. Комиссия площадки не применяется. Если доставка до Москвы по позиции ещё не стоит в принятой партии, прибыль по ней — верхняя оценка.</p></details><datalist id="do-catalog">' + catalog().map(item => '<option value="' + esc(item.sku) + '">' + esc(item.name) + '</option>').join('') + '</datalist><datalist id="do-clients">' + clients.map(client => '<option value="' + esc(client) + '"></option>').join('') + '</datalist></div>';
     bind(container);
     preview();
   }
@@ -609,7 +671,7 @@
     save(db);
     state.editor = null;
     state.openedId = order.id;
-    state.message = 'Заказ сохранён. После обновления страницы он останется в этом браузере.';
+    state.message = serverOn() ? 'Заказ сохранён на сервере.' : 'Заказ сохранён. После обновления страницы он останется в этом браузере.';
     show();
     const card = document.getElementById('order-' + order.id);
     if (card) card.scrollIntoView({block: 'nearest'});
@@ -636,6 +698,24 @@
       if (!button) return;
       try {
         const action = button.dataset.action;
+        if (button.dataset.keepServer) {
+          state.conflicts = state.conflicts.filter(item => item.id !== button.dataset.keepServer);
+          state.message = 'Серверная версия оставлена.';
+          show();
+          return;
+        }
+        if (button.dataset.takeLocal) {
+          const item = state.conflicts.find(entry => entry.id === button.dataset.takeLocal);
+          if (!item) return;
+          const db = structuredClone(state.db);
+          const index = db.orders.findIndex(order => order.id === item.id);
+          if (index < 0) db.orders.push(item.local); else db.orders[index] = item.local;
+          save(db);
+          state.conflicts = state.conflicts.filter(entry => entry.id !== item.id);
+          state.message = 'Выбранная версия записана на сервер.';
+          show();
+          return;
+        }
         if (action === 'new-order') {
           if (state.editor) fail('Сохраните или закройте открытую карточку.');
           state.editor = {id: uid(), number: nextOrderNumber(state.db.orders, today()), date: today(), client: '', channel: 'прямой заказ', clarify: true, totalText: '', paymentStatus: 'unknown', paidText: '', fulfillmentStatus: 'unknown', delivery: '', comment: '', lines: []};
@@ -730,8 +810,8 @@
     refreshCost: function () { if (document.getElementById('do-root') && !state.editor) show(); else paintCard(); },
     core: {validate, validateOrder, empty, totals, knownPaid, paymentFacts, orderProfit, lineEconomy, mergeShared, appendOrders, identity, normalOrder, applyFilters, moneyInput, channelPrep, nextOrderNumber, monthOf, wholesaleOffer}
   };
-  state.db = read();
-  fetch('direct-orders.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : null).then(data => {
+  if (!serverOn()) state.db = read();
+  if (!serverOn()) fetch('direct-orders.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : null).then(data => {
     state.remoteSettled = true;
     if (!data) state.remoteError = true;
     let absorbed = false;
