@@ -193,6 +193,20 @@
   function mergeShared(current,incoming){
     const source=structuredClone(incoming),base=current&&current._sharedBase;
     if(!current)return {record:{...source,_sharedBase:structuredClone(source)},changed:true,conflicts:0};
+    // Older browser imports did not retain a shared baseline for this receipt.
+    if(!base&&current.id==='invoice-PI0220260629-20260629'&&source.id===current.id&&
+       current.status==='transit'&&!current.receivedDate&&source.status==='received'){
+      const next=structuredClone(current);
+      next.status=source.status;next.receivedDate=source.receivedDate;
+      const oldFreight=deliveryCurrency(current)==='CNY'&&deliveryMinor(current)===20000&&
+        current.deliveryKop===280000&&!(current.expenses||[]).length;
+      if(oldFreight){
+        next.deliveryCurrency=source.deliveryCurrency;next.deliveryMinor=source.deliveryMinor;
+        next.deliveryKop=source.deliveryKop;next.expenses=structuredClone(source.expenses);
+      }
+      next.sourceRevision=source.sourceRevision;next._sharedBase=structuredClone(source);
+      return {record:next,changed:true,conflicts:0};
+    }
     if(!base||(source.sourceRevision||0)<=(base.sourceRevision||0))return {record:current,changed:false,conflicts:0};
     const next=structuredClone(current);let conflicts=0;
     for(const field of new Set([...Object.keys(base),...Object.keys(source)])){

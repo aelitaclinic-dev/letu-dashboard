@@ -86,3 +86,29 @@ assert.equal(api.cost(partial).total, null);
 assert.throws(() => api.validate({schemaVersion:1, movements:[], orders:[
   {...partial, receivedDate:partial.date, status:'received'}
 ]}), /цену товара/);
+
+// Legacy browser imports must pick up the confirmed June receipt once.
+const juneReceipt = JSON.parse(fs.readFileSync(require('path').join(__dirname, '..', 'purchase-receipt-2026-06-29.json'), 'utf8')).orders[0];
+const juneLegacy = {...structuredClone(juneReceipt), status:'transit', receivedDate:'',
+  deliveryCurrency:'CNY', deliveryMinor:20000, deliveryKop:280000, expenses:[],
+  entity:'ooo', warehouse:'Римский проезд', note:'Заметка владельца'};
+delete juneLegacy._sharedBase;
+const juneUpdated = api.mergeShared(juneLegacy, juneReceipt);
+assert.equal(juneUpdated.changed, true);
+assert.equal(juneUpdated.record.status, 'received');
+assert.equal(juneUpdated.record.receivedDate, '2026-08-02');
+assert.equal(juneUpdated.record.deliveryMinor, 3556700);
+assert.equal(juneUpdated.record.entity, 'ooo');
+assert.equal(juneUpdated.record.warehouse, 'Римский проезд');
+assert.equal(juneUpdated.record.note, 'Заметка владельца');
+assert.deepEqual(juneUpdated.record.lines, juneLegacy.lines);
+api.validate({schemaVersion:1, orders:[juneUpdated.record], movements:[]});
+assert.equal(api.mergeShared(juneUpdated.record, juneReceipt).changed, false);
+assert.equal(api.ledger({orders:[juneUpdated.record], movements:[]}).stock.reduce((n, item) => n + item.qty, 0), 302);
+const customFreight = {...juneLegacy, deliveryCurrency:'RUB', deliveryMinor:4000000,
+  deliveryKop:4000000, expenses:[{date:'2026-08-02',label:'Фактические расходы',amountKop:4000000}]};
+assert.equal(api.mergeShared(customFreight, juneReceipt).record.deliveryMinor, 4000000);
+const alreadyReceived = {...juneLegacy, status:'received', receivedDate:'2026-08-03'};
+assert.equal(api.mergeShared(alreadyReceived, juneReceipt).changed, false);
+assert.equal(api.mergeShared({...juneLegacy,id:'another-invoice'}, {...juneReceipt,id:'another-invoice'}).changed, false);
+console.log('June receipt: legacy transit migration, one receipt, custom fields and expenses preserved.');
