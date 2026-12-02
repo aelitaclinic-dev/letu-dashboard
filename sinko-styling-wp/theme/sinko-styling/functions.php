@@ -32,6 +32,26 @@ add_action(
 			array(),
 			null
 		);
+
+		if ( is_front_page() ) {
+			wp_enqueue_style(
+				'sinko-home',
+				get_stylesheet_directory_uri() . '/assets/css/home.css',
+				array( 'sinko-styling', 'sinko-manrope' ),
+				wp_get_theme()->get( 'Version' )
+			);
+		}
+	}
+);
+
+/**
+ * Square product thumbnails for catalog cards.
+ */
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'woocommerce' );
+		add_image_size( 'sinko-product', 800, 800, true );
 	}
 );
 
