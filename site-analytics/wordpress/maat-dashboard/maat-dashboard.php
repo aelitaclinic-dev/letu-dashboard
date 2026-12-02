@@ -103,9 +103,15 @@ function maat_dash_brief($row) {
         return '';
     }
     $parts = array();
+    $labels = array(
+        'received' => 'На складе',
+        'transit' => 'В пути',
+        'planned' => 'Запланировано',
+        'unconfirmed' => 'Приёмка не подтверждена',
+    );
     foreach (array('status', 'receivedDate', 'warehouse', 'date') as $field) {
         if (!empty($row[$field]) && is_string($row[$field])) {
-            $parts[] = $row[$field];
+            $parts[] = $labels[$row[$field]] ?? $row[$field];
         }
     }
     return implode(' · ', $parts);
