@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_stylesheet_directory() . '/inc/mega-menu.php';
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {

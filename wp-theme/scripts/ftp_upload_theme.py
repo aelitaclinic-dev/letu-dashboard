@@ -21,6 +21,7 @@ FILES = [
     "functions.php",
     "front-page.php",
     "header.php",
+    "inc/mega-menu.php",
     "template-parts/sinko-header.php",
     "assets/css/header.css",
     "assets/css/home.css",
