@@ -2099,7 +2099,7 @@
   var expenseEntity = "all";
   var expenseEditing = null;
   var expenseRouteKey = null;
-  var expenseFilters = { category: "", channel: "", status: "", from: "2026-01", to: "2026-11" };
+  var expenseFilters = { category: "", channel: "", status: "", from: "2026-01", to: "2026-12" };
 
   function expenseBook() {
     return DATA.businessExpenses || { records: [], entities: [], categories: [], channels: [], methods: [], unitAlready: [], note: "" };
@@ -2264,6 +2264,7 @@
 
   function expenseShare(row, month, entity, channel) {
     if (row.entity !== entity) return { state: "skip", kop: null, reason: "Другое юрлицо в этот расчёт не входит." };
+    if (row.expenseKind === "ens-topup") return { state: "cash-transfer", kop: null, reason: "Пополнение ЕНС учитывается как движение денег." };
     if (needsReviewExpense(row)) return { state: "review", kop: null, reason: "Плательщик и получатель выгоды различаются. Затрата сама не перенесена." };
     if (row.fuelIncludedInCourier) return { state: "included", kop: null, reason: "Бензин уже входит в оплату курьера и повторно не добавляется." };
     if (row.amountKop == null) return { state: "undefined", kop: null, reason: "Сумма неизвестна." };
@@ -2390,7 +2391,7 @@
         return;
       }
       var paidMonth = row.paidMonth || String(row.date || "").slice(0, 7);
-      var incomplete = (row.needs && row.needs.length) || row.amountKop == null || !row.channelScope || row.channelScope === "unknown" || !row.methodConfirmed;
+      var incomplete = (row.needs && row.needs.length) || row.amountKop == null || !row.channelScope || row.channelScope === "unknown" || (!row.methodConfirmed && row.expenseKind !== "ens-topup");
       if (incomplete) bucket.incomplete += 1;
       if (row.status === "planned") {
         if (row.amountKop == null) bucket.plannedUnknown += 1;
@@ -2500,6 +2501,7 @@
       var share = expenseShare(row, shareMonth, row.entity, row.channelScope === "several" ? "letu" : (row.channelScope || "letu"));
       if (share.state === "included") profitText = "Уже включено в другой расход";
       else if (share.state === "excluded") profitText = "Бизнес в целом, по площадкам не разделено";
+      else if (share.state === "cash-transfer") profitText = "Движение денег на ЕНС";
       else if (share.state === "review") profitText = "Нужно уточнить: разные юрлица";
       else if (share.state === "known") profitText = (row.allocationMethod === "month" ? "В месяце оплаты: " : "В выбранном способе: ") + money(share.kop);
       return "<article class='profit-sku expense-row'><b>" + esc(row.title || "Расход") + "</b>"
