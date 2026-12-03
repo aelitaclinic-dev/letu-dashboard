@@ -18,13 +18,15 @@ $logo_url = file_exists( $logo_png )
 	? get_stylesheet_directory_uri() . '/assets/images/logo-sinko-styling.png'
 	: get_stylesheet_directory_uri() . '/assets/images/logo-sinko-styling.jpg';
 
-$link_academy     = is_front_page() ? '#academy' : home_url( '/#academy' );
+$link_academy     = function_exists( 'sinko_get_education_url' ) ? sinko_get_education_url() : home_url( '/education/' );
 $link_partners    = is_front_page() ? '#partners' : home_url( '/#partners' );
 $link_diagnostics = is_front_page() ? '#diagnostics' : home_url( '/#diagnostics' );
 
 $current = '';
 if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || is_product() ) ) {
 	$current = 'products';
+} elseif ( is_page_template( 'page-templates/academy.php' ) || is_page( 'education' ) ) {
+	$current = 'academy';
 }
 
 $mega_sections = function_exists( 'sinko_get_products_mega_tree' ) ? sinko_get_products_mega_tree() : array();
@@ -188,7 +190,7 @@ $default_section = ! empty( $mega_sections[0]['id'] ) ? (string) $mega_sections[
 			</div>
 		</div>
 
-		<a class="sinko-header__link" href="<?php echo esc_url( $link_academy ); ?>"><?php esc_html_e( 'Обучение', 'sinko-styling' ); ?></a>
+		<a class="sinko-header__link<?php echo 'academy' === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url( $link_academy ); ?>"><?php esc_html_e( 'Обучение', 'sinko-styling' ); ?></a>
 		<a class="sinko-header__link" href="<?php echo esc_url( $link_partners ); ?>"><?php esc_html_e( 'Сотрудничество', 'sinko-styling' ); ?></a>
 		<a class="sinko-header__link" href="<?php echo esc_url( $link_diagnostics ); ?>"><?php esc_html_e( 'Диагностика', 'sinko-styling' ); ?></a>
 		<button

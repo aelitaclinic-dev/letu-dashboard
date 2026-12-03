@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_stylesheet_directory() . '/inc/mega-menu.php';
+require_once get_stylesheet_directory() . '/inc/academy.php';
 
 add_action(
 	'wp_enqueue_scripts',
@@ -62,7 +63,34 @@ add_action(
 				$theme_version
 			);
 		}
+
 	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$theme_version = wp_get_theme()->get( 'Version' );
+		$is_academy    = is_page_template( 'page-templates/academy.php' ) || is_page( 'education' );
+		if ( ! $is_academy ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'sinko-academy',
+			get_stylesheet_directory_uri() . '/assets/css/academy.css',
+			array( 'sinko-styling', 'sinko-manrope', 'sinko-header' ),
+			$theme_version
+		);
+		wp_enqueue_script(
+			'sinko-academy',
+			get_stylesheet_directory_uri() . '/assets/js/academy.js',
+			array(),
+			$theme_version,
+			true
+		);
+	},
+	45
 );
 
 /**
