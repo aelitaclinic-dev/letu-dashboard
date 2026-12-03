@@ -1,0 +1,1194 @@
+{
+  "schemaVersion": 1,
+  "orders": [
+    {
+      "id": "invoice-PI0220260916-20260915",
+      "sourceRevision": 1,
+      "entity": "unknown",
+      "reference": "SINKO STYLING · заказ 15.09.2026",
+      "supplier": "YOGI Enterprise Co., Ltd.",
+      "date": "2026-09-15",
+      "invoiceDate": "2026-09-16",
+      "invoiceNumber": "PI0220260916-Regina Barskaa",
+      "status": "transit",
+      "receivedDate": "",
+      "expectedDate": "",
+      "warehouse": "",
+      "currency": "CNY",
+      "rateUnits": 140000,
+      "deliveryCurrency": "CNY",
+      "deliveryMinor": 20000,
+      "deliveryKop": 280000,
+      "allocation": "value",
+      "sourceGoodsMinor": 362224,
+      "sourceTotalMinor": 382224,
+      "lines": [
+        {
+          "sku": "C102246",
+          "name": "Advanced natural style & straightening cream, resistant hair, S1+S2, 800 мл × 2",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 2650,
+          "sourceLine": 1
+        },
+        {
+          "sku": "C102247",
+          "name": "Advanced natural style & straightening cream, damaged hair, DS1+S2, 800 мл × 2",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 2650,
+          "sourceLine": 2
+        },
+        {
+          "sku": "C102258",
+          "name": "Natural styling cream, resistant hair, S1+S2, 800 мл × 2",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 2650,
+          "sourceLine": 3
+        },
+        {
+          "sku": "C102259",
+          "name": "Natural styling cream, damaged hair, DS1+S2, 800 мл × 2",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 2650,
+          "sourceLine": 4
+        },
+        {
+          "sku": "SKDV-3",
+          "name": "Oxidant Developer 3%, 1000 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 920,
+          "sourceLine": 5
+        },
+        {
+          "sku": "SKDV-6",
+          "name": "Oxidant Developer 6%, 1000 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 920,
+          "sourceLine": 6
+        },
+        {
+          "sku": "SKDV-9",
+          "name": "Oxidant Developer 9%, 1000 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 920,
+          "sourceLine": 7
+        },
+        {
+          "sku": "SKDV-12",
+          "name": "Oxidant Developer 12%, 1000 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 920,
+          "sourceLine": 8
+        },
+        {
+          "sku": "SKUK501",
+          "name": "Brazilian Keratin Purifying Shampoo, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1354,
+          "sourceLine": 9
+        },
+        {
+          "sku": "SKUK5022",
+          "name": "Brazilian Keratin Treatment FM 4%, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 6,
+          "priceMinor": 2495,
+          "sourceLine": 10
+        },
+        {
+          "sku": "SKUK502",
+          "name": "Brazilian Keratin Treatment FM Free, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 6,
+          "priceMinor": 6168,
+          "sourceLine": 11
+        },
+        {
+          "sku": "SKUK502B",
+          "name": "Brazilian Keratin Treatment FM Free Blue, 500 мл — название по инвойсу",
+          "brand": "SINKO STYLING",
+          "qty": 6,
+          "priceMinor": 6168,
+          "sourceLine": 12
+        },
+        {
+          "sku": "SKBP500",
+          "name": "Hair Lightener Dust Free Bleaching Powder, 500 г",
+          "brand": "SINKO STYLING",
+          "qty": 4,
+          "priceMinor": 1619,
+          "sourceLine": 13
+        },
+        {
+          "sku": "C151605",
+          "name": "Splex No.0 Collagen, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 1553,
+          "sourceLine": 14
+        },
+        {
+          "sku": "C151604",
+          "name": "Splex No.2 Fixer, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 599,
+          "sourceLine": 15
+        },
+        {
+          "sku": "C151603",
+          "name": "Splex No.1 Treatment for Damaged Hair, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 1972,
+          "sourceLine": 16
+        },
+        {
+          "sku": "C151607",
+          "name": "Splex No.1 Treatment for Healthy Hair, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 1972,
+          "sourceLine": 17
+        },
+        {
+          "sku": "SK9T250",
+          "name": "18 Amino Acid, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1356,
+          "sourceLine": 18
+        },
+        {
+          "sku": "C151609",
+          "name": "Argan Oil Nourishing Shampoo, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1120,
+          "sourceLine": 19
+        },
+        {
+          "sku": "C151610",
+          "name": "Argan Oil Nourishing Conditioner, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1840,
+          "sourceLine": 20
+        },
+        {
+          "sku": "C151611",
+          "name": "Moringa Deep Cleanse Shampoo, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1136,
+          "sourceLine": 21
+        },
+        {
+          "sku": "D200106",
+          "name": "9 in 1 Straightening Cream — One Step Rebonding, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 1200,
+          "sourceLine": 22
+        },
+        {
+          "sku": "D200115",
+          "name": "Crystallizing Hair Straightening Cream for Damaged Hair No.1, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 850,
+          "sourceLine": 23
+        },
+        {
+          "sku": "D200116",
+          "name": "Crystallizing Hair Straightening Cream No.2, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 500,
+          "sourceLine": 24
+        },
+        {
+          "sku": "D200128",
+          "name": "Neutralizer for Curly Hair No.2, 450 мл",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 500,
+          "sourceLine": 25
+        },
+        {
+          "sku": "SKHC050",
+          "name": "Sculpting Clay, 80 г",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 957,
+          "sourceLine": 26
+        },
+        {
+          "sku": "SKHW050",
+          "name": "Professional Styling Wax, 100 г",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 957,
+          "sourceLine": 27
+        },
+        {
+          "sku": "C152501",
+          "name": "Fast Perm Lotion S1+S2, healthy hair, 260 мл × 2",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 1250,
+          "sourceLine": 28
+        },
+        {
+          "sku": "C152502",
+          "name": "Fast Perm Lotion DS1+S2, damaged hair, 260 мл × 2",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 1250,
+          "sourceLine": 29
+        },
+        {
+          "sku": "SK04",
+          "name": "Hair Dyeing Bowl — миска для окрашивания",
+          "brand": "SINKO STYLING",
+          "qty": 2,
+          "priceMinor": 350,
+          "sourceLine": 30
+        },
+        {
+          "sku": "SK05",
+          "name": "Hair Dyeing Brush — кисть для окрашивания",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 350,
+          "sourceLine": 31
+        },
+        {
+          "sku": "SK 3 · 3.0",
+          "name": "Professional Color Cream 3.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 32
+        },
+        {
+          "sku": "SK 3 · 4.0",
+          "name": "Professional Color Cream 4.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 33
+        },
+        {
+          "sku": "SK 3 · 5.0",
+          "name": "Professional Color Cream 5.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 34
+        },
+        {
+          "sku": "SK 3 · 6.0",
+          "name": "Professional Color Cream 6.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 35
+        },
+        {
+          "sku": "SK 3 · 7.0",
+          "name": "Professional Color Cream 7.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 36
+        },
+        {
+          "sku": "SK 3 · 8.0",
+          "name": "Professional Color Cream 8.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 37
+        },
+        {
+          "sku": "SK 3 · 5.17",
+          "name": "Professional Color Cream 5.17, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 38
+        },
+        {
+          "sku": "SK 3 · 6.17",
+          "name": "Professional Color Cream 6.17, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 39
+        },
+        {
+          "sku": "SK 3 · 8.17",
+          "name": "Professional Color Cream 8.17, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 40
+        },
+        {
+          "sku": "SK 3 · 9.17",
+          "name": "Professional Color Cream 9.17, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 41
+        },
+        {
+          "sku": "SK 3 · 6.31",
+          "name": "Professional Color Cream 6.31, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 42
+        },
+        {
+          "sku": "SK 3 · 8.31",
+          "name": "Professional Color Cream 8.31, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 43
+        },
+        {
+          "sku": "SK 3 · 10.31",
+          "name": "Professional Color Cream 10.31, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 44
+        },
+        {
+          "sku": "SK 3 · 4.11",
+          "name": "Professional Color Cream 4.11, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 45
+        },
+        {
+          "sku": "SK 3 · 6.11",
+          "name": "Professional Color Cream 6.11, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 46
+        },
+        {
+          "sku": "SK 3 · 9.11",
+          "name": "Professional Color Cream 9.11, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 47
+        },
+        {
+          "sku": "SK 3 · 6.01",
+          "name": "Professional Color Cream 6.01, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 48
+        },
+        {
+          "sku": "SK 3 · 9.01",
+          "name": "Professional Color Cream 9.01, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 49
+        },
+        {
+          "sku": "SK 3 · 12.01",
+          "name": "Professional Color Cream 12.01, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 50
+        },
+        {
+          "sku": "SK 3 · 6.31",
+          "name": "Professional Color Cream 6.31, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 51
+        },
+        {
+          "sku": "SK 3 · 8.31",
+          "name": "Professional Color Cream 8.31, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 52
+        },
+        {
+          "sku": "SK 3 · 10.31",
+          "name": "Professional Color Cream 10.31, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 53
+        },
+        {
+          "sku": "SK 3 · 5.75",
+          "name": "Professional Color Cream 5.75, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 54
+        },
+        {
+          "sku": "SK 3 · 7.75",
+          "name": "Professional Color Cream 7.75, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 55
+        },
+        {
+          "sku": "SK 3 · 10.66",
+          "name": "Professional Color Cream 10.66, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 56
+        },
+        {
+          "sku": "SK 3 · 0.66",
+          "name": "Professional Color Cream 0.66, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 550,
+          "sourceLine": 57
+        },
+        {
+          "sku": "SK-colorchart",
+          "name": "Professional Color Chart — палитра, подарок",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 0,
+          "sourceLine": 58,
+          "gift": true,
+          "sourceListPriceMinor": 4800
+        }
+      ],
+      "note": "Заказ от 15.09.2026 по указанию пользователя; инвойс PI0220260916-Regina Barskaa от 16.09.2026. Поставка в пути, не прибыла; дату приёмки и склад не назначали. Товары 3 622,24 CNY, доставка грузовиком по инвойсу 200 CNY, итого 3 822,24 CNY. Для рублёвой оценки применён установленный курс 14 RUB/CNY; отдельный фактический курс оплаты этого заказа не подтверждён. Доставка до Москвы, хранение, разгрузка и прочая фактическая логистика не указаны и в эти 200 CNY не подставлены. 58 строк, 377 учётных единиц: 376 платных и 1 бесплатная палитра (в инвойсе цена палитры 48 CNY, сумма 0). Наборы 800 мл × 2 и 260 мл × 2 учтены как наборы, не как отдельные флаконы. Оттенки 6.31, 8.31 и 10.31 повторены в исходнике по 10 шт. дважды, строки сохранены без удаления: требуется сверка у поставщика. Для красок идентификатор строки состоит из модели SK 3 и оттенка. Наименование SKUK502B сохранено по инвойсу; применение требует уточнения. Подготовка к продаже — только расчётная модель, не факт расхода."
+    },
+    {
+      "id": "invoice-PI0220260629-20260629",
+      "sourceRevision": 2,
+      "entity": "unknown",
+      "reference": "SINKO STYLING · инвойс 29.06.2026",
+      "supplier": "YOGI Enterprise Co., Ltd.",
+      "date": "2026-06-29",
+      "invoiceDate": "2026-06-29",
+      "invoiceNumber": "PI0220260629",
+      "status": "transit",
+      "receivedDate": "",
+      "expectedDate": "",
+      "warehouse": "",
+      "currency": "CNY",
+      "rateUnits": 140000,
+      "deliveryCurrency": "CNY",
+      "deliveryMinor": 20000,
+      "deliveryKop": 280000,
+      "allocation": "value",
+      "sourceGoodsMinor": 450766,
+      "sourceTotalMinor": 470766,
+      "lines": [
+        {
+          "sku": "C151615",
+          "name": "Natural Energy Boost Cream, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 2061,
+          "sourceLine": 1
+        },
+        {
+          "sku": "C104703",
+          "name": "Macadamia Smooth Perfection Hair Serum, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 20,
+          "priceMinor": 1987,
+          "sourceLine": 2
+        },
+        {
+          "sku": "SKTS100",
+          "name": "Tea Tree Nourishing Spray, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 20,
+          "priceMinor": 626,
+          "sourceLine": 3
+        },
+        {
+          "sku": "SKTC300",
+          "name": "Tea Tree Curly Defining Cream, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 16,
+          "priceMinor": 1340,
+          "sourceLine": 4
+        },
+        {
+          "sku": "SKUK501",
+          "name": "Brazilian Keratin Purifying Shampoo, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1354,
+          "sourceLine": 5
+        },
+        {
+          "sku": "SKUK5022",
+          "name": "Brazilian Keratin Treatment FM 4%, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 2495,
+          "sourceLine": 6
+        },
+        {
+          "sku": "SKUK502B",
+          "name": "Brazilian Keratin Treatment (FM Free) Blue, 500 мл — название по инвойсу",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 6168,
+          "sourceLine": 7
+        },
+        {
+          "sku": "SKUK503",
+          "name": "Brazilian Keratin Daily Shampoo №3, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1730,
+          "sourceLine": 8
+        },
+        {
+          "sku": "SKUK504",
+          "name": "Brazilian Keratin Daily Conditioner №4, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1730,
+          "sourceLine": 9
+        },
+        {
+          "sku": "SKBR500",
+          "name": "Bond Repair Complex and Collagen, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1899,
+          "sourceLine": 10
+        },
+        {
+          "sku": "SKPS220",
+          "name": "Scalp Exfoliating with Tea Tree Oil, 220 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1350,
+          "sourceLine": 11
+        },
+        {
+          "sku": "C151609",
+          "name": "Argan Oil Nourishing Shampoo, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1120,
+          "sourceLine": 12
+        },
+        {
+          "sku": "C151610",
+          "name": "Argan Oil Nourishing Conditioner, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1840,
+          "sourceLine": 13
+        },
+        {
+          "sku": "C151611",
+          "name": "Moringa Deep Cleanse Shampoo, 500 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1136,
+          "sourceLine": 14
+        },
+        {
+          "sku": "C151616",
+          "name": "Argan Oil Nourishing Shampoo, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 900,
+          "sourceLine": 15
+        },
+        {
+          "sku": "C151617",
+          "name": "Argan Oil Nourishing Conditioner, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1280,
+          "sourceLine": 16
+        },
+        {
+          "sku": "C151618",
+          "name": "Moringa Deep Cleanse Shampoo, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 950,
+          "sourceLine": 17
+        },
+        {
+          "sku": "C151612",
+          "name": "Keratin Repair Serum, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1450,
+          "sourceLine": 18
+        },
+        {
+          "sku": "SKSM300",
+          "name": "Scalp Moisturizing Masque, 250 мл — объём по инвойсу",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1150,
+          "sourceLine": 19
+        },
+        {
+          "sku": "C151619",
+          "name": "Tea Tree Rejuvenating Shampoo, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1250,
+          "sourceLine": 20
+        },
+        {
+          "sku": "C151620",
+          "name": "Tea Tree Rejuvenating Conditioner, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1300,
+          "sourceLine": 21
+        },
+        {
+          "sku": "C151621",
+          "name": "Tea Tree Rejuvenating Hair Mask, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1575,
+          "sourceLine": 22
+        },
+        {
+          "sku": "SKLC200",
+          "name": "Leave-in Cream Protection and Hair Treatment, 200 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1050,
+          "sourceLine": 23
+        },
+        {
+          "sku": "C151623",
+          "name": "Organic Ginger Shampoo, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 950,
+          "sourceLine": 24
+        },
+        {
+          "sku": "C151622",
+          "name": "Organic Ginger Hair Mask, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1800,
+          "sourceLine": 25
+        },
+        {
+          "sku": "SKAS300",
+          "name": "Moringa Anti-Dandruff Shampoo, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1050,
+          "sourceLine": 26
+        },
+        {
+          "sku": "SKMS300",
+          "name": "Macadamia Oil Hydrating Nourishing Shampoo, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1000,
+          "sourceLine": 27
+        },
+        {
+          "sku": "SKDS300",
+          "name": "Mint Deep Cleansing Shampoo, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 1000,
+          "sourceLine": 28
+        },
+        {
+          "sku": "SKPS300",
+          "name": "Silver Shampoo, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 3,
+          "priceMinor": 1117,
+          "sourceLine": 29
+        },
+        {
+          "sku": "C151058",
+          "name": "Glycoprotein Luxury Salon Hair Treatment, 300 мл",
+          "brand": "SINKO STYLING",
+          "qty": 10,
+          "priceMinor": 4000,
+          "sourceLine": 30
+        },
+        {
+          "sku": "C151624",
+          "name": "Ginger Hair Strengthen Shampoo, 200 мл",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 590,
+          "sourceLine": 31
+        },
+        {
+          "sku": "SK-colorchart",
+          "name": "Professional Color Chart — палитра",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 4800,
+          "sourceLine": 32
+        },
+        {
+          "sku": "SK 3 · 2.0",
+          "name": "Professional Color Cream 2.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 550,
+          "sourceLine": 33
+        },
+        {
+          "sku": "SK 3 · 3.0",
+          "name": "Professional Color Cream 3.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 550,
+          "sourceLine": 34
+        },
+        {
+          "sku": "SK 3 · 5.0",
+          "name": "Professional Color Cream 5.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 550,
+          "sourceLine": 35
+        },
+        {
+          "sku": "SK 3 · 6.0",
+          "name": "Professional Color Cream 6.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 550,
+          "sourceLine": 36
+        },
+        {
+          "sku": "SK 3 · 7.0",
+          "name": "Professional Color Cream 7.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 550,
+          "sourceLine": 37
+        },
+        {
+          "sku": "SK 3 · 8.0",
+          "name": "Professional Color Cream 8.0, 100 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 550,
+          "sourceLine": 38
+        },
+        {
+          "sku": "SKDV-3",
+          "name": "Oxidant Developer 3%, 1000 мл",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 920,
+          "sourceLine": 39
+        }
+      ],
+      "note": "Проформа от 29.06.2026: 39 позиций, 302 единицы. Поставка в пути. Курс оплаты подтверждён: 14 RUB/CNY. Товары 4 507,66 CNY, доставка по инвойсу 200 CNY, всего 4 707,66 CNY (65 907,24 RUB). Юрлицо, склад и дата приёмки не указаны."
+    },
+    {
+      "id": "packing-PI0220261026-20261118",
+      "sourceRevision": 4,
+      "entity": "unknown",
+      "reference": "SINKO STYLING · отгрузка 18.11.2026 · NM-5276",
+      "supplier": "Guangzhou YOGI Enterprise Co., Ltd.",
+      "date": "2026-11-18",
+      "shippedDate": "2026-11-18",
+      "invoiceDate": "2026-11-10",
+      "invoiceNumber": "PI0220261026-Regina",
+      "status": "received",
+      "receivedDate": "2026-12-02",
+      "expectedDate": "",
+      "warehouse": "Римский проезд",
+      "currency": "CNY",
+      "rateUnits": 135500,
+      "deliveryCurrency": "RUB",
+      "deliveryMinor": 4168000,
+      "deliveryKop": 4168000,
+      "allocation": "quantity",
+      "packingList": {
+        "date": "2026-11-10",
+        "number": "PI0220261026-Regina",
+        "shippingMark": "NM-5276",
+        "cartons": 11,
+        "grossKg": 120,
+        "cbm": 0.4,
+        "source": "Packing List (装箱单), 2026-11-10"
+      },
+      "note": "Партия NM-5276, PI0220261026-Regina. Упаковочный лист от 10.11.2026, отгрузка 18.11.2026, фактическая приёмка 02.12.2026 на склад «Римский проезд». 26 строк, 373 единицы, включая 100 бесплатных помп (40 белых, 40 золотых и 20 SKUKB) и 20 FM FREE SKUK502 — досылка ранее оплаченной недостачи по PI0220261008-Regina, без доплаты за товар. В приёмке от 02.11 уже записано 20 шт. SKUK502, требуется сверка фактического количества. 11 коробок, 120 кг брутто и 0,4 м³ по упаковочному листу. Оплачиваемый вес 165 кг брутто с палетой, деревянной обрешёткой и упаковкой. Доставка 37 180 ₽, грузчики и довоз до склада 4 500 ₽, итого 41 680 ₽. Доставка 225,33 ₽/кг, со всеми расходами 252,61 ₽/кг брутто. В карточке 41 680 ₽ распределены по количеству, веса отдельных позиций не указаны. Закупочные цены 22 позиций предварительные по прайс-листу: 3 266,05 CNY (44 255,03 ₽ по курсу 13,55 ₽/CNY с округлением по строкам). Владельца ИП/ООО требуется уточнить. Объём C151616, C151617 и C151618 — 250 мл по китайскому прайсу. Для белых и золотых помп временные учётные артикулы NO-SKU.",
+      "lines": [
+        {
+          "sku": "C151616",
+          "name": "Argan Oil Nourishing Shampoo, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 900,
+          "sourceLine": 9,
+          "packSpec": "250ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151617",
+          "name": "Argan Oil Nourishing Conditioner, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1280,
+          "sourceLine": 10,
+          "packSpec": "250ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151618",
+          "name": "Moringa Deep Cleanse Shampoo, 250 мл",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 950,
+          "sourceLine": 11,
+          "packSpec": "250ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151612",
+          "name": "Keratin Repair Serum",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1450,
+          "sourceLine": 12,
+          "packSpec": "100ml*48",
+          "pcsPerCarton": 48,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151613",
+          "name": "Travel size",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1350,
+          "sourceLine": 13,
+          "packSpec": "80ml*3*44",
+          "pcsPerCarton": 44,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151619",
+          "name": "Tea tree nourishing shampoo",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1250,
+          "sourceLine": 14,
+          "packSpec": "300ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151621",
+          "name": "Tea tree nourishing mask",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1575,
+          "sourceLine": 15,
+          "packSpec": "300ml",
+          "pcsPerCarton": 48,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151623",
+          "name": "Organic Ginger Shampoo",
+          "brand": "SINKO STYLING",
+          "qty": 21,
+          "priceMinor": 950,
+          "sourceLine": 16,
+          "packSpec": "300ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151622",
+          "name": "Organic Ginger Hair Mask",
+          "brand": "SINKO STYLING",
+          "qty": 21,
+          "priceMinor": 1800,
+          "sourceLine": 17,
+          "packSpec": "300ml",
+          "pcsPerCarton": 48,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C102246",
+          "name": "Sinko Advanced natural style & straightening cream(for resistance hair)",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 2650,
+          "sourceLine": 18,
+          "packSpec": "800ml*2*12",
+          "pcsPerCarton": 12,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C102258",
+          "name": "Sinko styling natural styling cream(for resistance hair)",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 2650,
+          "sourceLine": 19,
+          "packSpec": "800ml*2*12",
+          "pcsPerCarton": 12,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151605",
+          "name": "Splex No.0(colagen)",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1553,
+          "sourceLine": 20,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151603",
+          "name": "Splex No.1(treatment for damaged hair)",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1972,
+          "sourceLine": 21,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151607",
+          "name": "Splex No.1(treatment for heathy hair)",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 1972,
+          "sourceLine": 22,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "C151604",
+          "name": "Splex No.2(fixer)",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 599,
+          "sourceLine": 23,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "D200106",
+          "name": "Sinko Styling 9in1 Straightening Cream ( One step rebonding )",
+          "brand": "SINKO STYLING",
+          "qty": 6,
+          "priceMinor": 1200,
+          "sourceLine": 24,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "D200115",
+          "name": "Sinko Crystalizeing Hair Straightening Cream Hair NO.1",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 850,
+          "sourceLine": 25,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "D200128",
+          "name": "Sinko Neutralizer For Curly Hair NO.2",
+          "brand": "SINKO STYLING",
+          "qty": 5,
+          "priceMinor": 500,
+          "sourceLine": 26,
+          "packSpec": "450ml*40",
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "NO-SKU-WHITE-PUMP-PI0220261026",
+          "name": "White pump head + cap",
+          "brand": "SINKO STYLING",
+          "qty": 40,
+          "priceMinor": 0,
+          "sourceLine": 27,
+          "packSpec": null,
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": 1,
+          "priceNote": "Бесплатные помпы. Партия несёт долю общей доставки."
+        },
+        {
+          "sku": "NO-SKU-GOLD-PUMP-PI0220261026",
+          "name": "Golden pump head + cap",
+          "brand": "SINKO STYLING",
+          "qty": 40,
+          "priceMinor": 0,
+          "sourceLine": 28,
+          "packSpec": null,
+          "pcsPerCarton": 40,
+          "cartonsOnPackingList": null,
+          "priceNote": "Бесплатные помпы. Партия несёт долю общей доставки."
+        },
+        {
+          "sku": "SKTC300",
+          "name": "Tea tree Curly Defining cream",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1340,
+          "sourceLine": 29,
+          "packSpec": "300ml*48",
+          "pcsPerCarton": 48,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "SKLC200",
+          "name": "LEAVE IN CREAM PROTECTION AND HAIR TREATMENT",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1050,
+          "sourceLine": 30,
+          "packSpec": "200ml*48",
+          "pcsPerCarton": 48,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "SKAS300",
+          "name": "Sinko Styling MORINGA ANTI-DANDRUFF SHAMPOO 300ml",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1050,
+          "sourceLine": 31,
+          "packSpec": "300ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": 1,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "SKMS300",
+          "name": "Sinko Styling MACADAMIA OIL HYDRATING NOURISHING SHAMPOO 300ml",
+          "brand": "SINKO STYLING",
+          "qty": 15,
+          "priceMinor": 1000,
+          "sourceLine": 32,
+          "packSpec": "300ml*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": null,
+          "priceSource": "Китайский прайс производителя «ПРАЙС СИНКО от китайцев.pdf» (цена по артикулу; не новый инвойс)"
+        },
+        {
+          "sku": "SKUK502",
+          "name": "SINKO STYLING BRAZILIAN KERATIN TREATMENT",
+          "brand": "SINKO STYLING",
+          "qty": 20,
+          "priceMinor": 0,
+          "sourceLine": 33,
+          "packSpec": "500*36",
+          "pcsPerCarton": 36,
+          "cartonsOnPackingList": 1,
+          "referencePriceMinor": 6168,
+          "priceNote": "Досылка из ранее оплаченной партии. 20 шт. уже числятся в приёмке от 02.11.2026. Складской остаток по этой строке ожидает сверки.",
+          "stockPending": true
+        },
+        {
+          "sku": "SKUKB",
+          "name": "Pump head",
+          "brand": "SINKO STYLING",
+          "qty": 20,
+          "priceMinor": 0,
+          "sourceLine": 34,
+          "packSpec": null,
+          "pcsPerCarton": null,
+          "cartonsOnPackingList": null,
+          "priceNote": "Бесплатные помпы. Партия несёт долю общей доставки."
+        }
+      ],
+      "pricingSource": "Supplier price list (historical reference); payment rate RUB/CNY 13.55 confirmed by user 19.11.2026",
+      "expenses": [
+        {
+          "label": "Доставка",
+          "date": "2026-12-02",
+          "amountKop": 3718000
+        },
+        {
+          "label": "Грузчики и довоз до склада",
+          "date": "2026-12-02",
+          "amountKop": 450000
+        }
+      ],
+      "billableWeightKg": 165
+    }
+  ]
+}
