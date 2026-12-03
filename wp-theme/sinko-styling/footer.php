@@ -22,7 +22,7 @@ $education = function_exists( 'sinko_get_education_url' ) ? sinko_get_education_
 			·
 			<a href="<?php echo esc_url( $education ); ?>"><?php esc_html_e( 'Обучение', 'sinko-styling' ); ?></a>
 		</nav>
-		<p><?php esc_html_e( 'Контакты и юридические тексты правятся в админке WordPress.', 'sinko-styling' ); ?></p>
+		<p><a href="tel:+79254920163">+7 (925) 492-01-63</a> · <a href="mailto:prokerastase@yandex.ru">prokerastase@yandex.ru</a></p>
 	</div>
 </footer>
 <?php wp_footer(); ?>
