@@ -1,0 +1,397 @@
+/* SINKO STYLING — site header (two-level, L’Oréal Professionnel architecture) */
+
+:root {
+  --sinko-header-ink: #111111;
+  --sinko-header-line: #e6e6e6;
+  --sinko-header-bg: #ffffff;
+  --sinko-header-muted: #6b6b6b;
+  /* Reference L’Oréal slot is ~156×60 for a wide mark.
+     SINKO logo asset ratio ≈ 740×845 — slot follows that ratio so text is not cropped. */
+  --sinko-logo-slot-w: 112px;
+  --sinko-logo-slot-h: 128px;
+  --sinko-header-logo-pad-y: 14px;
+  --sinko-header-nav-h: 54px;
+  --sinko-header-font: "Montserrat", Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sinko-header-safe-top: 0px;
+}
+
+body.admin-bar {
+  --sinko-header-safe-top: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar {
+    --sinko-header-safe-top: 46px;
+  }
+}
+
+.sinko-header {
+  position: sticky;
+  top: var(--sinko-header-safe-top);
+  z-index: 1000;
+  background: var(--sinko-header-bg);
+  color: var(--sinko-header-ink);
+  border-bottom: 1px solid var(--sinko-header-line);
+  font-family: var(--sinko-header-font);
+  transition: box-shadow 0.2s ease;
+}
+
+.sinko-header.is-scrolled {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.sinko-header.is-scrolled .sinko-header__logo-row {
+  --sinko-header-logo-pad-y: 6px;
+  --sinko-logo-slot-w: 72px;
+  --sinko-logo-slot-h: 82px;
+}
+
+.sinko-header.is-scrolled .sinko-header__nav {
+  --sinko-header-nav-h: 48px;
+}
+
+.sinko-header__logo-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  justify-items: center;
+  padding: var(--sinko-header-logo-pad-y) 16px 10px;
+  transition: padding 0.2s ease;
+  position: relative;
+  z-index: 2;
+  background: var(--sinko-header-bg);
+}
+
+@media (min-width: 901px) {
+  .sinko-header__logo-row {
+    grid-template-columns: 1fr;
+    padding: var(--sinko-header-logo-pad-y) 24px 14px;
+  }
+
+  .sinko-header__burger,
+  .sinko-header__search-toggle {
+    display: none !important;
+  }
+}
+
+.logo-slot {
+  position: relative;
+  width: var(--sinko-logo-slot-w);
+  height: var(--sinko-logo-slot-h);
+  max-width: 100%;
+  overflow: hidden;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.logo-slot__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-slot__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.logo-slot__fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-slot__fallback-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #4a9d24;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.logo-slot__fallback-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.logo-slot__fallback-text strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.logo-slot__fallback-text small {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+}
+
+.sinko-header button,
+.sinko-header .sinko-header__icon-btn,
+.sinko-header .sinko-header__link,
+.sinko-header .sinko-header__search-submit,
+.sinko-header .sinko-header__search-close {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+}
+
+.sinko-header__icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sinko-header-ink) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 !important;
+  min-height: 44px !important;
+  line-height: 1 !important;
+}
+
+.sinko-header__burger-lines,
+.sinko-header__burger-lines::before,
+.sinko-header__burger-lines::after {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  position: relative;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sinko-header__burger-lines::before,
+.sinko-header__burger-lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.sinko-header__burger-lines::before { top: -6px; }
+.sinko-header__burger-lines::after { top: 6px; }
+
+.sinko-header.is-nav-open .sinko-header__burger-lines {
+  background: transparent;
+}
+
+.sinko-header.is-nav-open .sinko-header__burger-lines::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.sinko-header.is-nav-open .sinko-header__burger-lines::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.sinko-header__nav {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: var(--sinko-header-nav-h);
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  transition: min-height 0.2s ease;
+  background: var(--sinko-header-bg);
+}
+
+@media (min-width: 901px) {
+  .sinko-header__nav {
+    display: flex;
+  }
+}
+
+.sinko-header__link {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--sinko-header-nav-h);
+  padding: 0 8px !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--sinko-header-ink) !important;
+  font-family: inherit !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent !important;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  line-height: 1.2 !important;
+}
+
+.sinko-header__link:hover,
+.sinko-header__link:focus-visible {
+  color: #000 !important;
+  border-bottom-color: #111 !important;
+  background: transparent !important;
+}
+
+.sinko-header__link.is-active {
+  border-bottom-color: #111 !important;
+}
+
+.sinko-header__search-link {
+  letter-spacing: 0.04em;
+}
+
+.sinko-header__search-icon {
+  flex: 0 0 auto;
+}
+
+.sinko-header__search-panel {
+  border-top: 1px solid var(--sinko-header-line);
+  background: #fff;
+  padding: 14px 16px 16px;
+}
+
+.sinko-header__search-panel[hidden] {
+  display: none !important;
+}
+
+.sinko-header__search-form {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.sinko-header__search-input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid var(--sinko-header-line);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background: #fafafa;
+  color: var(--sinko-header-ink);
+}
+
+.sinko-header__search-submit,
+.sinko-header__search-close {
+  height: 44px !important;
+  border: 1px solid var(--sinko-header-ink) !important;
+  background: var(--sinko-header-ink) !important;
+  color: #fff !important;
+  padding: 0 16px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 44px !important;
+}
+
+.sinko-header__search-close {
+  background: #fff !important;
+  color: var(--sinko-header-ink) !important;
+  min-width: 44px;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+
+.sinko-header-offset {
+  display: none;
+}
+
+/* Mobile / tablet drawer */
+@media (max-width: 900px) {
+  .sinko-header__nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--sinko-header-line);
+    padding: 8px 0 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: min(70vh, 480px);
+    overflow: auto;
+  }
+
+  .sinko-header.is-nav-open .sinko-header__nav {
+    display: flex;
+  }
+
+  .sinko-header__link {
+    justify-content: flex-start;
+    padding: 0 20px !important;
+    min-height: 48px;
+    font-size: 15px !important;
+    border-bottom: 1px solid transparent !important;
+  }
+
+  .sinko-header__link:hover,
+  .sinko-header__link:focus-visible,
+  .sinko-header__link.is-active {
+    border-bottom-color: transparent;
+    background: #f7f7f7;
+  }
+
+  .sinko-header__search-link {
+    display: none !important;
+  }
+
+  .sinko-header__search-form {
+    grid-template-columns: 1fr auto;
+  }
+
+  .sinko-header__search-submit {
+    display: none;
+  }
+
+  .logo-slot {
+    width: 68px;
+    height: 78px;
+  }
+}
+
+@media (max-width: 390px) {
+  .logo-slot {
+    width: 60px;
+    height: 68px;
+  }
+
+  .sinko-header__logo-row {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* Avoid double sticky headers from Hello Elementor on pages that still print site-header */
+body.sinko-has-custom-header .site-header {
+  display: none !important;
+}
