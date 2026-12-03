@@ -3194,7 +3194,7 @@
         + "<p class='market-data-note'>" + (loadedWB ? "Загружен ИП. ООО ещё не подключено. Финансовый результат пока не рассчитан." : connected ? "Предварительный расчёт — в разделе «Прибыль». Часть затрат требует уточнения." : "Два отдельных кабинета: ИП и ООО. Можно смотреть вместе или по отдельности.") + "</p>"
         + "<span class='market-open'>Открыть площадку <span aria-hidden='true'>↗</span></span></a>";
     }
-    return marketHeading("MA DISTRIBUTION / ОБЗОР", "Бизнес на одном экране", "Выберите площадку, чтобы перейти к продажам, прибыли и магазинам.")
+    return marketHeading("MAAT DISTRIBUTION / ОБЗОР", "Бизнес на одном экране", "Выберите площадку, чтобы перейти к продажам, прибыли и магазинам.")
       + marketPeriodForm(state)
       + letuReportNotice(state)
       + "<div class='market-overview-meta'><span><i class='live-dot'></i> " + (1 + (wbStore() ? 1 : 0) + (window.OzonDashboard && window.OzonDashboard.ready() ? 1 : 0)) + " из 3 площадок с данными</span><span>ИП и ООО — раздельный учёт</span></div>"
@@ -3283,7 +3283,7 @@
       : purchasePage ? "Личный журнал закупок и складских движений. Записи сохраняются в текущем браузере. Сохраните резервную копию для переноса на другое устройство."
       : sitePage ? "Сводка посещений сайта. Имена, телефоны и почта сюда не попадают. Заявки из мессенджера с визитами не складываются."
       : footer.dataset.originalText;
-    document.title = "MA Distribution — " + (overview ? "обзор бизнеса" : bankPage ? "банк ООО КЛМ" : leadsPage ? "входящие оптовые заявки" : directPage ? "прямые заказы клиентов" : purchasePage ? "закупки и склад" : expensePage ? "расходы ИП / ООО" : sitePage ? "сайт" : channel ? (channel === "wb" ? "Wildberries" : "Ozon") : "Л’Этуаль");
+    document.title = "MAAT Distribution — " + (overview ? "обзор бизнеса" : bankPage ? "банк ООО КЛМ" : leadsPage ? "входящие оптовые заявки" : directPage ? "прямые заказы клиентов" : purchasePage ? "закупки и склад" : expensePage ? "расходы ИП / ООО" : sitePage ? "сайт" : channel ? (channel === "wb" ? "Wildberries" : "Ozon") : "Л’Этуаль");
   }
 
   function render() {

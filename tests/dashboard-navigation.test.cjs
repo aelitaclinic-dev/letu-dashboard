@@ -3,7 +3,7 @@ const vm = require('vm');
 const assert = require('assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
-assert.match(html, /<a class="brand-home" href="#overview"[^>]*>MA Distribution<\/a>/);
+assert.match(html, /<a class="brand-home" href="#overview"[^>]*>MAAT Distribution<\/a>/);
 assert.match(html.match(/<nav class="market-nav"[\s\S]*?<\/nav>/)[0], /href="#unit"/);
 
 function dashboard(at, hash) {
