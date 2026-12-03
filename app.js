@@ -2391,8 +2391,7 @@
         return;
       }
       var paidMonth = row.paidMonth || String(row.date || "").slice(0, 7);
-      var incomplete = (row.needs && row.needs.length) || row.amountKop == null || !row.channelScope || row.channelScope === "unknown" || (!row.methodConfirmed && row.expenseKind !== "ens-topup");
-      if (incomplete) bucket.incomplete += 1;
+      if ((!paidMonth || monthInRange(paidMonth, start, end)) && expenseRowIncomplete(row)) bucket.incomplete += 1;
       if (row.status === "planned") {
         if (row.amountKop == null) bucket.plannedUnknown += 1;
         else bucket.plannedKop += row.amountKop;
@@ -2401,6 +2400,8 @@
       if (row.status === "paid" && row.amountKop != null && paidMonth && monthInRange(paidMonth, start, end)) {
         bucket.paidKop += row.amountKop;
         bucket.paidCount += 1;
+        if (row.bankConfirmed) bucket.bankConfirmedKop += row.amountKop;
+        else if (row.expenseKind === "ens-topup" && row.paymentConfirmedByUser) bucket.userConfirmedEnsKop += row.amountKop;
       } else if (row.status === "paid" && row.amountKop != null && paidMonth && !monthInRange(paidMonth, start, end)) {
         bucket.paidOutsideKop += row.amountKop;
       } else if (row.status === "paid" && row.amountKop != null && row.paidYear) {
@@ -2428,7 +2429,7 @@
   }
 
   function emptyExpenseBucket() {
-    return { paidKop: 0, paidCount: 0, paidOutsideKop: 0, paidMonthUnknown: 0, accountedKop: 0, accountedKnown: 0, accountedUndefined: 0, plannedKop: 0, plannedUnknown: 0, incomplete: 0 };
+    return { paidKop: 0, paidCount: 0, paidOutsideKop: 0, paidMonthUnknown: 0, bankConfirmedKop: 0, userConfirmedEnsKop: 0, accountedKop: 0, accountedKnown: 0, accountedUndefined: 0, plannedKop: 0, plannedUnknown: 0, incomplete: 0 };
   }
 
   function expenseOptions(list, selected, placeholder) {
@@ -2450,7 +2451,7 @@
   }
 
   function expenseRowIncomplete(row) {
-    return (row.needs && row.needs.length) || row.amountKop == null || !row.channelScope || row.channelScope === "unknown" || !row.methodConfirmed || needsReviewExpense(row);
+    return (row.needs && row.needs.length) || row.amountKop == null || !row.channelScope || row.channelScope === "unknown" || (!row.methodConfirmed && row.expenseKind !== "ens-topup") || needsReviewExpense(row);
   }
 
   function renderExpenses() {
@@ -2483,14 +2484,21 @@
       var item = summary[id];
       var planned = "Нет записей";
       if (item.plannedUnknown && item.plannedKop) planned = expenseAmount(item.plannedKop) + ", и ещё есть запись без суммы";
-      else if (item.plannedUnknown) planned = "Сумма неизвестна";
+      else if (item.plannedUnknown) planned = "Без указанной суммы · записей: " + item.plannedUnknown;
       else if (item.plannedKop) planned = expenseAmount(item.plannedKop);
       var paidText = item.paidKop ? expenseAmount(item.paidKop) : (item.paidOutsideKop ? "В этом периоде оплат нет" : "Нет записей");
+      var reconciliationDate = id === "ooo" && book.oooReconciledThrough;
+      var allocationText = item.accountedUndefined
+        ? (item.accountedKnown ? money(item.accountedKnown) + " · распределение остальных расходов уточняется" : "Распределение по периодам и площадкам уточняется")
+        : money(item.accountedKnown);
       return "<div class='profit-business'><h3>" + esc(entityLabel(id)) + "</h3>"
+        + (reconciliationDate ? "<p class='muted'>Оплаты сверены по " + esc(dayText(reconciliationDate)) + "</p>" : "")
         + "<p><b>Оплачено по журналу за период:</b> " + esc(paidText) + (item.paidMonthUnknown ? ". Месяц части оплат нужно уточнить." : "") + "</p>"
-        + "<p><b>Учтено в расходах периода:</b> " + esc(item.accountedKop == null ? "Не определены" : money(item.accountedKop)) + "</p>"
+        + (reconciliationDate ? "<p><b>Подтверждено выпиской:</b> " + esc(money(item.bankConfirmedKop)) + "</p>" : "")
+        + (item.userConfirmedEnsKop ? "<p><b>Пополнение ЕНС по подтверждению оплаты:</b> " + esc(money(item.userConfirmedEnsKop)) + "</p>" : "")
+        + "<p><b>Распределение расходов:</b> " + esc(allocationText) + "</p>"
         + "<p><b>Планируемые:</b> " + esc(planned) + "</p>"
-        + "<p><b>Не хватает данных:</b> " + esc(String(item.incomplete)) + "</p>"
+        + "<p><b>Записей к уточнению:</b> " + esc(String(item.incomplete)) + "</p>"
         + (item.paidOutsideKop ? "<p class='muted'>Оплаты вне выбранного периода: " + esc(money(item.paidOutsideKop)) + ". В эту цифру периода они не входят.</p>" : "")
         + "</div>";
     }
@@ -2523,7 +2531,7 @@
     return "<section id='expenses'><div class='unit-heading'><h2>Расходы бизнеса</h2><span class='unit-date'>ИП и ООО отдельно</span></div>"
       + (expenseLoadError ? "<p class='warn' role='alert'>" + esc(expenseLoadError) + "</p>" : "")
       + "<div class='unit-intro'><strong>Здесь платежи и расходы периода не смешиваются.</strong> ИП и ООО не складываются в одну прибыль. " + esc(book.note || "") + " Новые записи сохраняются только в этом браузере. Цены, карточки и остатки в магазинах не меняются.</div>"
-      + (window.BankLedger && expenseEntity !== "ip" ? window.BankLedger.expensePanel(filters.category) : "")
+      + (window.BankLedger && expenseEntity !== "ip" && (!book.oooReconciledThrough || filters.category === "declarations" || filters.category === "marking") ? window.BankLedger.expensePanel(filters.category) : "")
       + "<nav class='market-sections' aria-label='Страницы расходов'><a href='#expenses'>Все расходы</a>" + book.categories.filter(function(c) { return ["declarations","bank-fees","taxes","courier","marking","services","unclassified","fines"].indexOf(c.id) >= 0; }).map(function(c) { return "<a href='#expenses/" + esc(c.id) + "/ooo'>" + esc(c.label) + "</a>"; }).join("") + "</nav>"
       + "<div class='profit-presets'>" + switcher + "</div>"
       + "<form id='expense-filters' class='filters'>"
