@@ -33,6 +33,21 @@ FILES = [
     "assets/js/academy.js",
     "assets/images/logo-sinko-styling.jpg",
     "assets/images/logo-sinko-styling.png",
+    "assets/images/academy-hero-temp.jpg",
+    "assets/images/academy-hero-mobile-temp.jpg",
+    "assets/images/academy-video-cover-temp.jpg",
+    "assets/images/academy-intro-temp.jpg",
+    "assets/images/academy-process-temp.jpg",
+    "assets/images/teacher-process-temp.jpg",
+    "assets/images/teaser-levels-temp.jpg",
+    "assets/images/teaser-video-temp.jpg",
+    "assets/images/teaser-practice-temp.jpg",
+    "assets/images/teaser-cities-temp.jpg",
+    "assets/images/program-keratin-temp.jpg",
+    "assets/images/program-botox-temp.jpg",
+    "assets/images/program-splex-temp.jpg",
+    "assets/images/program-curly-temp.jpg",
+    "assets/images/program-chemical-temp.jpg",
 ]
 
 

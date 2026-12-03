@@ -27,22 +27,14 @@
   });
 
   const programSelect = document.getElementById('sinko-program');
-  root.querySelectorAll('.academy-signup-link').forEach((el) => {
-    el.addEventListener('click', () => {
-      const program = el.getAttribute('data-program');
-      if (program && programSelect) {
-        programSelect.value = program;
-      }
-    });
-  });
-
-  root.querySelectorAll('.academy-card__toggle').forEach((el) => {
-    el.addEventListener('click', () => {
-      const program = el.getAttribute('data-program');
-      if (program && programSelect) {
-        programSelect.value = program;
-      }
-    });
+  const fillProgram = (el) => {
+    const program = el.getAttribute('data-program');
+    if (program && programSelect) {
+      programSelect.value = program;
+    }
+  };
+  root.querySelectorAll('.academy-signup-link, .academy-card__toggle').forEach((el) => {
+    el.addEventListener('click', () => fillProgram(el));
   });
 
   root.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -57,4 +49,51 @@
       history.pushState(null, '', id);
     });
   });
+
+  const video = root.querySelector('.academy-video');
+  const playBtn = root.querySelector('.academy-video__play');
+  const dialog = root.querySelector('.academy-video__dialog');
+  const playerHost = root.querySelector('[data-player]');
+  if (video && playBtn && dialog && playerHost) {
+    const buildEmbed = (url) => {
+      if (!url) return '';
+      try {
+        const u = new URL(url, window.location.origin);
+        if (u.hostname.includes('youtu')) {
+          let id = u.searchParams.get('v');
+          if (!id && u.hostname.includes('youtu.be')) id = u.pathname.slice(1);
+          if (!id && u.pathname.includes('/embed/')) id = u.pathname.split('/embed/')[1];
+          if (id) {
+            return `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="Academy video" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          }
+        }
+        if (u.hostname.includes('vimeo.com')) {
+          const id = u.pathname.split('/').filter(Boolean).pop();
+          if (id) {
+            return `<iframe src="https://player.vimeo.com/video/${id}?autoplay=1" title="Academy video" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          }
+        }
+        if (/\.(mp4|webm)(\?|$)/i.test(u.pathname)) {
+          return `<video src="${url}" controls autoplay playsinline></video>`;
+        }
+      } catch (e) {
+        return '';
+      }
+      return '';
+    };
+
+    playBtn.addEventListener('click', () => {
+      const url = video.getAttribute('data-video-url');
+      playerHost.innerHTML = buildEmbed(url);
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', 'open');
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      playerHost.innerHTML = '';
+    });
+  }
 })();
