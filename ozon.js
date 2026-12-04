@@ -195,7 +195,7 @@
         + '<div><dt>Выплата после удержаний Ozon</dt><dd>' + esc(money(c.payoutKop)) + '</dd></div>'
         + '<div><dt>Чистая прибыль</dt><dd>' + esc(money(c.netKop)) + '</dd></div>'
         + '<div><dt>Маржинальность</dt><dd>' + esc((c.marginBps / 100).toFixed(2).replace('.', ',')) + '%</dd></div>'
-        + '</dl><p class="ozon-caption">' + esc(row.qtyNote) + ' ' + esc(row.dimsNote) + ' Сейчас в кабинете стоит ' + esc(money(row.cabinetPriceRub * 100)) + ', старая цена ' + esc(money(row.cabinetOldPriceRub * 100)) + '. Эта страница её не меняет.</p></article>';
+        + '</dl><p class="ozon-caption">' + esc(row.qtyNote) + ' ' + esc(row.dimsNote) + ' В кабинете стоит ' + esc(money(row.cabinetPriceRub * 100)) + (row.cabinetOldPriceRub ? ', старая цена ' + esc(money(row.cabinetOldPriceRub * 100)) : ', старая цена не задана') + '.</p></article>';
     }).join('');
     var t = sheaPricing.totals;
     return '<section class="ozon-shea" id="ozon-shea"><h3>MOCHEQI Shea · рекомендуемые цены FBS</h3>'
@@ -203,7 +203,7 @@
       + '<div class="ozon-shea-cards">' + rows + '</div>'
       + '<p>518 мл: на Ozon этот объём невозможно продать по цене 2 942,00 ₽ из индекса кабинета без убытка. Даже при прямой логистике 46,00 ₽ убыток около 90 ₽. Итоговая цена — 3 161,00 ₽, нижняя цена без минуса на московском заказе. К цене конкурента она не подгонялась.</p>'
       + '<p>318 мл и 738 мл: в индексе цен кабинета минимума нет, витрина Ozon с этой сети не открылась. Цена конкурента не подставлена. Итог — та же нижняя цена без минуса при логистике 46 ₽.</p>'
-      + '<p>Сейчас в кабинете стоит 6 143,00 ₽, 7 672,00 ₽ и 9 291,00 ₽. Эта страница цены не меняет. На складе Ozon «Склад Римский» выставлено по файлу склада: 318 мл — 5 шт., 518 мл — 7 шт., 738 мл — 8 шт.</p>'
+      + '<p>В кабинете стоят эти цены: 2 543,00 ₽, 3 161,00 ₽ и 3 990,00 ₽. Акции не включены. На складе Ozon «Склад Римский»: 318 мл — 5 шт., 518 мл — 7 шт., 738 мл — 8 шт.</p>'
       + '<p class="ozon-caption">На телефоне широкую таблицу можно листать вбок.</p>'
       + '<div class="ozon-table-wrap"><table class="ozon-table"><thead><tr><th>Объём</th><th>Себестоимость</th><th>Остаток</th><th>Цена конкурента без Ozon Карты</th><th>Зелёная цена конкурента</th><th>Комиссия</th><th>Все расходы Ozon</th><th>Налог</th><th>Точка безубыточности</th><th>Цена +5%</th><th>Цена +10%</th><th>Итоговая цена продавца</th><th>Ожидаемая зелёная цена</th><th>К перечислению</th><th>Чистая прибыль/шт.</th><th>Маржа</th></tr></thead><tbody>'
       + sheaPricing.rows.map(function (row) {
