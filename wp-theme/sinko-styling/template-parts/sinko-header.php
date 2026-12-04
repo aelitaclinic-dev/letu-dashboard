@@ -20,9 +20,8 @@ $logo_url = file_exists( $logo_png )
 	? get_stylesheet_directory_uri() . '/assets/images/logo-sinko-styling.png'
 	: get_stylesheet_directory_uri() . '/assets/images/logo-sinko-styling.jpg';
 
-$link_academy     = function_exists( 'sinko_get_education_url' ) ? sinko_get_education_url() : home_url( '/education/' );
-$link_partners    = is_front_page() ? '#partners' : home_url( '/#partners' );
-$link_diagnostics = is_front_page() ? '#diagnostics' : home_url( '/#diagnostics' );
+$link_academy  = function_exists( 'sinko_get_education_url' ) ? sinko_get_education_url() : home_url( '/education/' );
+$link_partners = is_front_page() ? '#partners' : home_url( '/#partners' );
 
 $current = '';
 if ( is_page_template( 'page-templates/academy.php' ) || is_page( 'education' ) ) {
@@ -260,9 +259,12 @@ $sinko_render_mega = static function ( $mega_id, $toggle_id, $panel_id, $label, 
 		);
 		?>
 
+		<span class="sinko-header__link sinko-header__link--label" id="sinko-reconstruction-label" role="text">
+			<span><?php esc_html_e( 'Реконструкция волос', 'sinko-styling' ); ?></span>
+		</span>
+
 		<a class="sinko-header__link<?php echo 'academy' === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url( $link_academy ); ?>"><?php esc_html_e( 'Обучение', 'sinko-styling' ); ?></a>
 		<a class="sinko-header__link" href="<?php echo esc_url( $link_partners ); ?>"><?php esc_html_e( 'Сотрудничество', 'sinko-styling' ); ?></a>
-		<a class="sinko-header__link" href="<?php echo esc_url( $link_diagnostics ); ?>"><?php esc_html_e( 'Диагностика', 'sinko-styling' ); ?></a>
 		<button
 			class="sinko-header__link sinko-header__search-link"
 			id="sinko-search-toggle"
