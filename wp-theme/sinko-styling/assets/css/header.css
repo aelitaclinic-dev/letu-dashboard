@@ -243,9 +243,18 @@ body.admin-bar {
   line-height: 1.2 !important;
 }
 
-.sinko-header__link--label {
-  cursor: default;
-  pointer-events: none;
+.sinko-mega__inner--list {
+  max-width: 720px;
+}
+
+.sinko-mega__list--primary {
+  gap: 14px;
+  max-width: 36rem;
+}
+
+.sinko-mega__list--primary .sinko-mega__stub {
+  white-space: normal;
+  max-width: 100%;
 }
 
 .sinko-header__link:hover,
