@@ -45,37 +45,17 @@ function sinko_get_bitrix_webhook_url() {
 }
 
 /**
- * @param array<string,string> $lead
+ * @param array<string,mixed> $fields
  * @return true|WP_Error
  */
-function sinko_send_footer_lead_to_bitrix( $lead ) {
+function sinko_send_lead_to_bitrix( $fields ) {
 	$webhook_url = sinko_get_bitrix_webhook_url();
 	if ( '' === $webhook_url ) {
 		return new WP_Error( 'missing_webhook', 'Bitrix webhook is not configured' );
 	}
 
 	$payload = array(
-		'fields' => array(
-			'TITLE'       => sprintf( 'Подписка с сайта SINKO STYLING: %s %s', $lead['last_name'], $lead['first_name'] ),
-			'NAME'        => $lead['first_name'],
-			'LAST_NAME'   => $lead['last_name'],
-			'PHONE'       => array(
-				array(
-					'VALUE'      => $lead['phone'],
-					'VALUE_TYPE' => 'WORK',
-				),
-			),
-			'EMAIL'       => array(
-				array(
-					'VALUE'      => $lead['email'],
-					'VALUE_TYPE' => 'WORK',
-				),
-			),
-			'SOURCE_ID'   => 'WEB',
-			'COMMENTS'    => 'Форма подписки в подвале сайта sinkostyling.ru',
-			'OPENED'      => 'Y',
-			'ASSIGNED_BY_ID' => 1,
-		),
+		'fields' => $fields,
 	);
 
 	$response = wp_remote_post(
@@ -97,6 +77,36 @@ function sinko_send_footer_lead_to_bitrix( $lead ) {
 	}
 
 	return true;
+}
+
+/**
+ * @param array<string,string> $lead
+ * @return true|WP_Error
+ */
+function sinko_send_footer_lead_to_bitrix( $lead ) {
+	return sinko_send_lead_to_bitrix(
+		array(
+			'TITLE'          => sprintf( 'Подписка с сайта SINKO STYLING: %s %s', $lead['last_name'], $lead['first_name'] ),
+			'NAME'           => $lead['first_name'],
+			'LAST_NAME'      => $lead['last_name'],
+			'PHONE'          => array(
+				array(
+					'VALUE'      => $lead['phone'],
+					'VALUE_TYPE' => 'WORK',
+				),
+			),
+			'EMAIL'          => array(
+				array(
+					'VALUE'      => $lead['email'],
+					'VALUE_TYPE' => 'WORK',
+				),
+			),
+			'SOURCE_ID'      => 'WEB',
+			'COMMENTS'       => 'Форма подписки в подвале сайта sinkostyling.ru',
+			'OPENED'         => 'Y',
+			'ASSIGNED_BY_ID' => 1,
+		)
+	);
 }
 
 /**

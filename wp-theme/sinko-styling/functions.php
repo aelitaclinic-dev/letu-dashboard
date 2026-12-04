@@ -15,6 +15,7 @@ require_once get_stylesheet_directory() . '/inc/home-slider.php';
 require_once get_stylesheet_directory() . '/inc/footer-data.php';
 require_once get_stylesheet_directory() . '/inc/legal-pages.php';
 require_once get_stylesheet_directory() . '/inc/footer-capture.php';
+require_once get_stylesheet_directory() . '/inc/partnership-capture.php';
 
 add_action(
 	'wp_enqueue_scripts',

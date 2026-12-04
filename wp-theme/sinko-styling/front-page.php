@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $img    = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/images/';
 $shop   = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 $slides = function_exists( 'sinko_get_home_slides' ) ? sinko_get_home_slides() : array();
+$partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_unslash( $_GET['partner_lead'] ) ) : '';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -196,7 +197,43 @@ $slides = function_exists( 'sinko_get_home_slides' ) ? sinko_get_home_slides() :
 			</div>
 			<div class="panel" id="lead-form">
 				<h3><?php esc_html_e( 'Форма заявки', 'sinko-styling' ); ?></h3>
-				<p class="lead" style="margin-bottom:0"><?php esc_html_e( 'Подключите форму Elementor / Fluent Forms с полями имя, телефон, город и роль — вебхук Битрикс24.', 'sinko-styling' ); ?></p>
+				<p class="lead partner-lead__hint"><?php esc_html_e( 'Заполните форму, и мы отправим заявку в Битрикс24.', 'sinko-styling' ); ?></p>
+				<?php if ( 'ok' === $partner_lead_status ) : ?>
+					<p class="partner-lead__notice partner-lead__notice--ok"><?php esc_html_e( 'Спасибо! Заявка отправлена в Битрикс24.', 'sinko-styling' ); ?></p>
+				<?php elseif ( 'saved' === $partner_lead_status ) : ?>
+					<p class="partner-lead__notice partner-lead__notice--warn"><?php esc_html_e( 'Заявка сохранена, но не отправлена в Битрикс: проверьте webhook.', 'sinko-styling' ); ?></p>
+				<?php elseif ( in_array( $partner_lead_status, array( 'empty', 'error' ), true ) ) : ?>
+					<p class="partner-lead__notice partner-lead__notice--warn"><?php esc_html_e( 'Проверьте заполнение обязательных полей.', 'sinko-styling' ); ?></p>
+				<?php endif; ?>
+				<form class="partner-lead" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+					<input type="hidden" name="action" value="sinko_partnership_lead">
+					<?php wp_nonce_field( 'sinko_partnership_lead', 'sinko_partnership_nonce' ); ?>
+					<label>
+						<span><?php esc_html_e( 'Имя*', 'sinko-styling' ); ?></span>
+						<input type="text" name="sinko_first_name" required autocomplete="given-name">
+					</label>
+					<label>
+						<span><?php esc_html_e( 'Фамилия*', 'sinko-styling' ); ?></span>
+						<input type="text" name="sinko_last_name" required autocomplete="family-name">
+					</label>
+					<label>
+						<span><?php esc_html_e( 'Контактный телефон*', 'sinko-styling' ); ?></span>
+						<input type="tel" name="sinko_phone" required autocomplete="tel">
+					</label>
+					<label>
+						<span><?php esc_html_e( 'Электронный адрес*', 'sinko-styling' ); ?></span>
+						<input type="email" name="sinko_email" required autocomplete="email">
+					</label>
+					<label>
+						<span><?php esc_html_e( 'Город', 'sinko-styling' ); ?></span>
+						<input type="text" name="sinko_city" autocomplete="address-level2">
+					</label>
+					<label>
+						<span><?php esc_html_e( 'Роль (мастер / салон / магазин)', 'sinko-styling' ); ?></span>
+						<input type="text" name="sinko_role" autocomplete="organization-title">
+					</label>
+					<button type="submit" class="btn partner-lead__submit"><?php esc_html_e( 'Отправить заявку', 'sinko-styling' ); ?></button>
+				</form>
 			</div>
 		</div>
 	</section>

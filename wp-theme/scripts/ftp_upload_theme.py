@@ -37,6 +37,7 @@ FILES = [
     "inc/footer-data.php",
     "inc/legal-pages.php",
     "inc/footer-capture.php",
+    "inc/partnership-capture.php",
     "page-templates/legal.php",
     "assets/css/footer.css",
     "assets/css/legal.css",

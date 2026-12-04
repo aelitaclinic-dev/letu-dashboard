@@ -253,6 +253,49 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .courses { margin: 0; padding-left: 18px; color: var(--muted); }
 .courses li { margin-bottom: 8px; }
 
+.partner-lead {
+  display: grid;
+  gap: 10px;
+}
+.partner-lead label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.partner-lead input {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 12px;
+  font-size: 15px;
+  background: #fff;
+}
+.partner-lead input:focus {
+  outline: 2px solid #111;
+  outline-offset: 1px;
+}
+.partner-lead__submit.btn {
+  margin-top: 6px;
+  width: fit-content;
+}
+.partner-lead__hint {
+  margin-bottom: 12px;
+}
+.partner-lead__notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.partner-lead__notice--ok {
+  background: #edf8ef;
+  color: #1b5b2d;
+}
+.partner-lead__notice--warn {
+  background: #fff4de;
+  color: #7b5f22;
+}
+
 .footer {
   border-top: 1px solid var(--line); padding: 40px 0 28px; background: #fff;
 }
