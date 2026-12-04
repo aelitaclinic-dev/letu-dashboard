@@ -396,7 +396,7 @@ body.sinko-has-custom-header .site-header {
   display: none !important;
 }
 
-/* ——— Products mega menu ——— */
+/* ——— Hair care mega menu (L’Oréal-like structure, SINKO styling) ——— */
 .sinko-mega {
   position: static;
   flex: 1 1 0;
@@ -419,11 +419,21 @@ body.sinko-has-custom-header .site-header {
   right: 0;
   top: 100%;
   width: 100%;
-  background: #fff;
+  background: #f5f5f5;
   border-bottom: 1px solid var(--sinko-header-line);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
   z-index: 40;
-  padding: 28px 16px 24px;
+  padding: 28px 16px 32px;
+}
+
+/* Invisible bridge so cursor can move from label to panel without closing. */
+.sinko-mega__panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
 }
 
 .sinko-mega__panel[hidden] {
@@ -433,53 +443,59 @@ body.sinko-has-custom-header .site-header {
 .sinko-mega__inner {
   width: min(1120px, 100%);
   margin: 0 auto;
+}
+
+.sinko-mega__heading {
+  margin: 0 0 22px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--sinko-header-ink);
+  text-transform: none;
+}
+
+.sinko-mega__columns {
   display: grid;
-  grid-template-columns: minmax(220px, 280px) 1fr;
-  gap: 0;
-  min-height: 240px;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 0 48px;
+  align-items: start;
 }
 
 .sinko-mega__sidebar {
-  border-right: 1px solid var(--sinko-header-line);
-  padding-right: 20px;
   display: grid;
   align-content: start;
-  gap: 4px;
+  gap: 2px;
 }
 
 .sinko-mega__section {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 12px 10px 14px !important;
+  justify-content: flex-start;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 0 !important;
   border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
   color: var(--sinko-header-ink) !important;
   font-family: inherit !important;
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+  text-transform: none;
   text-align: left;
   cursor: pointer;
-  position: relative;
+  box-shadow: none !important;
 }
 
 .sinko-mega__section.is-active {
-  background: #f7f7f7 !important;
-}
-
-.sinko-mega__section.is-active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 3px;
-  background: #4a9d24;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
 }
 
 .sinko-mega__chevron {
@@ -488,34 +504,19 @@ body.sinko-has-custom-header .site-header {
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(-45deg);
-  opacity: 0.55;
+  opacity: 0.7;
   flex: 0 0 auto;
+  margin-top: 1px;
 }
 
 .sinko-mega__content {
-  padding-left: 28px;
   display: grid;
-  gap: 20px;
   align-content: start;
+  min-height: 280px;
 }
 
 .sinko-mega__pane[hidden] {
   display: none !important;
-}
-
-.sinko-mega__groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 40px;
-}
-
-.sinko-mega__group-title {
-  margin: 0 0 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sinko-header-ink);
 }
 
 .sinko-mega__list {
@@ -523,53 +524,20 @@ body.sinko-has-custom-header .site-header {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
-.sinko-mega__list a {
+.sinko-mega__stub {
   display: inline-block;
-  color: #222 !important;
-  text-decoration: none !important;
+  color: #222;
   font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.35;
   text-transform: none;
   letter-spacing: 0;
-  background: transparent !important;
-  border: 0 !important;
-  padding: 0 !important;
-}
-
-.sinko-mega__list a:hover,
-.sinko-mega__list a:focus-visible {
-  color: #000;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.sinko-mega__section-all,
-.sinko-mega__all {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--sinko-header-ink);
-  border-bottom: 1px solid currentColor;
-  width: fit-content;
-}
-
-.sinko-mega__all {
-  margin-top: 4px;
-}
-
-.sinko-mega__section-all:hover,
-.sinko-mega__all:hover {
-  color: #4a9d24;
+  cursor: default;
+  user-select: none;
 }
 
 @media (max-width: 900px) {
@@ -592,9 +560,13 @@ body.sinko-has-custom-header .site-header {
     width: 100%;
     border: 0;
     box-shadow: none;
-    padding: 0 0 8px;
-    background: #fff;
+    padding: 8px 0 12px;
+    background: #f7f7f7;
     z-index: 1;
+  }
+
+  .sinko-mega__panel::before {
+    display: none;
   }
 
   .sinko-header.is-nav-open {
@@ -605,50 +577,35 @@ body.sinko-has-custom-header .site-header {
     z-index: 1100;
   }
 
-  .sinko-mega__inner {
+  .sinko-mega__heading {
+    margin: 8px 20px 16px;
+    font-size: 24px;
+  }
+
+  .sinko-mega__columns {
     grid-template-columns: 1fr;
-    min-height: 0;
+    gap: 8px;
   }
 
   .sinko-mega__sidebar {
-    border-right: 0;
-    padding: 0;
+    padding: 0 20px;
     gap: 0;
   }
 
   .sinko-mega__section {
+    width: 100%;
     min-height: 44px;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-    font-size: 13px !important;
-    background: #fafafa !important;
+    justify-content: space-between;
+    font-size: 14px !important;
     border-bottom: 1px solid var(--sinko-header-line) !important;
   }
 
-  .sinko-mega__section.is-active {
-    background: #f2f2f2 !important;
-  }
-
   .sinko-mega__content {
-    padding: 0;
+    min-height: 0;
+    padding: 8px 20px 4px;
   }
 
-  .sinko-mega__pane {
-    padding: 12px 20px 8px;
-    border-bottom: 1px solid var(--sinko-header-line);
-  }
-
-  .sinko-mega__groups {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .sinko-mega__all,
-  .sinko-mega__section-all {
-    margin: 8px 20px 12px;
-  }
-
-  .sinko-mega__all {
-    display: inline-flex;
+  .sinko-mega__list {
+    gap: 10px;
   }
 }

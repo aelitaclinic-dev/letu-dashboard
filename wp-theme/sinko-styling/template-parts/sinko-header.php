@@ -2,6 +2,9 @@
 /**
  * Two-level site header (L’Oréal Professionnel architecture, SINKO STYLING brand).
  *
+ * Global template part: get_template_part( 'template-parts/sinko', 'header' )
+ * from header.php / front-page.php — applies site-wide.
+ *
  * @package Sinko_Styling
  */
 
@@ -9,7 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 $home     = home_url( '/' );
 $logo_png = get_stylesheet_directory() . '/assets/images/logo-sinko-styling.png';
 $logo_jpg = get_stylesheet_directory() . '/assets/images/logo-sinko-styling.jpg';
@@ -23,14 +25,55 @@ $link_partners    = is_front_page() ? '#partners' : home_url( '/#partners' );
 $link_diagnostics = is_front_page() ? '#diagnostics' : home_url( '/#diagnostics' );
 
 $current = '';
-if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || is_product() ) ) {
-	$current = 'products';
-} elseif ( is_page_template( 'page-templates/academy.php' ) || is_page( 'education' ) ) {
+if ( is_page_template( 'page-templates/academy.php' ) || is_page( 'education' ) ) {
 	$current = 'academy';
 }
 
-$mega_sections = function_exists( 'sinko_get_products_mega_tree' ) ? sinko_get_products_mega_tree() : array();
-$default_section = ! empty( $mega_sections[0]['id'] ) ? (string) $mega_sections[0]['id'] : 'care';
+$care_sections = array(
+	array(
+		'id'     => 'type',
+		'title'  => 'Тип продукта',
+		'arrow'  => true,
+		'items'  => array(
+			'Шампунь',
+			'Кондиционер',
+			'Маска',
+			'Сыворотка',
+			'Спрей',
+			'Масло',
+			'Крем',
+			'Термозащита',
+			'Несмываемый уход',
+			'Пре-шампунь',
+			'Крем-уход',
+			'Рефилы',
+		),
+	),
+	array(
+		'id'    => 'gamma',
+		'title' => 'Гамма',
+		'arrow' => true,
+		'items' => array(),
+	),
+	array(
+		'id'    => 'innovations',
+		'title' => 'Последние инновации',
+		'arrow' => true,
+		'items' => array(),
+	),
+	array(
+		'id'    => 'salon-services',
+		'title' => 'Услуги в салонах',
+		'arrow' => false,
+		'items' => array(),
+	),
+	array(
+		'id'    => 'find-salon',
+		'title' => 'Найти салон',
+		'arrow' => false,
+		'items' => array(),
+	),
+);
 ?>
 <header class="sinko-header" id="sinko-header" data-sticky>
 	<div class="sinko-header__logo-row">
@@ -84,107 +127,65 @@ $default_section = ! empty( $mega_sections[0]['id'] ) ? (string) $mega_sections[
 	</div>
 
 	<nav class="sinko-header__nav" id="sinko-nav" aria-label="<?php esc_attr_e( 'Основное меню', 'sinko-styling' ); ?>">
-		<div class="sinko-mega<?php echo 'products' === $current ? ' is-current' : ''; ?>" id="sinko-mega" data-default-section="<?php echo esc_attr( $default_section ); ?>">
+		<div class="sinko-mega" id="sinko-mega" data-default-section="type">
 			<button
-				class="sinko-header__link sinko-mega__toggle<?php echo 'products' === $current ? ' is-active' : ''; ?>"
-				id="sinko-products-toggle"
+				class="sinko-header__link sinko-mega__toggle"
+				id="sinko-care-toggle"
 				type="button"
 				aria-expanded="false"
 				aria-controls="sinko-mega-panel"
 				aria-haspopup="true"
 			>
-				<span><?php esc_html_e( 'Продукты', 'sinko-styling' ); ?></span>
+				<span><?php esc_html_e( 'Уход за волосами', 'sinko-styling' ); ?></span>
 			</button>
 
 			<div class="sinko-mega__panel" id="sinko-mega-panel" hidden>
 				<div class="sinko-mega__inner">
-					<div class="sinko-mega__sidebar" role="tablist" aria-label="<?php esc_attr_e( 'Разделы продуктов', 'sinko-styling' ); ?>">
-						<?php foreach ( $mega_sections as $index => $section ) : ?>
-							<?php
-							$section_id = (string) $section['id'];
-							$is_default = 0 === $index;
-							?>
-							<button
-								class="sinko-mega__section<?php echo $is_default ? ' is-active' : ''; ?>"
-								type="button"
-								role="tab"
-								id="sinko-mega-tab-<?php echo esc_attr( $section_id ); ?>"
-								aria-selected="<?php echo $is_default ? 'true' : 'false'; ?>"
-								aria-controls="sinko-mega-panel-<?php echo esc_attr( $section_id ); ?>"
-								data-section="<?php echo esc_attr( $section_id ); ?>"
-							>
-								<span><?php echo esc_html( $section['title'] ); ?></span>
-								<span class="sinko-mega__chevron" aria-hidden="true"></span>
-							</button>
-						<?php endforeach; ?>
-					</div>
+					<p class="sinko-mega__heading"><?php esc_html_e( 'Уход за волосами', 'sinko-styling' ); ?></p>
+					<div class="sinko-mega__columns">
+						<div class="sinko-mega__sidebar" role="tablist" aria-label="<?php esc_attr_e( 'Разделы ухода', 'sinko-styling' ); ?>">
+							<?php foreach ( $care_sections as $index => $section ) : ?>
+								<?php $is_default = 0 === $index; ?>
+								<button
+									class="sinko-mega__section<?php echo $is_default ? ' is-active' : ''; ?>"
+									type="button"
+									role="tab"
+									id="sinko-mega-tab-<?php echo esc_attr( $section['id'] ); ?>"
+									aria-selected="<?php echo $is_default ? 'true' : 'false'; ?>"
+									aria-controls="sinko-mega-panel-<?php echo esc_attr( $section['id'] ); ?>"
+									data-section="<?php echo esc_attr( $section['id'] ); ?>"
+								>
+									<span><?php echo esc_html( $section['title'] ); ?></span>
+									<?php if ( ! empty( $section['arrow'] ) ) : ?>
+										<span class="sinko-mega__chevron" aria-hidden="true"></span>
+									<?php endif; ?>
+								</button>
+							<?php endforeach; ?>
+						</div>
 
-					<div class="sinko-mega__content">
-						<?php foreach ( $mega_sections as $index => $section ) : ?>
-							<?php
-							$section_id = (string) $section['id'];
-							$is_default = 0 === $index;
-							?>
-							<div
-								class="sinko-mega__pane<?php echo $is_default ? ' is-active' : ''; ?>"
-								id="sinko-mega-panel-<?php echo esc_attr( $section_id ); ?>"
-								role="tabpanel"
-								aria-labelledby="sinko-mega-tab-<?php echo esc_attr( $section_id ); ?>"
-								data-section="<?php echo esc_attr( $section_id ); ?>"
-								<?php echo $is_default ? '' : 'hidden'; ?>
-							>
-								<div class="sinko-mega__groups">
-									<?php
-									$groups       = array();
-									$current_group = array(
-										'title' => '',
-										'links' => array(),
-									);
-									foreach ( $section['children'] as $child ) {
-										if ( ! empty( $child['heading'] ) ) {
-											if ( $current_group['title'] || $current_group['links'] ) {
-												$groups[] = $current_group;
-											}
-											$current_group = array(
-												'title' => $child['title'],
-												'links' => array(),
-											);
-											continue;
-										}
-										$current_group['links'][] = $child;
-									}
-									if ( $current_group['title'] || $current_group['links'] ) {
-										$groups[] = $current_group;
-									}
-									foreach ( $groups as $group ) :
-										?>
-										<div class="sinko-mega__group">
-											<?php if ( $group['title'] ) : ?>
-												<p class="sinko-mega__group-title"><?php echo esc_html( $group['title'] ); ?></p>
-											<?php endif; ?>
-											<?php if ( $group['links'] ) : ?>
-												<ul class="sinko-mega__list">
-													<?php foreach ( $group['links'] as $link ) : ?>
-														<li>
-															<a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['title'] ); ?></a>
-														</li>
-													<?php endforeach; ?>
-												</ul>
-											<?php endif; ?>
-										</div>
-									<?php endforeach; ?>
+						<div class="sinko-mega__content">
+							<?php foreach ( $care_sections as $index => $section ) : ?>
+								<?php $is_default = 0 === $index; ?>
+								<div
+									class="sinko-mega__pane<?php echo $is_default ? ' is-active' : ''; ?>"
+									id="sinko-mega-panel-<?php echo esc_attr( $section['id'] ); ?>"
+									role="tabpanel"
+									aria-labelledby="sinko-mega-tab-<?php echo esc_attr( $section['id'] ); ?>"
+									data-section="<?php echo esc_attr( $section['id'] ); ?>"
+									<?php echo $is_default ? '' : 'hidden'; ?>
+								>
+									<?php if ( ! empty( $section['items'] ) ) : ?>
+										<ul class="sinko-mega__list">
+											<?php foreach ( $section['items'] as $label ) : ?>
+												<li>
+													<span class="sinko-mega__stub" tabindex="0"><?php echo esc_html( $label ); ?></span>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
 								</div>
-								<?php if ( ! empty( $section['url'] ) && '#' !== $section['url'] ) : ?>
-									<a class="sinko-mega__section-all" href="<?php echo esc_url( $section['url'] ); ?>">
-										<?php echo esc_html( sprintf( __( 'Смотреть раздел «%s»', 'sinko-styling' ), $section['title'] ) ); ?>
-									</a>
-								<?php endif; ?>
-							</div>
-						<?php endforeach; ?>
-
-						<a class="sinko-mega__all" href="<?php echo esc_url( $shop_url ); ?>">
-							<?php esc_html_e( 'Все продукты', 'sinko-styling' ); ?>
-						</a>
+							<?php endforeach; ?>
+						</div>
 					</div>
 				</div>
 			</div>

@@ -13,7 +13,7 @@
   ].filter(Boolean);
 
   const mega = document.getElementById('sinko-mega');
-  const productsToggle = document.getElementById('sinko-products-toggle');
+  const careToggle = document.getElementById('sinko-care-toggle');
   const megaPanel = document.getElementById('sinko-mega-panel');
   const sectionButtons = mega ? Array.from(mega.querySelectorAll('.sinko-mega__section')) : [];
   const panes = mega ? Array.from(mega.querySelectorAll('.sinko-mega__pane')) : [];
@@ -55,25 +55,29 @@
     });
   };
 
+  const resetDefaultSection = () => {
+    const preferred = mega?.dataset.defaultSection || sectionButtons[0]?.dataset.section || 'type';
+    activateSection(preferred);
+  };
+
   const openMega = () => {
-    if (!mega || !megaPanel || !productsToggle) return;
+    if (!mega || !megaPanel || !careToggle) return;
     mega.classList.add('is-open');
     megaPanel.hidden = false;
-    productsToggle.setAttribute('aria-expanded', 'true');
-    productsToggle.classList.add('is-open');
+    careToggle.setAttribute('aria-expanded', 'true');
+    careToggle.classList.add('is-open');
     closeSearch();
-    const preferred = mega.dataset.defaultSection || sectionButtons[0]?.dataset.section;
-    if (preferred) activateSection(preferred);
+    resetDefaultSection();
   };
 
   const closeMega = (restoreFocus) => {
-    if (!mega || !megaPanel || !productsToggle) return;
+    if (!mega || !megaPanel || !careToggle) return;
     const wasOpen = mega.classList.contains('is-open');
     mega.classList.remove('is-open');
     megaPanel.hidden = true;
-    productsToggle.setAttribute('aria-expanded', 'false');
-    productsToggle.classList.remove('is-open');
-    if (restoreFocus && wasOpen) productsToggle.focus();
+    careToggle.setAttribute('aria-expanded', 'false');
+    careToggle.classList.remove('is-open');
+    if (restoreFocus && wasOpen) careToggle.focus();
   };
 
   const toggleMega = () => {
@@ -97,9 +101,9 @@
 
   let openedByHover = false;
 
-  productsToggle?.addEventListener('click', (event) => {
+  careToggle?.addEventListener('click', (event) => {
     event.preventDefault();
-    // Hover already opened the panel; ignore the trailing click so it does not instantly close.
+    // Desktop hover already opened the panel; ignore the trailing click.
     if (isDesktop() && openedByHover && mega?.classList.contains('is-open')) {
       openedByHover = false;
       return;
@@ -113,10 +117,19 @@
       if (isDesktop()) activateSection(btn.dataset.section);
     });
     btn.addEventListener('focus', () => activateSection(btn.dataset.section));
-    btn.addEventListener('click', () => activateSection(btn.dataset.section));
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      activateSection(btn.dataset.section);
+    });
   });
 
-  if (mega && productsToggle) {
+  // Placeholder items must not navigate or scroll.
+  megaPanel?.addEventListener('click', (event) => {
+    const stub = event.target.closest('.sinko-mega__stub, .sinko-mega__section');
+    if (stub) event.preventDefault();
+  });
+
+  if (mega && careToggle) {
     let leaveTimer = null;
     const clearLeave = () => {
       if (leaveTimer) {
@@ -131,7 +144,7 @@
       leaveTimer = window.setTimeout(() => {
         openedByHover = false;
         closeMega(false);
-      }, 180);
+      }, 160);
     };
 
     const hoverOpen = () => {
@@ -141,14 +154,18 @@
       openedByHover = true;
     };
 
-    productsToggle.addEventListener('mouseenter', hoverOpen);
+    // Open when pointer enters the nav label; keep open across label → panel.
+    careToggle.addEventListener('mouseenter', hoverOpen);
+    mega.addEventListener('mouseenter', () => {
+      if (!isDesktop()) return;
+      clearLeave();
+    });
     megaPanel?.addEventListener('mouseenter', () => {
       if (!isDesktop()) return;
       clearLeave();
       openedByHover = false;
     });
-    productsToggle.addEventListener('mouseleave', scheduleLeave);
-    megaPanel?.addEventListener('mouseleave', scheduleLeave);
+    mega.addEventListener('mouseleave', scheduleLeave);
   }
 
   document.addEventListener('click', (event) => {
@@ -169,13 +186,8 @@
 
   nav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
-      if (!link.closest('.sinko-mega__panel') || !isDesktop()) {
-        setNavOpen(false);
-      }
-      if (link.closest('.sinko-mega__panel')) {
-        closeMega(false);
-        setNavOpen(false);
-      }
+      setNavOpen(false);
+      closeMega(false);
     });
   });
 
