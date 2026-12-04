@@ -101,7 +101,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'image' => $img . 'slide-inoa-temp.jpg',
 					'name'  => '[Australian Essential Oil]',
 					'desc'  => 'Перманентный крем-краситель SINKO STYLING, 100 мл.',
-					'cta'   => 'Все оттенки',
+					'cta'   => 'Все продукты',
 					// No dedicated shades page yet on sinkostyling.ru.
 					'cta_url' => '',
 				),
@@ -127,7 +127,6 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 						<article class="<?php echo esc_attr( $card_class ); ?>">
 							<div class="color-teaser__media">
 								<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php echo esc_attr( $is_aeo ? 'SINKO STYLING Australian Essential Oil 9/11 — временное фото' : __( 'Временное фото', 'sinko-styling' ) ); ?>" loading="lazy" decoding="async">
-								<span class="color-teaser__temp"><?php esc_html_e( 'Временное фото', 'sinko-styling' ); ?></span>
 							</div>
 							<div class="color-teaser__caption">
 								<p class="color-teaser__name">
