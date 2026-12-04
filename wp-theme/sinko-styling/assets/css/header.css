@@ -203,12 +203,12 @@ body.admin-bar {
   display: none;
   position: relative;
   z-index: 1;
-  width: min(1180px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 24px));
   margin: 0 auto;
   min-height: var(--sinko-header-nav-h);
   align-items: stretch;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
   transition: min-height 0.2s ease;
   background: var(--sinko-header-bg);
 }
@@ -226,12 +226,12 @@ body.admin-bar {
   justify-content: center;
   gap: 8px;
   min-height: var(--sinko-header-nav-h);
-  padding: 0 8px !important;
+  padding: 0 6px !important;
   border: 0 !important;
   background: none !important;
   color: var(--sinko-header-ink) !important;
   font-family: inherit !important;
-  font-size: 17px !important;
+  font-size: 15px !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -512,6 +512,10 @@ body.sinko-has-custom-header .site-header {
 .sinko-mega__content {
   display: grid;
   align-content: start;
+  min-height: 220px;
+}
+
+#sinko-mega-care .sinko-mega__content {
   min-height: 360px;
 }
 
