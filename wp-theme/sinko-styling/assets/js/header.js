@@ -121,6 +121,11 @@
       event.preventDefault();
       activateSection(btn.dataset.section);
     });
+    btn.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      activateSection(btn.dataset.section);
+    });
   });
 
   // Placeholder items must not navigate or scroll.

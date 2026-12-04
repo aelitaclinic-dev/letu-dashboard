@@ -512,7 +512,7 @@ body.sinko-has-custom-header .site-header {
 .sinko-mega__content {
   display: grid;
   align-content: start;
-  min-height: 280px;
+  min-height: 360px;
 }
 
 .sinko-mega__pane[hidden] {
