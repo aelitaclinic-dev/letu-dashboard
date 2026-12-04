@@ -49,6 +49,7 @@ FILES = [
     "assets/images/hero-slide-color.jpg",
     "assets/images/hero-slide-reconstruction.jpg",
     "assets/images/hero-slide-education.jpg",
+    "assets/images/slide-inoa-temp.jpg",
     "assets/images/logo-sinko-styling.jpg",
     "assets/images/logo-sinko-styling.png",
     "assets/images/academy-hero-temp.jpg",

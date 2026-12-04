@@ -97,7 +97,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'desc'  => 'Краситель-блеск с мягким покрытием и холодным нюансом',
 				),
 				array(
-					'image' => $img . 'hero-slide-reconstruction.jpg',
+					'image' => $img . 'slide-inoa-temp.jpg',
 					'name'  => '[Inoa]',
 					'desc'  => 'На основе масла. Без аммиака. Палитра из 87 оттенков',
 				),
