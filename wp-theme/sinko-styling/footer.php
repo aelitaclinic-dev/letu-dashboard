@@ -111,24 +111,33 @@ $render_link = static function ( $item ) {
 
 				<p class="sinko-footer__heading sinko-footer__heading--spaced"><?php esc_html_e( 'Наши официальные партнеры', 'sinko-styling' ); ?></p>
 				<?php if ( ! empty( $data['partners'] ) ) : ?>
-					<div class="sinko-footer__partners">
+					<div class="sinko-footer__partners" role="list">
 						<?php foreach ( (array) $data['partners'] as $partner ) : ?>
 							<?php
-							$abbr = ! empty( $partner['abbr'] )
+							$label  = (string) ( $partner['label'] ?? '' );
+							$url    = (string) ( $partner['url'] ?? '' );
+							$image  = (string) ( $partner['image'] ?? '' );
+							$active = ! empty( $partner['active'] ) && $url;
+							$abbr   = ! empty( $partner['abbr'] )
 								? (string) $partner['abbr']
-								: mb_substr( $partner['label'] ?? 'P', 0, 1 );
+								: mb_substr( $label !== '' ? $label : 'P', 0, 1 );
+							$class  = 'sinko-footer__partner' . ( $active ? '' : ' sinko-footer__partner--inactive' );
 							?>
-							<?php if ( ! empty( $partner['url'] ) ) : ?>
-								<a class="sinko-footer__partner" href="<?php echo esc_url( $partner['url'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $partner['label'] ?? '' ); ?>">
-									<?php if ( ! empty( $partner['image'] ) ) : ?>
-										<img src="<?php echo esc_url( $partner['image'] ); ?>" alt="<?php echo esc_attr( $partner['label'] ?? '' ); ?>" width="56" height="56">
+							<?php if ( $active ) : ?>
+								<a class="<?php echo esc_attr( $class ); ?>" role="listitem" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $label ); ?>" title="<?php echo esc_attr( $label ); ?>">
+									<?php if ( $image ) : ?>
+										<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $label ); ?>" width="56" height="56" decoding="async">
 									<?php else : ?>
 										<span><?php echo esc_html( $abbr ); ?></span>
 									<?php endif; ?>
 								</a>
 							<?php else : ?>
-								<span class="sinko-footer__partner" aria-label="<?php echo esc_attr( $partner['label'] ?? '' ); ?>">
-									<span><?php echo esc_html( $abbr ); ?></span>
+								<span class="<?php echo esc_attr( $class ); ?>" role="listitem" aria-label="<?php echo esc_attr( $label . ' — скоро' ); ?>" title="<?php echo esc_attr( $label . ' — скоро' ); ?>">
+									<?php if ( $image ) : ?>
+										<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $label ); ?>" width="56" height="56" decoding="async">
+									<?php else : ?>
+										<span><?php echo esc_html( $abbr ); ?></span>
+									<?php endif; ?>
 								</span>
 							<?php endif; ?>
 						<?php endforeach; ?>

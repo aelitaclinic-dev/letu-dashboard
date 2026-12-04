@@ -22,7 +22,7 @@ function sinko_get_footer_data() {
 
 	$telegram = 'https://t.me/maat_distribution';
 	$vk       = 'https://vk.ru/maat_distribution';
-	$max      = 'https://max.ru/channel_maat_distribution';
+	$img_base = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/images/partners/';
 
 	$data = array(
 		'hotline_label' => 'Горячая линия',
@@ -54,21 +54,37 @@ function sinko_get_footer_data() {
 			'label' => 'Сообщество бренда',
 			'url'   => $vk,
 		),
+		// Marketplace partners — inactive until store URLs are provided.
 		'partners'      => array(
 			array(
-				'label' => 'Telegram',
-				'url'   => $telegram,
-				'abbr'  => 'TG',
+				'label'  => 'Wildberries',
+				'url'    => '',
+				'image'  => $img_base . 'wb.svg',
+				'active' => false,
 			),
 			array(
-				'label' => 'ВКонтакте',
-				'url'   => $vk,
-				'abbr'  => 'VK',
+				'label'  => 'Магазин ООО',
+				'url'    => '',
+				'image'  => $img_base . 'ooo.svg',
+				'active' => false,
 			),
 			array(
-				'label' => 'MAX',
-				'url'   => $max,
-				'abbr'  => 'MAX',
+				'label'  => 'Ozon',
+				'url'    => '',
+				'image'  => $img_base . 'ozon.svg',
+				'active' => false,
+			),
+			array(
+				'label'  => 'Магазин ООО',
+				'url'    => '',
+				'image'  => $img_base . 'ooo.svg',
+				'active' => false,
+			),
+			array(
+				'label'  => "L'Etoile",
+				'url'    => '',
+				'image'  => $img_base . 'letoile.svg',
+				'active' => false,
 			),
 		),
 		'legal_links'   => array(
