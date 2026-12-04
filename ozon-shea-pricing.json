@@ -20,7 +20,8 @@
     "Кабинет ИП, POST /v1/seller/info: форма ИП, налоговый режим USN. Ставка 6% задана для этого расчёта, кабинет не различает 6% и 15%.",
     "Кабинет ИП, POST /v2/finance/realization за ноябрь 2026: строк продаж нет. За октябрь отчёт не найден. Фактический процент возвратов отсутствует, взят консервативный сценарий 5%.",
     "Кабинет ИП, POST /v2/warehouse/list: склады FBS в статусе disabled, точка первой мили не задана. Скидка за быструю отгрузку в цене карточек отдельно не показана.",
-    "Кабинет ИП, индекс цен 04.12.2026 20:04 МСК: у 518 мл минимум на Ozon 2 942 ₽, индекс 1,62, красный; внешний минимум 2 926 ₽. У 318 и 738 мл индекс не построен. Витрина ozon.ru с этой сети не открылась."
+    "Кабинет ИП, индекс цен 04.12.2026 20:04 МСК: у 518 мл минимум на Ozon 2 942 ₽, индекс 1,62, красный; внешний минимум 2 926 ₽. У 318 и 738 мл индекс не построен. Витрина ozon.ru с этой сети не открылась.",
+    "Кабинет ИП, 04.12.2026: остатки FBS на складе «Склад Римский» выставлены по файлу склада: ШИ318 — 5, ШИ518 — 7, ШИ738 — 8. Было 2, 7 и 2."
   ],
   "rows": [
     {
@@ -81,7 +82,7 @@
         "qty": 5
       },
       "name": "Шампунь MOCHEQI Shea",
-      "ozonListedQty": 2,
+      "ozonListedQty": 5,
       "ozonCompetitorRub": null,
       "breakEvenFarKop": 330800,
       "priceMargin5FarKop": 376800,
@@ -209,7 +210,7 @@
         "qty": 9
       },
       "name": "Шампунь MOCHEQI Shea",
-      "ozonListedQty": 2,
+      "ozonListedQty": 8,
       "ozonCompetitorRub": null,
       "breakEvenFarKop": 493800,
       "priceMargin5FarKop": 562400,
@@ -232,18 +233,18 @@
     "qty": 21
   },
   "listedTotals": {
-    "sellerPriceKop": 3519300,
-    "commissionKop": 1830036,
-    "directLogisticsKop": 50600,
-    "processingKop": 11000,
-    "lastMileKop": 27500,
-    "acquiringKop": 35193,
-    "packagingKop": 33000,
-    "taxKop": 211158,
-    "returnReserveKop": 26625,
-    "cogsKop": 1294000,
-    "payoutKop": 1564971,
-    "netKop": 188,
-    "qty": 11
+    "sellerPriceKop": 6676200,
+    "commissionKop": 3471624,
+    "directLogisticsKop": 92000,
+    "processingKop": 20000,
+    "lastMileKop": 50000,
+    "acquiringKop": 66762,
+    "packagingKop": 60000,
+    "taxKop": 400572,
+    "returnReserveKop": 47925,
+    "cogsKop": 2467000,
+    "payoutKop": 2975814,
+    "netKop": 317,
+    "qty": 20
   }
 }
