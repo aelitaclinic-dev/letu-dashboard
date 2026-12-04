@@ -98,7 +98,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				),
 				array(
 					'id'    => 'aeo',
-					'image' => $img . 'slide-inoa-temp.jpg',
+					'image' => $img . 'slide-aeo-1200x1450.jpg',
 					'name'  => '[Australian Essential Oil]',
 					'desc'  => 'Перманентный крем-краситель SINKO STYLING, 100 мл.',
 					'cta'   => 'Все продукты',
