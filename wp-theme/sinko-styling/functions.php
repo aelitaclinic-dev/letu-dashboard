@@ -13,6 +13,7 @@ require_once get_stylesheet_directory() . '/inc/mega-menu.php';
 require_once get_stylesheet_directory() . '/inc/academy.php';
 require_once get_stylesheet_directory() . '/inc/home-slider.php';
 require_once get_stylesheet_directory() . '/inc/footer-data.php';
+require_once get_stylesheet_directory() . '/inc/legal-pages.php';
 
 add_action(
 	'wp_enqueue_scripts',
@@ -63,6 +64,17 @@ add_action(
 			array( 'sinko-styling', 'sinko-manrope' ),
 			$theme_version
 		);
+
+		$is_legal = is_page_template( 'page-templates/legal.php' )
+			|| is_page( array( 'privacy-policy', 'terms' ) );
+		if ( $is_legal ) {
+			wp_enqueue_style(
+				'sinko-legal',
+				get_stylesheet_directory_uri() . '/assets/css/legal.css',
+				array( 'sinko-styling', 'sinko-manrope', 'sinko-montserrat' ),
+				$theme_version
+			);
+		}
 
 		if ( is_front_page() ) {
 			wp_enqueue_style(

@@ -113,17 +113,22 @@ $render_link = static function ( $item ) {
 				<?php if ( ! empty( $data['partners'] ) ) : ?>
 					<div class="sinko-footer__partners">
 						<?php foreach ( (array) $data['partners'] as $partner ) : ?>
+							<?php
+							$abbr = ! empty( $partner['abbr'] )
+								? (string) $partner['abbr']
+								: mb_substr( $partner['label'] ?? 'P', 0, 1 );
+							?>
 							<?php if ( ! empty( $partner['url'] ) ) : ?>
-								<a class="sinko-footer__partner" href="<?php echo esc_url( $partner['url'] ); ?>" aria-label="<?php echo esc_attr( $partner['label'] ?? '' ); ?>">
+								<a class="sinko-footer__partner" href="<?php echo esc_url( $partner['url'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $partner['label'] ?? '' ); ?>">
 									<?php if ( ! empty( $partner['image'] ) ) : ?>
 										<img src="<?php echo esc_url( $partner['image'] ); ?>" alt="<?php echo esc_attr( $partner['label'] ?? '' ); ?>" width="56" height="56">
 									<?php else : ?>
-										<span><?php echo esc_html( mb_substr( $partner['label'] ?? 'P', 0, 1 ) ); ?></span>
+										<span><?php echo esc_html( $abbr ); ?></span>
 									<?php endif; ?>
 								</a>
 							<?php else : ?>
 								<span class="sinko-footer__partner" aria-label="<?php echo esc_attr( $partner['label'] ?? '' ); ?>">
-									<span><?php echo esc_html( mb_substr( $partner['label'] ?? 'P', 0, 1 ) ); ?></span>
+									<span><?php echo esc_html( $abbr ); ?></span>
 								</span>
 							<?php endif; ?>
 						<?php endforeach; ?>
@@ -151,13 +156,9 @@ $render_link = static function ( $item ) {
 				<?php endif; ?>
 				<?php if ( ! empty( $data['legal_inn'] ) ) : ?>
 					<?php echo esc_html( ' · ИНН ' . $data['legal_inn'] ); ?>
-				<?php else : ?>
-					<span class="sinko-footer__need"><?php esc_html_e( ' · укажите ИНН', 'sinko-styling' ); ?></span>
 				<?php endif; ?>
 				<?php if ( ! empty( $data['legal_address'] ) ) : ?>
 					<?php echo esc_html( ' · ' . $data['legal_address'] ); ?>
-				<?php else : ?>
-					<span class="sinko-footer__need"><?php esc_html_e( ' · укажите юридический адрес', 'sinko-styling' ); ?></span>
 				<?php endif; ?>
 			</p>
 			<?php if ( ! empty( $data['disclaimer'] ) ) : ?>

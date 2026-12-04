@@ -151,6 +151,8 @@
   overflow: hidden;
   text-decoration: none !important;
   font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.02em;
 }
 
 .sinko-footer__partner img {

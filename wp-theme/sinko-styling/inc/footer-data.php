@@ -1,7 +1,7 @@
 <?php
 /**
  * Footer content for L’Oréal-like site footer.
- * Override via filter `sinko_footer_data` or Theme Customizer later.
+ * Social / legal source: maat-impera.ru (adapted for SINKO STYLING).
  *
  * @package Sinko_Styling
  */
@@ -15,9 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function sinko_get_footer_data() {
 	$education = function_exists( 'sinko_get_education_url' ) ? sinko_get_education_url() : home_url( '/education/' );
-	$shop      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 	$home      = home_url( '/' );
 	$partners  = is_front_page() ? '#partners' : home_url( '/#partners' );
+	$privacy   = function_exists( 'sinko_get_legal_url' ) ? sinko_get_legal_url( 'privacy' ) : home_url( '/privacy-policy/' );
+	$terms     = function_exists( 'sinko_get_legal_url' ) ? sinko_get_legal_url( 'terms' ) : home_url( '/terms/' );
+
+	$telegram = 'https://t.me/maat_distribution';
+	$vk       = 'https://vk.ru/maat_distribution';
+	$max      = 'https://max.ru/channel_maat_distribution';
 
 	$data = array(
 		'hotline_label' => 'Горячая линия',
@@ -33,8 +38,8 @@ function sinko_get_footer_data() {
 			array( 'label' => 'Обучение', 'url' => $education ),
 		),
 		'brand'         => array(
-			array( 'label' => 'О бренде', 'url' => '' ), // inactive until page exists
-			array( 'label' => 'Блог', 'url' => '' ), // missing
+			array( 'label' => 'О бренде', 'url' => '' ),
+			array( 'label' => 'Блог', 'url' => '' ),
 		),
 		'pro'           => array(
 			array( 'label' => 'Академия SINKO STYLING', 'url' => $education ),
@@ -43,21 +48,37 @@ function sinko_get_footer_data() {
 		),
 		'newsletter'    => array(
 			'label' => 'Подписаться на рассылку',
-			'url'   => '', // missing
+			'url'   => $telegram,
 		),
 		'community'     => array(
 			'label' => 'Сообщество бренда',
-			'url'   => '', // missing
+			'url'   => $vk,
 		),
-		'partners'      => array(), // missing logos/links
+		'partners'      => array(
+			array(
+				'label' => 'Telegram',
+				'url'   => $telegram,
+				'abbr'  => 'TG',
+			),
+			array(
+				'label' => 'ВКонтакте',
+				'url'   => $vk,
+				'abbr'  => 'VK',
+			),
+			array(
+				'label' => 'MAX',
+				'url'   => $max,
+				'abbr'  => 'MAX',
+			),
+		),
 		'legal_links'   => array(
-			array( 'label' => 'Политика обработки персональных данных', 'url' => '' ),
-			array( 'label' => 'Правила пользования сайтом', 'url' => '' ),
+			array( 'label' => 'Политика обработки персональных данных', 'url' => $privacy ),
+			array( 'label' => 'Правила пользования сайтом', 'url' => $terms ),
 		),
 		'legal_entity'  => 'ООО «КЛМ»',
-		'legal_inn'     => '', // missing
-		'legal_address' => '', // missing
-		'disclaimer'    => '',
+		'legal_inn'     => '5003170916',
+		'legal_address' => '142717, Московская область, п. Развилка, Римский проезд, д. 13, кв./пом. 1113',
+		'disclaimer'    => 'ОГРН 1255000081687 · КПП 500301001',
 	);
 
 	/**
