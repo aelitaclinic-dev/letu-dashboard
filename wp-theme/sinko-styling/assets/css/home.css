@@ -337,7 +337,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__card--aeo .color-teaser__media {
   background: #fff;
-  height: 410px;
+  height: 430px;
 }
 .color-teaser__card--aeo img {
   width: 100%;
@@ -347,11 +347,11 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   background: #fff;
 }
 .color-teaser__card--aeo .color-teaser__caption {
-  min-height: 132px;
+  min-height: 120px;
   display: grid;
   align-content: start;
   gap: 6px;
-  padding: 10px 14px 14px;
+  padding: 8px 14px 12px;
   margin: 0;
 }
 .color-teaser__card--aeo .color-teaser__name {
