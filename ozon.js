@@ -201,14 +201,15 @@
     return '<section class="ozon-shea" id="ozon-shea"><h3>MOCHEQI Shea · рекомендуемые цены FBS</h3>'
       + '<p>Проверка кабинета ИП ' + esc(day(sheaPricing.checkedAt)) + '. Категория: ' + esc(sheaPricing.category) + '. Схема ' + esc(sheaPricing.scheme) + '. Комиссия ' + esc(String(Math.round(Number(sheaPricing.commissionRate) * 100))) + '% от цены продавца. Цены, акции, остатки и реклама в кабинете отсюда не меняются.</p>'
       + '<div class="ozon-shea-cards">' + rows + '</div>'
-      + '<p>518 мл: на Ozon этот объём невозможно продать по цене 2 939,00 ₽ из индекса кабинета без убытка. Даже при прямой логистике 46,00 ₽ результат отрицательный. Итоговая цена к этой цене не подгонялась.</p>'
-      + '<p>318 мл и 738 мл: витрина Ozon 04.12.2026 с этой сети не открылась, в индексе цен кабинета минимума нет. Цена конкурента не подставлена.</p>'
+      + '<p>518 мл: на Ozon этот объём невозможно продать по цене 2 942,00 ₽ из индекса кабинета без убытка. Даже при прямой логистике 46,00 ₽ убыток около 90 ₽. Итоговая цена — 3 161,00 ₽, нижняя цена без минуса на московском заказе. К цене конкурента она не подгонялась.</p>'
+      + '<p>318 мл и 738 мл: в индексе цен кабинета минимума нет, витрина Ozon с этой сети не открылась. Цена конкурента не подставлена. Итог — та же нижняя цена без минуса при логистике 46 ₽.</p>'
+      + '<p>Сейчас в кабинете стоит 6 143,00 ₽, 7 672,00 ₽ и 9 291,00 ₽. Эта страница цены не меняет. На остатке кабинета: 318 мл — 2 шт., 518 мл — 7 шт., 738 мл — 2 шт.</p>'
       + '<p class="ozon-caption">На телефоне широкую таблицу можно листать вбок.</p>'
       + '<div class="ozon-table-wrap"><table class="ozon-table"><thead><tr><th>Объём</th><th>Себестоимость</th><th>Остаток</th><th>Цена конкурента без Ozon Карты</th><th>Зелёная цена конкурента</th><th>Комиссия</th><th>Все расходы Ozon</th><th>Налог</th><th>Точка безубыточности</th><th>Цена +5%</th><th>Цена +10%</th><th>Итоговая цена продавца</th><th>Ожидаемая зелёная цена</th><th>К перечислению</th><th>Чистая прибыль/шт.</th><th>Маржа</th></tr></thead><tbody>'
       + sheaPricing.rows.map(function (row) {
         var c = row.chosen;
         var ozonCosts = c.commissionKop + c.directLogisticsKop + c.processingKop + c.lastMileKop + c.acquiringKop;
-        var rival = row.volumeMl === 518 ? '2 939,00 ₽ по индексу кабинета' : 'Не получена';
+        var rival = row.ozonCompetitorRub ? Number(row.ozonCompetitorRub).toLocaleString('ru-RU') + ' ₽ по индексу кабинета' : 'Не получена';
         return '<tr><td>' + esc(row.volumeMl) + ' мл</td><td>' + esc(money(row.cogsKop)) + '</td><td>' + esc(String(row.qty)) + '</td><td>' + esc(rival) + '</td><td>Не получена</td><td>' + esc(money(c.commissionKop)) + '</td><td>' + esc(money(ozonCosts)) + '</td><td>' + esc(money(c.taxKop)) + '</td><td>' + esc(money(row.breakEvenKop)) + '</td><td>' + esc(money(row.priceMargin5Kop)) + '</td><td>' + esc(money(row.priceMargin10Kop)) + '</td><td>' + esc(money(c.sellerPriceKop)) + '</td><td>' + esc(sheaMoney(c.greenPriceKop)) + '</td><td>' + esc(money(c.payoutKop)) + '</td><td>' + esc(money(c.netKop)) + '</td><td>' + esc((c.marginBps / 100).toFixed(2).replace('.', ',')) + '%</td></tr>';
       }).join('')
       + '</tbody></table></div>'
