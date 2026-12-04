@@ -217,39 +217,39 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .section.band { background: var(--well); }
 .color-teaser {
   background: #f3f3f3;
-  padding: 0;
+  padding: 14px 0 6px;
 }
 .color-teaser__grid {
-  min-height: 430px;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.45fr);
-  gap: 34px;
-  align-items: stretch;
+  grid-template-columns: minmax(300px, .95fr) minmax(0, 1.55fr);
+  gap: 24px;
+  align-items: center;
 }
 .color-teaser__left {
   display: grid;
   align-content: center;
-  gap: 14px;
-  padding: 26px 0;
+  gap: 16px;
+  padding: 8px 0 18px;
 }
 .color-teaser__left h2 {
   margin: 0;
-  font-size: clamp(36px, 4vw, 48px);
-  line-height: 1.03;
+  font-size: clamp(28px, 2.6vw, 44px);
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 .color-teaser__left p {
   margin: 0;
-  max-width: 28rem;
+  max-width: 26rem;
   color: var(--muted);
-  font-size: 27px;
-  line-height: 1.18;
+  font-size: clamp(15px, 1.25vw, 24px);
+  line-height: 1.26;
 }
 .color-teaser__btn {
   margin-top: 10px;
   width: fit-content;
   min-width: 150px;
-  min-height: 54px;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -261,7 +261,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .color-teaser__right {
   display: grid;
   align-content: center;
-  gap: 10px;
+  gap: 8px;
   overflow: hidden;
 }
 .color-teaser__viewport {
@@ -269,51 +269,158 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__track {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   will-change: transform;
   transition: transform .45s ease;
 }
 .color-teaser__card {
   position: relative;
-  flex: 0 0 calc((100% - 24px) / 3);
-  min-height: 520px;
+  flex: 0 0 calc((100% - 28px) / 3);
+  min-height: 468px;
   overflow: hidden;
   background: #d9d9d9;
   display: grid;
   grid-template-rows: 1fr auto;
 }
+.color-teaser__media {
+  position: relative;
+  background: #d9d9d9;
+  overflow: hidden;
+}
 .color-teaser__card img {
   width: 100%;
-  height: 360px;
+  height: 352px;
   object-fit: cover;
   display: block;
+  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
 }
 .color-teaser__temp {
   position: absolute;
   left: 10px;
   bottom: 10px;
+  z-index: 2;
   background: rgba(0, 0, 0, 0.68);
   color: #fff;
   font-size: 12px;
   padding: 5px 8px;
 }
 .color-teaser__caption {
-  padding: 14px 14px 16px;
+  padding: 14px 16px 14px;
   background: #fff;
-  min-height: 146px;
+  min-height: 116px;
+  border-top: 0;
 }
 .color-teaser__name {
   margin: 0 0 8px;
-  font-size: 19px;
+  font-size: 38px;
   line-height: 1.1;
+  transform: scale(.5);
+  transform-origin: left top;
+  margin-bottom: -4px;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .color-teaser__desc {
   margin: 0;
   color: #3e3e3e;
+  font-size: 28px;
+  line-height: 1.2;
+  transform: scale(.5);
+  transform-origin: left top;
+  margin-bottom: -12px;
+}
+
+/* Australian Essential Oil card — L'Oréal-like interaction */
+.color-teaser__card--aeo {
+  background: #fff;
+}
+.color-teaser__card--aeo .color-teaser__media {
+  background: #fff;
+  height: 352px;
+}
+.color-teaser__card--aeo img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+.color-teaser__card--aeo .color-teaser__caption {
+  min-height: 148px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px 16px 18px;
+}
+.color-teaser__card--aeo .color-teaser__name {
+  transform: none;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #161616;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.color-teaser__card--aeo .color-teaser__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.color-teaser__card--aeo .color-teaser__arrow {
+  text-decoration: none;
+  font-weight: 500;
+}
+.color-teaser__card--aeo .color-teaser__desc {
+  transform: none;
+  margin: 0;
   font-size: 14px;
-  line-height: 1.35;
+  line-height: 1.4;
+  color: #4a4a4a;
+}
+.color-teaser__shades {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: #2f6a24;
+  color: #fff !important;
+  font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease, background-color .2s ease;
+}
+.color-teaser__card--aeo:has(.color-teaser__caption:hover) img,
+.color-teaser__card--aeo:focus-within img {
+  filter: blur(2.2px) brightness(.72);
+  transform: scale(1.01);
+}
+.color-teaser__card--aeo:has(.color-teaser__caption:hover) .color-teaser__shades,
+.color-teaser__card--aeo:focus-within .color-teaser__shades {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.color-teaser__shades:hover,
+.color-teaser__shades:focus-visible {
+  background: #25551d;
+}
+.color-teaser__shades:focus-visible {
+  outline: 2px solid #2f6a24;
+  outline-offset: 2px;
+}
+.color-teaser__shades[aria-disabled="true"] {
+  cursor: default;
 }
 .color-teaser__controls {
   display: flex;
@@ -332,10 +439,10 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__line {
   display: block;
-  height: 3px;
-  width: 240px;
+  height: 2px;
+  width: 300px;
   background: #111;
-  opacity: .7;
+  opacity: .8;
 }
 .section-head {
   display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px;
@@ -474,12 +581,24 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .color-teaser__card img {
     height: 260px;
   }
+  .color-teaser__card--aeo .color-teaser__media {
+    height: 260px;
+  }
   .color-teaser__name {
+    transform: none;
+    margin-bottom: 8px;
     font-size: 18px;
     line-height: 1.1;
   }
   .color-teaser__desc {
+    transform: none;
+    margin-bottom: 0;
     font-size: 14px;
+  }
+  .color-teaser__card--aeo .color-teaser__shades {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
   .color-teaser__line {
     width: 120px;

@@ -97,9 +97,13 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'desc'  => 'Краситель-блеск с мягким покрытием и холодным нюансом',
 				),
 				array(
+					'id'    => 'aeo',
 					'image' => $img . 'slide-inoa-temp.jpg',
-					'name'  => '[Inoa]',
-					'desc'  => 'На основе масла. Без аммиака. Палитра из 87 оттенков',
+					'name'  => '[Australian Essential Oil]',
+					'desc'  => 'Перманентный крем-краситель SINKO STYLING, 100 мл.',
+					'cta'   => 'Все оттенки',
+					// No dedicated shades page yet on sinkostyling.ru.
+					'cta_url' => '',
 				),
 				array(
 					'image' => $img . 'hero-slide-education.jpg',
@@ -116,12 +120,30 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 			<div class="color-teaser__viewport">
 				<div class="color-teaser__track">
 					<?php foreach ( $temp_products as $temp_product ) : ?>
-						<article class="color-teaser__card">
-							<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php esc_attr_e( 'Временное фото', 'sinko-styling' ); ?>" loading="lazy" decoding="async">
-							<span class="color-teaser__temp"><?php esc_html_e( 'Временное фото', 'sinko-styling' ); ?></span>
+						<?php
+						$is_aeo = ( 'aeo' === ( $temp_product['id'] ?? '' ) );
+						$card_class = 'color-teaser__card' . ( $is_aeo ? ' color-teaser__card--aeo' : '' );
+						?>
+						<article class="<?php echo esc_attr( $card_class ); ?>">
+							<div class="color-teaser__media">
+								<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php echo esc_attr( $is_aeo ? 'SINKO STYLING Australian Essential Oil 9/11 — временное фото' : __( 'Временное фото', 'sinko-styling' ) ); ?>" loading="lazy" decoding="async">
+								<span class="color-teaser__temp"><?php esc_html_e( 'Временное фото', 'sinko-styling' ); ?></span>
+							</div>
 							<div class="color-teaser__caption">
-								<p class="color-teaser__name"><?php echo esc_html( $temp_product['name'] ); ?></p>
+								<p class="color-teaser__name">
+									<?php if ( $is_aeo ) : ?>
+										<span class="color-teaser__arrow" aria-hidden="true">→</span>
+									<?php endif; ?>
+									<span class="color-teaser__title"><?php echo esc_html( $temp_product['name'] ); ?></span>
+								</p>
 								<p class="color-teaser__desc"><?php echo esc_html( $temp_product['desc'] ); ?></p>
+								<?php if ( $is_aeo ) : ?>
+									<?php if ( ! empty( $temp_product['cta_url'] ) ) : ?>
+										<a class="color-teaser__shades" href="<?php echo esc_url( $temp_product['cta_url'] ); ?>"><?php echo esc_html( $temp_product['cta'] ); ?></a>
+									<?php else : ?>
+										<button type="button" class="color-teaser__shades" aria-disabled="true"><?php echo esc_html( $temp_product['cta'] ); ?></button>
+									<?php endif; ?>
+								<?php endif; ?>
 							</div>
 						</article>
 					<?php endforeach; ?>
