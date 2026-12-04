@@ -14,6 +14,7 @@ require_once get_stylesheet_directory() . '/inc/academy.php';
 require_once get_stylesheet_directory() . '/inc/home-slider.php';
 require_once get_stylesheet_directory() . '/inc/footer-data.php';
 require_once get_stylesheet_directory() . '/inc/legal-pages.php';
+require_once get_stylesheet_directory() . '/inc/footer-capture.php';
 
 add_action(
 	'wp_enqueue_scripts',
@@ -53,6 +54,14 @@ add_action(
 		wp_enqueue_script(
 			'sinko-header',
 			get_stylesheet_directory_uri() . '/assets/js/header.js',
+			array(),
+			$theme_version,
+			true
+		);
+
+		wp_enqueue_script(
+			'sinko-footer',
+			get_stylesheet_directory_uri() . '/assets/js/footer.js',
 			array(),
 			$theme_version,
 			true

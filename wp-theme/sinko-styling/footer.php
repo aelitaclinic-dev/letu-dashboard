@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $data = function_exists( 'sinko_get_footer_data' ) ? sinko_get_footer_data() : array();
+$footer_lead_status = isset( $_GET['footer_lead'] ) ? sanitize_text_field( wp_unslash( $_GET['footer_lead'] ) ) : '';
 $logo_png = get_stylesheet_directory() . '/assets/images/logo-sinko-styling.png';
 $logo_url = file_exists( $logo_png )
 	? get_stylesheet_directory_uri() . '/assets/images/logo-sinko-styling.png'
@@ -82,17 +83,10 @@ $render_link = static function ( $item ) {
 				$newsletter = $data['newsletter'] ?? array();
 				$community  = $data['community'] ?? array();
 				?>
-				<?php if ( ! empty( $newsletter['url'] ) ) : ?>
-					<a class="sinko-footer__cta" href="<?php echo esc_url( $newsletter['url'] ); ?>">
-						<span class="sinko-footer__cta-icon" aria-hidden="true">✉</span>
-						<span><?php echo esc_html( $newsletter['label'] ); ?></span>
-					</a>
-				<?php else : ?>
-					<span class="sinko-footer__cta sinko-footer__cta--disabled">
-						<span class="sinko-footer__cta-icon" aria-hidden="true">✉</span>
-						<span><?php echo esc_html( $newsletter['label'] ?? __( 'Подписаться на рассылку', 'sinko-styling' ) ); ?></span>
-					</span>
-				<?php endif; ?>
+				<button type="button" class="sinko-footer__cta sinko-footer__cta--button" data-capture-open="newsletter">
+					<span class="sinko-footer__cta-icon" aria-hidden="true">✉</span>
+					<span><?php echo esc_html( $newsletter['label'] ?? __( 'Подписаться на рассылку', 'sinko-styling' ) ); ?></span>
+				</button>
 
 				<?php if ( ! empty( $community['url'] ) ) : ?>
 					<a class="sinko-footer__cta" href="<?php echo esc_url( $community['url'] ); ?>">
@@ -146,6 +140,46 @@ $render_link = static function ( $item ) {
 					<p class="sinko-footer__need"><?php esc_html_e( 'Добавьте логотипы и ссылки партнёров', 'sinko-styling' ); ?></p>
 				<?php endif; ?>
 			</div>
+		</div>
+	</div>
+
+	<div id="newsletter-capture" class="sinko-capture" hidden>
+		<div class="sinko-capture__backdrop" data-capture-close></div>
+		<div class="sinko-capture__dialog" role="dialog" aria-modal="true" aria-labelledby="sinko-capture-title">
+			<button type="button" class="sinko-capture__close" data-capture-close aria-label="<?php esc_attr_e( 'Закрыть', 'sinko-styling' ); ?>">×</button>
+			<p class="sinko-capture__kicker"><?php esc_html_e( 'ПОДПИСКА НА РАССЫЛКУ', 'sinko-styling' ); ?></p>
+			<h3 id="sinko-capture-title"><?php esc_html_e( 'Оставьте контакты', 'sinko-styling' ); ?></h3>
+			<p class="sinko-capture__lead"><?php esc_html_e( 'Мы отправим вам новости и специальные предложения SINKO STYLING.', 'sinko-styling' ); ?></p>
+
+			<?php if ( 'ok' === $footer_lead_status ) : ?>
+				<p class="sinko-capture__notice sinko-capture__notice--ok"><?php esc_html_e( 'Спасибо! Заявка отправлена в Битрикс.', 'sinko-styling' ); ?></p>
+			<?php elseif ( 'saved' === $footer_lead_status ) : ?>
+				<p class="sinko-capture__notice sinko-capture__notice--warn"><?php esc_html_e( 'Заявка сохранена, но в Битрикс не отправлена: проверьте webhook.', 'sinko-styling' ); ?></p>
+			<?php elseif ( in_array( $footer_lead_status, array( 'empty', 'error' ), true ) ) : ?>
+				<p class="sinko-capture__notice sinko-capture__notice--warn"><?php esc_html_e( 'Проверьте заполнение формы и попробуйте снова.', 'sinko-styling' ); ?></p>
+			<?php endif; ?>
+
+			<form class="sinko-capture__form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" novalidate>
+				<input type="hidden" name="action" value="sinko_footer_capture">
+				<?php wp_nonce_field( 'sinko_footer_capture', 'sinko_footer_capture_nonce' ); ?>
+				<label>
+					<span><?php esc_html_e( 'Имя', 'sinko-styling' ); ?></span>
+					<input type="text" name="sinko_first_name" autocomplete="given-name" required>
+				</label>
+				<label>
+					<span><?php esc_html_e( 'Фамилия', 'sinko-styling' ); ?></span>
+					<input type="text" name="sinko_last_name" autocomplete="family-name" required>
+				</label>
+				<label>
+					<span><?php esc_html_e( 'Контактный телефон', 'sinko-styling' ); ?></span>
+					<input type="tel" name="sinko_phone" autocomplete="tel" required>
+				</label>
+				<label>
+					<span><?php esc_html_e( 'Электронный адрес', 'sinko-styling' ); ?></span>
+					<input type="email" name="sinko_email" autocomplete="email" required>
+				</label>
+				<button type="submit" class="sinko-capture__submit"><?php esc_html_e( 'Подписаться', 'sinko-styling' ); ?></button>
+			</form>
 		</div>
 	</div>
 
