@@ -21,7 +21,7 @@ function sinko_get_footer_data() {
 
 	$data = array(
 		'hotline_label' => 'Горячая линия',
-		'hotline_hours' => '', // need confirmation
+		'hotline_hours' => 'с 9:00 до 21:00',
 		'phone'         => '+7 (925) 492-01-63',
 		'phone_href'    => 'tel:+79254920163',
 		'email'         => 'prokerastase@yandex.ru',
@@ -54,9 +54,9 @@ function sinko_get_footer_data() {
 			array( 'label' => 'Политика обработки персональных данных', 'url' => '' ),
 			array( 'label' => 'Правила пользования сайтом', 'url' => '' ),
 		),
-		'legal_entity'  => '', // ООО / ИП — missing
-		'legal_inn'     => '',
-		'legal_address' => '',
+		'legal_entity'  => 'ООО «КЛМ»',
+		'legal_inn'     => '', // missing
+		'legal_address' => '', // missing
 		'disclaimer'    => '',
 	);
 

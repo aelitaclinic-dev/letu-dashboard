@@ -145,21 +145,21 @@ $render_link = static function ( $item ) {
 
 	<div class="sinko-footer__bottom">
 		<div class="sinko-footer__bottom-inner">
-			<?php if ( ! empty( $data['legal_entity'] ) || ! empty( $data['legal_inn'] ) || ! empty( $data['legal_address'] ) ) : ?>
-				<p>
-					<?php if ( ! empty( $data['legal_entity'] ) ) : ?>
-						<?php echo esc_html( $data['legal_entity'] ); ?>
-					<?php endif; ?>
-					<?php if ( ! empty( $data['legal_inn'] ) ) : ?>
-						<?php echo esc_html( ' · ИНН ' . $data['legal_inn'] ); ?>
-					<?php endif; ?>
-					<?php if ( ! empty( $data['legal_address'] ) ) : ?>
-						<?php echo esc_html( ' · ' . $data['legal_address'] ); ?>
-					<?php endif; ?>
-				</p>
-			<?php else : ?>
-				<p class="sinko-footer__need"><?php esc_html_e( 'Нужны реквизиты: юрлицо / ИП, ИНН, адрес', 'sinko-styling' ); ?></p>
-			<?php endif; ?>
+			<p>
+				<?php if ( ! empty( $data['legal_entity'] ) ) : ?>
+					<?php echo esc_html( $data['legal_entity'] ); ?>
+				<?php endif; ?>
+				<?php if ( ! empty( $data['legal_inn'] ) ) : ?>
+					<?php echo esc_html( ' · ИНН ' . $data['legal_inn'] ); ?>
+				<?php else : ?>
+					<span class="sinko-footer__need"><?php esc_html_e( ' · укажите ИНН', 'sinko-styling' ); ?></span>
+				<?php endif; ?>
+				<?php if ( ! empty( $data['legal_address'] ) ) : ?>
+					<?php echo esc_html( ' · ' . $data['legal_address'] ); ?>
+				<?php else : ?>
+					<span class="sinko-footer__need"><?php esc_html_e( ' · укажите юридический адрес', 'sinko-styling' ); ?></span>
+				<?php endif; ?>
+			</p>
 			<?php if ( ! empty( $data['disclaimer'] ) ) : ?>
 				<p><?php echo esc_html( $data['disclaimer'] ); ?></p>
 			<?php endif; ?>
