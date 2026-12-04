@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_stylesheet_directory() . '/inc/mega-menu.php';
 require_once get_stylesheet_directory() . '/inc/academy.php';
+require_once get_stylesheet_directory() . '/inc/home-slider.php';
 
 add_action(
 	'wp_enqueue_scripts',
@@ -61,6 +62,13 @@ add_action(
 				get_stylesheet_directory_uri() . '/assets/css/home.css',
 				array( 'sinko-styling', 'sinko-manrope' ),
 				$theme_version
+			);
+			wp_enqueue_script(
+				'sinko-home',
+				get_stylesheet_directory_uri() . '/assets/js/home.js',
+				array(),
+				$theme_version,
+				true
 			);
 		}
 

@@ -96,13 +96,33 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .burger { display: none; background: none; border: 1px solid var(--line); min-height: 40px; padding: 0 12px; }
 
-.hero {
+.hero,
+.hero-slider {
   position: relative;
-  min-height: min(78vh, 720px);
+  min-height: clamp(550px, 62vh, 650px);
   display: grid;
-  align-items: end;
+  align-items: stretch;
   overflow: hidden;
   color: #fff;
+}
+.hero-slider__viewport {
+  position: absolute;
+  inset: 0;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+.hero-slider.is-reduced-motion .hero-slide {
+  transition: none;
 }
 .hero-photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -116,11 +136,82 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 640px);
-  gap: 32px;
-  padding: 88px 0 72px;
+  gap: 16px;
+  padding: 88px 0 120px;
   align-items: end;
+  height: 100%;
+  box-sizing: border-box;
 }
 .hero .kicker, .hero .lead { color: rgba(255,255,255,0.82); }
+.hero-temp-label {
+  margin: 10px 0 0;
+  display: inline-block;
+  padding: 6px 8px;
+  background: rgba(255,255,255,0.92);
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-thumbs {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+}
+.hero-thumb {
+  width: 52px;
+  height: 52px;
+  padding: 0 !important;
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  background: #ddd !important;
+  cursor: pointer;
+  flex: 0 0 auto;
+  box-shadow: none !important;
+}
+.hero-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-thumb.is-active {
+  border-color: #111 !important;
+}
+.hero-thumb:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .hero,
+  .hero-slider {
+    min-height: 520px;
+  }
+  .hero-grid {
+    padding: 64px 0 110px;
+  }
+  .hero-thumbs {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    justify-content: center;
+    width: auto;
+  }
+  .hero-thumb {
+    width: 44px;
+    height: 44px;
+  }
+}
 
 .section { padding: 72px 0; }
 .section.band { background: var(--well); }

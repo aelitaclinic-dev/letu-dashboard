@@ -294,6 +294,9 @@ $sinko_render_mega = static function ( $mega_id, $toggle_id, $panel_id, $label, 
 
 		<a class="sinko-header__link<?php echo 'academy' === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url( $link_academy ); ?>"><?php esc_html_e( 'Обучение', 'sinko-styling' ); ?></a>
 		<a class="sinko-header__link" href="<?php echo esc_url( $link_partners ); ?>"><?php esc_html_e( 'Сотрудничество', 'sinko-styling' ); ?></a>
+		<span class="sinko-header__link sinko-header__link--label" id="sinko-about-label" role="text">
+			<span><?php esc_html_e( 'О бренде', 'sinko-styling' ); ?></span>
+		</span>
 		<button
 			class="sinko-header__link sinko-header__search-link"
 			id="sinko-search-toggle"

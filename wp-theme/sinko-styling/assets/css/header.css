@@ -243,6 +243,11 @@ body.admin-bar {
   line-height: 1.2 !important;
 }
 
+.sinko-header__link--label {
+  cursor: default;
+  pointer-events: none;
+}
+
 .sinko-mega__inner--list {
   max-width: 720px;
 }

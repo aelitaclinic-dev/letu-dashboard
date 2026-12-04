@@ -10,8 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$img  = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/images/';
-$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+$img    = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/images/';
+$shop   = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+$slides = function_exists( 'sinko_get_home_slides' ) ? sinko_get_home_slides() : array();
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -23,16 +24,54 @@ $shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'sho
 <body <?php body_class( 'sinko-home sinko-has-custom-header' ); ?>>
 <?php get_template_part( 'template-parts/sinko', 'header' ); ?>
 
-<section class="hero" aria-label="<?php esc_attr_e( 'Первый экран', 'sinko-styling' ); ?>">
-	<img class="hero-photo" src="<?php echo esc_url( $img . 'hair-temporary.jpg' ); ?>" alt="<?php esc_attr_e( 'Гладкие волосы — баннер SINKO STYLING', 'sinko-styling' ); ?>">
-	<div class="hero-shade"></div>
-	<div class="wrap hero-grid">
-		<div>
-			<p class="kicker">SINKO STYLING</p>
-			<h1><?php esc_html_e( 'Профессиональная косметика для волос', 'sinko-styling' ); ?></h1>
-			<p class="lead"><?php esc_html_e( 'Домашний уход и салонные составы для мастеров, салонов и тех, кто выбирает профессиональный результат.', 'sinko-styling' ); ?></p>
-			<a class="btn light" href="#catalog"><?php esc_html_e( 'Смотреть продукцию', 'sinko-styling' ); ?></a>
-		</div>
+<section class="hero hero-slider" id="sinko-hero-slider" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Баннер SINKO STYLING', 'sinko-styling' ); ?>">
+	<div class="hero-slider__viewport">
+		<?php foreach ( $slides as $index => $slide ) : ?>
+			<article
+				class="hero-slide<?php echo 0 === $index ? ' is-active' : ''; ?>"
+				id="hero-slide-<?php echo esc_attr( $slide['id'] ); ?>"
+				data-slide-index="<?php echo (int) $index; ?>"
+				aria-hidden="<?php echo 0 === $index ? 'false' : 'true'; ?>"
+				<?php echo 0 === $index ? '' : 'hidden'; ?>
+			>
+				<img
+					class="hero-photo"
+					src="<?php echo esc_url( $slide['image'] ); ?>"
+					alt="<?php echo esc_attr( $slide['title'] ); ?>"
+					style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
+					width="2400"
+					height="1030"
+					<?php echo 0 === $index ? '' : 'loading="lazy"'; ?>
+					decoding="async"
+				>
+				<div class="hero-shade"></div>
+				<div class="wrap hero-grid">
+					<div>
+						<p class="kicker">SINKO STYLING</p>
+						<h1><?php echo esc_html( $slide['title'] ); ?></h1>
+						<?php if ( ! empty( $slide['image_temp'] ) ) : ?>
+							<p class="hero-temp-label"><?php esc_html_e( 'Временное фото', 'sinko-styling' ); ?></p>
+						<?php endif; ?>
+					</div>
+				</div>
+			</article>
+		<?php endforeach; ?>
+	</div>
+
+	<div class="hero-thumbs" role="tablist" aria-label="<?php esc_attr_e( 'Слайды баннера', 'sinko-styling' ); ?>">
+		<?php foreach ( $slides as $index => $slide ) : ?>
+			<button
+				class="hero-thumb<?php echo 0 === $index ? ' is-active' : ''; ?>"
+				type="button"
+				role="tab"
+				aria-selected="<?php echo 0 === $index ? 'true' : 'false'; ?>"
+				aria-controls="hero-slide-<?php echo esc_attr( $slide['id'] ); ?>"
+				data-slide-index="<?php echo (int) $index; ?>"
+				aria-label="<?php echo esc_attr( sprintf( __( 'Показать слайд: %s', 'sinko-styling' ), $slide['title'] ) ); ?>"
+			>
+				<img src="<?php echo esc_url( $slide['thumb'] ); ?>" alt="" width="56" height="56" decoding="async">
+			</button>
+		<?php endforeach; ?>
 	</div>
 </section>
 
