@@ -76,6 +76,66 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 	</div>
 </section>
 
+<section class="color-teaser" aria-label="<?php esc_attr_e( 'Продукты окрашивания', 'sinko-styling' ); ?>">
+	<div class="wrap color-teaser__grid">
+		<div class="color-teaser__left">
+			<h2><?php esc_html_e( 'Продукты окрашивания', 'sinko-styling' ); ?></h2>
+			<p><?php esc_html_e( 'Широкие палитры и запатентованные составы', 'sinko-styling' ); ?></p>
+			<span class="color-teaser__btn" aria-disabled="true"><?php esc_html_e( 'В каталог', 'sinko-styling' ); ?></span>
+		</div>
+		<div class="color-teaser__right" id="color-mini-slider">
+			<?php
+			$temp_products = array(
+				array(
+					'image' => $img . 'hero-slide-color.jpg',
+					'name'  => '[Blond Studio]',
+					'desc'  => 'Осветляющие продукты. Осветление до 8 уровней тона',
+				),
+				array(
+					'image' => $img . 'hero-slide-care.jpg',
+					'name'  => '[Dia Light]',
+					'desc'  => 'Краситель-блеск с мягким покрытием и холодным нюансом',
+				),
+				array(
+					'image' => $img . 'hero-slide-reconstruction.jpg',
+					'name'  => '[Inoa]',
+					'desc'  => 'На основе масла. Без аммиака. Палитра из 87 оттенков',
+				),
+				array(
+					'image' => $img . 'hero-slide-education.jpg',
+					'name'  => '[Majirel]',
+					'desc'  => 'Насыщенный цвет и стойкое покрытие седины',
+				),
+				array(
+					'image' => $img . 'hero-slide-color.jpg',
+					'name'  => '[Vitamino Color]',
+					'desc'  => 'Уход и поддержка яркости окрашенных волос',
+				),
+			);
+			?>
+			<div class="color-teaser__viewport">
+				<div class="color-teaser__track">
+					<?php foreach ( $temp_products as $temp_product ) : ?>
+						<article class="color-teaser__card">
+							<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php esc_attr_e( 'Временное фото', 'sinko-styling' ); ?>" loading="lazy" decoding="async">
+							<span class="color-teaser__temp"><?php esc_html_e( 'Временное фото', 'sinko-styling' ); ?></span>
+							<div class="color-teaser__caption">
+								<p class="color-teaser__name"><?php echo esc_html( $temp_product['name'] ); ?></p>
+								<p class="color-teaser__desc"><?php echo esc_html( $temp_product['desc'] ); ?></p>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</div>
+			<div class="color-teaser__controls">
+				<button type="button" class="color-teaser__nav" data-color-prev aria-label="<?php esc_attr_e( 'Предыдущие карточки', 'sinko-styling' ); ?>">←</button>
+				<button type="button" class="color-teaser__nav" data-color-next aria-label="<?php esc_attr_e( 'Следующие карточки', 'sinko-styling' ); ?>">→</button>
+				<span class="color-teaser__line" aria-hidden="true"></span>
+			</div>
+		</div>
+	</div>
+</section>
+
 <main>
 	<section class="section band" id="care">
 		<div class="wrap">
