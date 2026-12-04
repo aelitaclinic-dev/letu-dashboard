@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_stylesheet_directory() . '/inc/mega-menu.php';
 require_once get_stylesheet_directory() . '/inc/academy.php';
 require_once get_stylesheet_directory() . '/inc/home-slider.php';
+require_once get_stylesheet_directory() . '/inc/footer-data.php';
 
 add_action(
 	'wp_enqueue_scripts',
@@ -54,6 +55,13 @@ add_action(
 			array(),
 			$theme_version,
 			true
+		);
+
+		wp_enqueue_style(
+			'sinko-footer',
+			get_stylesheet_directory_uri() . '/assets/css/footer.css',
+			array( 'sinko-styling', 'sinko-manrope' ),
+			$theme_version
 		);
 
 		if ( is_front_page() ) {

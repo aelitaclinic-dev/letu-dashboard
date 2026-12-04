@@ -33,6 +33,8 @@ FILES = [
     "assets/js/home.js",
     "assets/js/academy.js",
     "inc/home-slider.php",
+    "inc/footer-data.php",
+    "assets/css/footer.css",
     "assets/images/hero-slide-care.jpg",
     "assets/images/hero-slide-color.jpg",
     "assets/images/hero-slide-reconstruction.jpg",

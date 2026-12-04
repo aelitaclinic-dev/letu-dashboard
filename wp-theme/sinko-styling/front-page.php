@@ -202,26 +202,6 @@ $slides = function_exists( 'sinko_get_home_slides' ) ? sinko_get_home_slides() :
 	</section>
 </main>
 
-<footer class="footer">
-	<div class="wrap footer-grid">
-		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<span class="logo-mark" aria-hidden="true">S</span>
-			<span class="logo-words"><span>Sinko</span><small>STYLING</small></span>
-		</a>
-		<nav aria-label="<?php esc_attr_e( 'Нижнее меню', 'sinko-styling' ); ?>">
-			<a href="#catalog"><?php esc_html_e( 'Продукция', 'sinko-styling' ); ?></a>
-			<a href="#academy"><?php esc_html_e( 'Обучение', 'sinko-styling' ); ?></a>
-			<a href="#partners"><?php esc_html_e( 'Сотрудничество', 'sinko-styling' ); ?></a>
-			<a href="#contacts"><?php esc_html_e( 'Контакты', 'sinko-styling' ); ?></a>
-		</nav>
-		<div id="contacts">
-			<a href="tel:+79254920163">+7 (925) 492-01-63</a>
-			<a href="mailto:prokerastase@yandex.ru">prokerastase@yandex.ru</a>
-			<p class="fine"><?php esc_html_e( 'Контакты правятся в админке WordPress.', 'sinko-styling' ); ?></p>
-		</div>
-	</div>
-</footer>
-
 <script>
 (() => {
   // Hide static fallback cards when WooCommerce shortcode rendered products.
@@ -230,7 +210,5 @@ $slides = function_exists( 'sinko_get_home_slides' ) ? sinko_get_home_slides() :
   if (wc && wc.querySelector('.product') && fb) fb.style.display = 'none';
 })();
 </script>
-<?php wp_footer(); ?>
-</body>
-</html>
 <?php
+get_footer();
