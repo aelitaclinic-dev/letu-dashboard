@@ -14,7 +14,6 @@
     const goTo = (next) => {
       const total = slides.length;
       const target = ((next % total) + total) % total;
-      if (target === index) return;
       index = target;
 
       slides.forEach((slide, i) => {
@@ -28,13 +27,39 @@
         const active = i === index;
         thumb.classList.toggle('is-active', active);
         thumb.setAttribute('aria-selected', String(active));
+        thumb.tabIndex = active ? 0 : -1;
       });
     };
 
-    thumbs.forEach((thumb) => {
+    thumbs.forEach((thumb, thumbIndex) => {
+      thumb.tabIndex = thumbIndex === index ? 0 : -1;
       thumb.addEventListener('click', () => {
         const i = Number(thumb.dataset.slideIndex);
         if (!Number.isNaN(i)) goTo(i);
+      });
+      thumb.addEventListener('keydown', (event) => {
+        const key = event.key;
+        if (key === 'ArrowRight' || key === 'ArrowDown') {
+          event.preventDefault();
+          goTo(index + 1);
+          thumbs[index]?.focus();
+        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+          event.preventDefault();
+          goTo(index - 1);
+          thumbs[index]?.focus();
+        } else if (key === 'Home') {
+          event.preventDefault();
+          goTo(0);
+          thumbs[index]?.focus();
+        } else if (key === 'End') {
+          event.preventDefault();
+          goTo(slides.length - 1);
+          thumbs[index]?.focus();
+        } else if (key === 'Enter' || key === ' ') {
+          event.preventDefault();
+          const i = Number(thumb.dataset.slideIndex);
+          if (!Number.isNaN(i)) goTo(i);
+        }
       });
     });
 

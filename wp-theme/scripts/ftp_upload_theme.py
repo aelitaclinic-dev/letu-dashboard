@@ -49,6 +49,7 @@ FILES = [
     "assets/images/hero-slide-care.jpg",
     "assets/images/hero-slide-argan-oil-duo.jpg",
     "assets/images/hero-slide-argan-oil-duo-mobile.jpg",
+    "assets/images/hero-thumb-argan-oil-duo.jpg",
     "assets/images/hero-slide-color.jpg",
     "assets/images/hero-slide-reconstruction.jpg",
     "assets/images/hero-slide-education.jpg",

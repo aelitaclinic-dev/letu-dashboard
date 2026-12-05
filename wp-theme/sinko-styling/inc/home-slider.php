@@ -30,7 +30,10 @@ function sinko_home_slider_defaults() {
 			'image_mobile'  => $img . 'hero-slide-argan-oil-duo-mobile.jpg',
 			'image_temp'    => false,
 			'object_pos'    => 'center center',
-			'thumb'         => $img . 'hero-slide-care.jpg',
+			'thumb'         => $img . 'hero-thumb-argan-oil-duo.jpg',
+			'thumb_fit'     => 'contain',
+			'cta_label'     => 'Подробнее',
+			'cta_url'       => 'https://sinkostyling.ru/product/podarochnyj-nabor-sinko-styling-argan-oil-duo/',
 			'layout'        => 'argan',
 		),
 		array(
