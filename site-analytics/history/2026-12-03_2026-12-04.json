@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "sample": false,
+  "counterId": 99820405,
+  "id": "2026-12-03_2026-12-04",
+  "period": {
+    "start": "2026-12-03",
+    "end": "2026-12-04"
+  },
+  "previousPeriod": {
+    "start": "2026-12-01",
+    "end": "2026-12-02"
+  },
+  "generatedAt": "2026-12-05T17:53:35+03:00",
+  "totals": {
+    "users": 93.0,
+    "visits": 103.0,
+    "pageviews": 233.0,
+    "avgDurationSeconds": 148.19417476,
+    "sampled": false
+  },
+  "previousTotals": {
+    "users": 37.0,
+    "visits": 49.0,
+    "pageviews": 95.0,
+    "avgDurationSeconds": 144.40816327,
+    "sampled": false
+  },
+  "sources": [
+    {
+      "id": "yandex",
+      "label": "Яндекс",
+      "visits": 2,
+      "previous": 0
+    },
+    {
+      "id": "social",
+      "label": "Соцсети",
+      "visits": 0,
+      "previous": 1
+    },
+    {
+      "id": "referral",
+      "label": "Переходы с других сайтов",
+      "visits": 1,
+      "previous": 0
+    },
+    {
+      "id": "direct",
+      "label": "Прямые визиты",
+      "visits": 94,
+      "previous": 48
+    },
+    {
+      "id": "utm",
+      "label": "Кампании с UTM",
+      "visits": 0,
+      "previous": 0
+    },
+    {
+      "id": "other_search",
+      "label": "Другие поисковые системы",
+      "visits": 1,
+      "previous": 0
+    },
+    {
+      "id": "unknown",
+      "label": "Неизвестный источник",
+      "visits": 5,
+      "previous": 0
+    }
+  ],
+  "sourceGap": 0,
+  "entrances": [
+    {
+      "url": "https://maat-impera.ru/",
+      "visits": 45.0
+    },
+    {
+      "url": "https://maat-impera.ru/product/keratinovyj-sostav-brazilian-keratin-treatment-fm-4-500-ml/",
+      "visits": 20.0
+    },
+    {
+      "url": "https://maat-impera.ru/product-category/keratin/",
+      "visits": 5.0
+    },
+    {
+      "url": "https://maat-impera.ru/product/nabor-miniatyur-sinko-styling-travel-size/",
+      "visits": 5.0
+    },
+    {
+      "url": "https://maat-impera.ru/product-category/keratin/",
+      "visits": 4.0
+    },
+    {
+      "url": "https://maat-impera.ru/product/vosstanavlivayushchaya-maska-s-glikoproteinami-300-ml/",
+      "visits": 4.0
+    },
+    {
+      "url": "https://maat-impera.ru/product/keratinovyj-sostav-brazilian-keratin-treatment-500-ml/",
+      "visits": 3.0
+    },
+    {
+      "url": "https://maat-impera.ru/",
+      "visits": 2.0
+    }
+  ],
+  "sequences": {
+    "available": false,
+    "rows": [],
+    "reason": "Журнал просмотров Метрики недоступен, типичные последовательности не восстанавливаю."
+  },
+  "pages": [
+    {
+      "id": "home",
+      "label": "Главная",
+      "visits": 57.0,
+      "pageviews": 156.0,
+      "reachedPrice": null,
+      "reachedContacts": null,
+      "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+    },
+    {
+      "id": "catalog",
+      "label": "Каталог",
+      "visits": 6.0,
+      "pageviews": 57.0,
+      "reachedPrice": null,
+      "reachedContacts": null,
+      "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+    },
+    {
+      "id": "sinko",
+      "label": "SINKO STYLING",
+      "visits": 9.0,
+      "pageviews": 44.0,
+      "reachedPrice": null,
+      "reachedContacts": null,
+      "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+    },
+    {
+      "id": "product",
+      "label": "Карточки товаров",
+      "visits": 52.0,
+      "pageviews": 160.0,
+      "reachedPrice": null,
+      "reachedContacts": null,
+      "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+    },
+    {
+      "id": "contacts",
+      "label": "Контакты",
+      "visits": 1.0,
+      "pageviews": 10.0,
+      "reachedPrice": null,
+      "reachedContacts": null,
+      "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+    }
+  ],
+  "visitDuration": {
+    "label": "Средняя длительность визита",
+    "seconds": 148.19417476,
+    "previousSeconds": 144.40816327
+  },
+  "engagement": {
+    "label": "Оценка вовлечённости",
+    "note": "Секунды видимой вкладки на целевой странице. Это не длительность визита и с ней не складывается.",
+    "rows": [
+      {
+        "page": "Главная",
+        "pageviews": 156.0,
+        "seconds": {
+          "15": {
+            "reaches": 55.0,
+            "shareOfPageviews": 0.3526,
+            "error": null
+          },
+          "30": {
+            "reaches": 25.0,
+            "shareOfPageviews": 0.1603,
+            "error": null
+          },
+          "60": {
+            "reaches": 9.0,
+            "shareOfPageviews": 0.0577,
+            "error": null
+          }
+        }
+      },
+      {
+        "page": "Каталог",
+        "pageviews": 57.0,
+        "seconds": {
+          "15": {
+            "reaches": 7.0,
+            "shareOfPageviews": 0.1228,
+            "error": null
+          },
+          "30": {
+            "reaches": 6.0,
+            "shareOfPageviews": 0.1053,
+            "error": null
+          },
+          "60": {
+            "reaches": 4.0,
+            "shareOfPageviews": 0.0702,
+            "error": null
+          }
+        }
+      },
+      {
+        "page": "SINKO STYLING",
+        "pageviews": 44.0,
+        "seconds": {
+          "15": {
+            "reaches": 5.0,
+            "shareOfPageviews": 0.1136,
+            "error": null
+          },
+          "30": {
+            "reaches": 4.0,
+            "shareOfPageviews": 0.0909,
+            "error": null
+          },
+          "60": {
+            "reaches": 3.0,
+            "shareOfPageviews": 0.0682,
+            "error": null
+          }
+        }
+      },
+      {
+        "page": "Карточки товаров",
+        "pageviews": 160.0,
+        "seconds": {
+          "15": {
+            "reaches": 36.0,
+            "shareOfPageviews": 0.225,
+            "error": null
+          },
+          "30": {
+            "reaches": 29.0,
+            "shareOfPageviews": 0.1812,
+            "error": null
+          },
+          "60": {
+            "reaches": 15.0,
+            "shareOfPageviews": 0.0938,
+            "error": null
+          }
+        }
+      },
+      {
+        "page": "Контакты",
+        "pageviews": 10.0,
+        "seconds": {
+          "15": {
+            "reaches": 0.0,
+            "shareOfPageviews": 0.0,
+            "error": null
+          },
+          "30": {
+            "reaches": 0.0,
+            "shareOfPageviews": 0.0,
+            "error": null
+          },
+          "60": {
+            "reaches": 0.0,
+            "shareOfPageviews": 0.0,
+            "error": null
+          }
+        }
+      }
+    ]
+  },
+  "funnel": {
+    "mode": "separate_goal_totals",
+    "note": "API отдал отдельные итоги целей. Долю одного итога от другого как конверсию воронки не считаю.",
+    "stages": [
+      {
+        "id": "price_block_view",
+        "label": "Увидели блок прайса",
+        "visits": 6.0,
+        "reaches": 13.0,
+        "shareOfPrevious": null,
+        "error": null
+      },
+      {
+        "id": "price_form_start",
+        "label": "Начали форму",
+        "visits": 0.0,
+        "reaches": 0.0,
+        "shareOfPrevious": null,
+        "error": null
+      },
+      {
+        "id": "price_form_success",
+        "label": "Отправили заявку",
+        "visits": 0.0,
+        "reaches": 0.0,
+        "shareOfPrevious": null,
+        "error": null
+      }
+    ],
+    "separate": [
+      {
+        "id": "price_cta_click",
+        "label": "Нажатие «Получить прайс»",
+        "visits": 1.0,
+        "reaches": 1.0,
+        "error": null,
+        "note": "До формы можно дойти скроллом, поэтому клик по кнопке не входит в воронку."
+      },
+      {
+        "id": "price_download_click",
+        "label": "Клик по скачиванию",
+        "visits": 0.0,
+        "reaches": 0.0,
+        "error": null,
+        "note": "Сайт подтверждает только клик по ссылке на файл, не саму выдачу. Это не шаг воронки заявки."
+      }
+    ]
+  },
+  "contacts": {
+    "page": {
+      "id": "contacts_view",
+      "visits": 1.0,
+      "reaches": 1.0,
+      "error": null
+    },
+    "phone": {
+      "id": "contact_phone_click",
+      "visits": 0.0,
+      "reaches": 0.0,
+      "error": null
+    },
+    "email": {
+      "id": "contact_email_click",
+      "visits": 0.0,
+      "reaches": 0.0,
+      "error": null
+    },
+    "messenger": {
+      "id": "contact_messenger_click",
+      "visits": 0.0,
+      "reaches": 0.0,
+      "error": null
+    }
+  },
+  "errors": [],
+  "apiError": null,
+  "conclusions": [
+    "Визиты: 103.0 против 49.0 за предыдущие два дня, на 54.0 больше.",
+    "Порядок этапов по одним визитам API не отдал. Отдельные итоги целей на конверсию воронки не делю.",
+    "Блок прайса отмечен в 6.0 визитах, подтверждённых заявок 0. Первым проверить отправку формы № 3 и согласия."
+  ]
+}
