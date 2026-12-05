@@ -21,12 +21,20 @@ function sinko_home_slider_defaults() {
 
 	return array(
 		array(
-			'id'           => 'care',
-			'title'        => 'Уход за волосами',
-			'image'        => $img . 'hero-slide-care.jpg',
-			'image_temp'   => true,
-			'object_pos'   => '72% center',
-			'thumb'        => $img . 'hero-slide-care.jpg',
+			'id'            => 'care',
+			'kicker'        => 'SINKO STYLING',
+			'title'         => 'ARGAN OIL DUO',
+			'subtitle'      => 'Ваш цвет. В лучшем свете.',
+			'description'   => 'Шампунь и кондиционер с аргановым маслом',
+			'image'         => $img . 'hero-slide-argan-oil-duo.jpg',
+			'image_mobile'  => $img . 'hero-slide-argan-oil-duo-mobile.jpg',
+			'image_temp'    => false,
+			'object_pos'    => 'center center',
+			'thumb'         => $img . 'hero-thumb-argan-oil-duo.jpg',
+			'thumb_fit'     => 'contain',
+			'cta_label'     => 'Подробнее',
+			'cta_url'       => 'https://sinkostyling.ru/product/podarochnyj-nabor-sinko-styling-argan-oil-duo/',
+			'layout'        => 'argan',
 		),
 		array(
 			'id'           => 'color',
@@ -78,6 +86,10 @@ function sinko_get_home_slides( $post_id = 0 ) {
 	$slides = $defaults;
 	foreach ( $saved as $i => $row ) {
 		if ( ! isset( $slides[ $i ] ) || ! is_array( $row ) ) {
+			continue;
+		}
+		// First slide (Argan Oil Duo) is code-owned for desktop creative; skip CMS overrides.
+		if ( 0 === (int) $i && ! empty( $slides[ $i ]['layout'] ) && 'argan' === $slides[ $i ]['layout'] ) {
 			continue;
 		}
 		if ( ! empty( $row['title'] ) ) {

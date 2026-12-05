@@ -47,7 +47,7 @@ add_action(
 		// Header navigation font (Montserrat). display=swap avoids blocking render.
 		wp_enqueue_style(
 			'sinko-montserrat',
-			'https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap',
+			'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap',
 			array(),
 			null
 		);

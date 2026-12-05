@@ -28,28 +28,78 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 <section class="hero hero-slider" id="sinko-hero-slider" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Баннер SINKO STYLING', 'sinko-styling' ); ?>">
 	<div class="hero-slider__viewport">
 		<?php foreach ( $slides as $index => $slide ) : ?>
+			<?php
+			$slide_layout   = isset( $slide['layout'] ) ? (string) $slide['layout'] : '';
+			$slide_kicker   = isset( $slide['kicker'] ) ? (string) $slide['kicker'] : 'SINKO STYLING';
+			$slide_subtitle = isset( $slide['subtitle'] ) ? (string) $slide['subtitle'] : '';
+			$slide_desc     = isset( $slide['description'] ) ? (string) $slide['description'] : '';
+			$slide_mobile   = ! empty( $slide['image_mobile'] ) ? (string) $slide['image_mobile'] : (string) $slide['image'];
+			$slide_cta_url  = ! empty( $slide['cta_url'] ) ? (string) $slide['cta_url'] : '';
+			$slide_cta_label = ! empty( $slide['cta_label'] ) ? (string) $slide['cta_label'] : __( 'Подробнее', 'sinko-styling' );
+			$is_argan       = ( 'argan' === $slide_layout );
+			?>
 			<article
-				class="hero-slide<?php echo 0 === $index ? ' is-active' : ''; ?>"
+				class="hero-slide<?php echo 0 === $index ? ' is-active' : ''; ?><?php echo $is_argan ? ' hero-slide--argan' : ''; ?>"
 				id="hero-slide-<?php echo esc_attr( $slide['id'] ); ?>"
 				data-slide-index="<?php echo (int) $index; ?>"
 				aria-hidden="<?php echo 0 === $index ? 'false' : 'true'; ?>"
 				<?php echo 0 === $index ? '' : 'hidden'; ?>
 			>
-				<img
-					class="hero-photo"
-					src="<?php echo esc_url( $slide['image'] ); ?>"
-					alt="<?php echo esc_attr( $slide['title'] ); ?>"
-					style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
-					width="2400"
-					height="1030"
-					<?php echo 0 === $index ? '' : 'loading="lazy"'; ?>
-					decoding="async"
-				>
-				<div class="hero-shade"></div>
-				<div class="wrap hero-grid">
-					<div>
-						<p class="kicker">SINKO STYLING</p>
-						<h1><?php echo esc_html( $slide['title'] ); ?></h1>
+				<?php if ( $is_argan ) : ?>
+					<picture class="hero-photo-picture">
+						<source media="(min-width: 768px)" srcset="<?php echo esc_url( $slide['image'] ); ?>" width="1920" height="833">
+						<img
+							class="hero-photo"
+							src="<?php echo esc_url( $slide_mobile ); ?>"
+							alt="<?php echo esc_attr( $slide['title'] ); ?>"
+							style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
+							width="1019"
+							height="1543"
+							<?php echo 0 === $index ? '' : 'loading="lazy"'; ?>
+							decoding="async"
+						>
+					</picture>
+				<?php else : ?>
+					<img
+						class="hero-photo"
+						src="<?php echo esc_url( $slide['image'] ); ?>"
+						alt="<?php echo esc_attr( $slide['title'] ); ?>"
+						style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
+						width="2400"
+						height="1030"
+						<?php echo 0 === $index ? '' : 'loading="lazy"'; ?>
+						decoding="async"
+					>
+				<?php endif; ?>
+				<div class="hero-shade<?php echo $is_argan ? ' hero-shade--argan' : ''; ?>"></div>
+				<div class="wrap hero-grid<?php echo $is_argan ? ' hero-grid--argan' : ''; ?>">
+					<div class="hero-copy<?php echo $is_argan ? ' hero-copy--argan' : ''; ?>">
+						<p class="kicker"><?php echo esc_html( $slide_kicker ); ?></p>
+						<?php if ( $is_argan ) : ?>
+							<h1 class="hero-title hero-title--desktop"><?php echo esc_html( $slide['title'] ); ?></h1>
+							<p class="hero-title hero-title--mobile"><?php echo esc_html( $slide['title'] ); ?></p>
+							<?php if ( $slide_subtitle ) : ?>
+								<p class="hero-subtitle"><?php echo esc_html( $slide_subtitle ); ?></p>
+							<?php endif; ?>
+							<?php if ( $slide_desc ) : ?>
+								<p class="hero-description"><?php echo esc_html( $slide_desc ); ?></p>
+							<?php endif; ?>
+							<?php if ( $slide_cta_url ) : ?>
+								<a
+									class="hero-cta"
+									href="<?php echo esc_url( $slide_cta_url ); ?>"
+								>
+									<span><?php echo esc_html( $slide_cta_label ); ?></span>
+									<svg class="hero-cta__arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+										<path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+								</a>
+							<?php endif; ?>
+						<?php elseif ( 0 === $index ) : ?>
+							<h1 class="hero-title"><?php echo esc_html( $slide['title'] ); ?></h1>
+						<?php else : ?>
+							<p class="hero-title"><?php echo esc_html( $slide['title'] ); ?></p>
+						<?php endif; ?>
 						<?php if ( ! empty( $slide['image_temp'] ) ) : ?>
 							<p class="hero-temp-label"><?php esc_html_e( 'Временное фото', 'sinko-styling' ); ?></p>
 						<?php endif; ?>
@@ -61,16 +111,26 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 
 	<div class="hero-thumbs" role="tablist" aria-label="<?php esc_attr_e( 'Слайды баннера', 'sinko-styling' ); ?>">
 		<?php foreach ( $slides as $index => $slide ) : ?>
+			<?php
+			$thumb_fit   = ! empty( $slide['thumb_fit'] ) ? (string) $slide['thumb_fit'] : 'cover';
+			$thumb_title = (string) $slide['title'];
+			?>
 			<button
-				class="hero-thumb<?php echo 0 === $index ? ' is-active' : ''; ?>"
+				class="hero-thumb<?php echo 0 === $index ? ' is-active' : ''; ?><?php echo ( 'contain' === $thumb_fit ) ? ' hero-thumb--contain' : ''; ?>"
 				type="button"
 				role="tab"
 				aria-selected="<?php echo 0 === $index ? 'true' : 'false'; ?>"
 				aria-controls="hero-slide-<?php echo esc_attr( $slide['id'] ); ?>"
 				data-slide-index="<?php echo (int) $index; ?>"
-				aria-label="<?php echo esc_attr( sprintf( __( 'Показать слайд: %s', 'sinko-styling' ), $slide['title'] ) ); ?>"
+				data-label="<?php echo esc_attr( $thumb_title ); ?>"
+				title="<?php echo esc_attr( $thumb_title ); ?>"
+				aria-label="<?php echo esc_attr( sprintf( __( 'Показать слайд: %s', 'sinko-styling' ), $thumb_title ) ); ?>"
 			>
-				<img src="<?php echo esc_url( $slide['thumb'] ); ?>" alt="" width="56" height="56" decoding="async">
+				<span class="hero-thumb__image<?php echo ( 'contain' === $thumb_fit ) ? ' hero-thumb__image--contain' : ''; ?>">
+					<img src="<?php echo esc_url( $slide['thumb'] ); ?>" alt="" width="80" height="80" decoding="async">
+				</span>
+				<span class="hero-thumb__dot" aria-hidden="true"></span>
+				<span class="hero-thumb__label" aria-hidden="true"><?php echo esc_html( $thumb_title ); ?></span>
 			</button>
 		<?php endforeach; ?>
 	</div>
@@ -210,6 +270,13 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				<button type="button" class="color-teaser__nav" data-color-prev aria-label="<?php esc_attr_e( 'Предыдущие карточки', 'sinko-styling' ); ?>">←</button>
 				<button type="button" class="color-teaser__nav" data-color-next aria-label="<?php esc_attr_e( 'Следующие карточки', 'sinko-styling' ); ?>">→</button>
 				<span class="color-teaser__line" aria-hidden="true"></span>
+				<div
+					class="color-teaser__dots"
+					data-color-dots
+					role="tablist"
+					aria-label="<?php esc_attr_e( 'Слайды продуктов окрашивания', 'sinko-styling' ); ?>"
+					hidden
+				></div>
 			</div>
 		</div>
 	</div>
