@@ -97,9 +97,9 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'url'   => '',
 				),
 				array(
-					'image' => $img . 'hero-slide-care.jpg',
-					'name'  => '[Dia Light]',
-					'desc'  => 'Краситель-блеск с мягким покрытием и холодным нюансом',
+					'id'    => 'portrait-platinum',
+					'image' => $img . 'sinko-platinum-portrait-690x1608.webp',
+					'alt'   => 'SINKO STYLING — платиновое каре',
 				),
 				array(
 					'id'    => 'aeo',
@@ -112,7 +112,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'cta_url' => '',
 				),
 				array(
-					'id'    => 'portrait',
+					'id'    => 'portrait-brunette',
 					'image' => $img . 'sinko-portrait-690x1608.webp',
 					'alt'   => 'SINKO STYLING — результат окрашивания',
 				),
@@ -130,7 +130,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 						$card_id     = $temp_product['id'] ?? '';
 						$is_aeo      = ( 'aeo' === $card_id );
 						$is_aurore   = ( 'aurore' === $card_id );
-						$is_portrait = ( 'portrait' === $card_id );
+						$is_portrait = ( 0 === strpos( $card_id, 'portrait' ) );
 						$show_arrow  = ! empty( $temp_product['arrow'] ) || $is_aeo;
 						$card_class  = 'color-teaser__card';
 						if ( $is_aeo ) {
@@ -150,7 +150,10 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 								<img
 									src="<?php echo esc_url( $temp_product['image'] ); ?>"
 									alt="<?php echo esc_attr( $img_alt ); ?>"
-									<?php if ( $is_aurore || $is_aeo ) : ?>
+									<?php if ( $is_portrait ) : ?>
+										width="690"
+										height="1608"
+									<?php elseif ( $is_aurore || $is_aeo ) : ?>
 										width="690"
 										height="1056"
 									<?php endif; ?>
