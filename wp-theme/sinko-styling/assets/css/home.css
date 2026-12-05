@@ -269,7 +269,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__track {
   display: flex;
-  align-items: flex-start; /* do not stretch captions into empty white */
+  align-items: stretch; /* equal card bottoms across the row */
   gap: 14px;
   will-change: transform;
   transition: transform .45s ease;
@@ -281,9 +281,9 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   overflow: hidden;
   background: #fff;
   display: grid;
-  /* Both rows hug content — no stretched white under the CTA */
-  grid-template-rows: auto auto;
-  align-content: start;
+  /* Photo slot + caption; stretch so all product cards share one bottom edge */
+  grid-template-rows: auto 1fr;
+  align-content: stretch;
 }
 .color-teaser__media {
   position: relative;
@@ -345,7 +345,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   margin: 0;
   width: 100%;
   max-width: none;
-  min-height: calc(1.4em * 3); /* longest card desc is 3 lines → CTA row aligns */
+  min-height: calc(1.4em * 4); /* AEO wraps to 4 lines → all captions share one height */
   color: #4a4a4a;
   font-size: 14px;
   line-height: 1.4;
