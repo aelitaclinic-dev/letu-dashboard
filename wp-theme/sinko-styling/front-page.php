@@ -97,11 +97,6 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'desc'  => 'Краситель-блеск с мягким покрытием и холодным нюансом',
 				),
 				array(
-					'id'    => 'portrait',
-					'image' => $img . 'sinko-portrait-690x1848.webp',
-					'alt'   => 'SINKO STYLING — результат окрашивания',
-				),
-				array(
 					'id'    => 'aeo',
 					'image' => $img . 'slide-aeo-690x1056.jpg',
 					'name'  => '[Australian Essential Oil]',
@@ -111,9 +106,9 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'cta_url' => '',
 				),
 				array(
-					'image' => $img . 'hero-slide-education.jpg',
-					'name'  => '[Majirel]',
-					'desc'  => 'Насыщенный цвет и стойкое покрытие седины',
+					'id'    => 'portrait',
+					'image' => $img . 'sinko-portrait-690x1848.webp',
+					'alt'   => 'SINKO STYLING — результат окрашивания',
 				),
 				array(
 					'image' => $img . 'hero-slide-color.jpg',
