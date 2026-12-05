@@ -107,7 +107,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				),
 				array(
 					'id'    => 'portrait',
-					'image' => $img . 'sinko-portrait-690x1848.webp',
+					'image' => $img . 'sinko-portrait-690x1608.webp',
 					'alt'   => 'SINKO STYLING — результат окрашивания',
 				),
 				array(
