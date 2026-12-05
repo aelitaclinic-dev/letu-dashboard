@@ -80,21 +80,23 @@
     const maxIndex = () => Math.max(0, cards.length - visible());
 
     const syncPortraitHeights = () => {
-      const portraits = root.querySelectorAll('.color-teaser__card--portrait');
-      portraits.forEach((portrait) => {
-        if (window.innerWidth <= 900) {
+      const portraits = Array.from(root.querySelectorAll('.color-teaser__card--portrait'));
+      if (window.innerWidth <= 900) {
+        portraits.forEach((portrait) => {
           portrait.style.height = '';
-          return;
-        }
-        const neighbor =
-          portrait.previousElementSibling ||
-          portrait.nextElementSibling;
-        if (!neighbor || neighbor.classList.contains('color-teaser__card--portrait')) {
-          return;
-        }
-        const h = neighbor.getBoundingClientRect().height;
-        if (h > 0) {
-          portrait.style.height = `${Math.round(h)}px`;
+        });
+        return;
+      }
+      // Match every portrait to the tallest product card so bottoms stay flush.
+      let maxH = 0;
+      cards.forEach((card) => {
+        if (card.classList.contains('color-teaser__card--portrait')) return;
+        card.style.height = '';
+        maxH = Math.max(maxH, card.getBoundingClientRect().height);
+      });
+      portraits.forEach((portrait) => {
+        if (maxH > 0) {
+          portrait.style.height = `${Math.round(maxH)}px`;
         }
       });
     };
