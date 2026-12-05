@@ -12,7 +12,8 @@ from pathlib import Path
 
 HOST = sys.argv[1] if len(sys.argv) > 1 else "natnizat.beget.tech"
 USER = os.environ["BEGET_DB_USER"]
-PW = os.environ["BEGET_FTP_PASSWORD"]
+# Prefer BEGET_SFTP_PASS when BEGET_FTP_PASSWORD is stale/incorrect.
+PW = os.environ.get("BEGET_SFTP_PASS") or os.environ["BEGET_FTP_PASSWORD"]
 LOCAL = Path(sys.argv[2] if len(sys.argv) > 2 else "wp-theme/sinko-styling").resolve()
 REMOTE_BASE = "/wp-content/themes/sinko-styling"
 
