@@ -119,12 +119,14 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'alt'   => 'SINKO STYLING — результат окрашивания',
 				),
 				array(
-					'id'    => 'ultra-vibrant',
-					'image' => $img . 'slide-sinko-ultra-vibrant-v2-690x1056.jpg',
-					'name'  => '[Ultra Vibrant]',
-					'desc'  => 'Яркая палитра для творчества и окрашивания',
-					'alt'   => 'SINKO STYLING Ultra Vibrant — Semi Permanent Color',
-					'arrow' => true,
+					'id'      => 'ultra-vibrant',
+					'image'   => $img . 'slide-sinko-ultra-vibrant-v2-690x1056.jpg',
+					'name'    => '[Ultra Vibrant]',
+					'desc'    => 'Яркая палитра для творчества и окрашивания',
+					'alt'     => 'SINKO STYLING Ultra Vibrant — Semi Permanent Color',
+					'arrow'   => true,
+					'cta'     => 'Все продукты',
+					'cta_url' => $shop,
 				),
 			);
 			?>
