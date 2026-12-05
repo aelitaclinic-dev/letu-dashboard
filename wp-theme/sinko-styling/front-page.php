@@ -136,13 +136,15 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 									<span class="color-teaser__title"><?php echo esc_html( $temp_product['name'] ); ?></span>
 								</p>
 								<p class="color-teaser__desc"><?php echo esc_html( $temp_product['desc'] ); ?></p>
-								<?php if ( $is_aeo ) : ?>
-									<?php if ( ! empty( $temp_product['cta_url'] ) ) : ?>
-										<a class="color-teaser__shades" href="<?php echo esc_url( $temp_product['cta_url'] ); ?>"><?php echo esc_html( $temp_product['cta'] ); ?></a>
-									<?php else : ?>
-										<button type="button" class="color-teaser__shades" aria-disabled="true"><?php echo esc_html( $temp_product['cta'] ); ?></button>
+								<div class="color-teaser__cta-slot">
+									<?php if ( $is_aeo ) : ?>
+										<?php if ( ! empty( $temp_product['cta_url'] ) ) : ?>
+											<a class="color-teaser__shades" href="<?php echo esc_url( $temp_product['cta_url'] ); ?>"><?php echo esc_html( $temp_product['cta'] ); ?></a>
+										<?php else : ?>
+											<button type="button" class="color-teaser__shades" aria-disabled="true"><?php echo esc_html( $temp_product['cta'] ); ?></button>
+										<?php endif; ?>
 									<?php endif; ?>
-								<?php endif; ?>
+								</div>
 							</div>
 						</article>
 					<?php endforeach; ?>

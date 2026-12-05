@@ -269,7 +269,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__track {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start; /* do not stretch captions into empty white */
   gap: 14px;
   will-change: transform;
   transition: transform .45s ease;
@@ -281,8 +281,9 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   overflow: hidden;
   background: #fff;
   display: grid;
-  /* Photo row fixed; caption grows so bottoms of cards stay flush */
-  grid-template-rows: auto 1fr;
+  /* Both rows hug content — no stretched white under the CTA */
+  grid-template-rows: auto auto;
+  align-content: start;
 }
 .color-teaser__media {
   position: relative;
@@ -320,7 +321,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__name {
   margin: 0;
-  min-height: calc(1.25em * 2); /* reserve 2 lines so descriptions share one baseline */
+  min-height: calc(1.25em * 2); /* 2 lines → descriptions share one baseline */
   font-size: 18px;
   line-height: 1.25;
   font-weight: 600;
@@ -344,10 +345,18 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   margin: 0;
   width: 100%;
   max-width: none;
+  min-height: calc(1.4em * 3); /* longest card desc is 3 lines → CTA row aligns */
   color: #4a4a4a;
   font-size: 14px;
   line-height: 1.4;
   transform: none;
+}
+/* Same CTA row height on every card so bottoms stay flush without empty stretch */
+.color-teaser__cta-slot {
+  display: flex;
+  align-items: flex-start;
+  min-height: 40px;
+  margin: 0;
 }
 
 /* Australian Essential Oil — keep full tube; same photo slot as siblings */
@@ -365,7 +374,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   justify-content: center;
   width: fit-content;
   min-height: 40px;
-  margin: 4px 0 0;
+  margin: 0;
   padding: 0 18px;
   border: 0;
   border-radius: 0;
@@ -376,7 +385,6 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   font-weight: 700;
   text-decoration: none !important;
   cursor: pointer;
-  /* Always in caption flow under the description — desktop and mobile */
   position: static;
   opacity: 1;
   visibility: visible;
