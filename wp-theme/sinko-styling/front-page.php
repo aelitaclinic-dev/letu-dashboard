@@ -87,14 +87,17 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 			<?php
 			$temp_products = array(
 				array(
-					'id'    => 'aurore',
-					'image' => $img . 'slide-sinko-9-easy-color-690x1056.jpg',
-					'name'  => '[Aurore Blond]',
-					'desc'  => 'Перманентный краситель · Натуральный блонд',
-					'alt'   => 'SINKO STYLING Aurore Blond — перманентный краситель',
-					'arrow' => true,
+					'id'      => 'aurore',
+					'image'   => $img . 'slide-sinko-9-easy-color-690x1056.jpg',
+					'name'    => '[Aurore Blond]',
+					'desc'    => 'Перманентный краситель · Натуральный блонд',
+					'alt'     => 'SINKO STYLING Aurore Blond — перманентный краситель',
+					'arrow'   => true,
 					// Confirmed WooCommerce product card not published yet.
-					'url'   => '',
+					'url'     => '',
+					'cta'     => 'Все продукты',
+					// Same catalog target as Australian Essential Oil.
+					'cta_url' => $shop,
 				),
 				array(
 					'id'    => 'portrait-platinum',
@@ -102,14 +105,13 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'alt'   => 'SINKO STYLING — платиновое каре',
 				),
 				array(
-					'id'    => 'aeo',
-					'image' => $img . 'slide-aeo-690x1056.jpg',
-					'name'  => '[Australian Essential Oil]',
-					'desc'  => 'Перманентный краситель с натуральными маслами макадамии, сладкого миндаля и оливы.',
-					'arrow' => true,
-					'cta'   => 'Все продукты',
-					// No dedicated shades page yet on sinkostyling.ru.
-					'cta_url' => '',
+					'id'      => 'aeo',
+					'image'   => $img . 'slide-aeo-690x1056.jpg',
+					'name'    => '[Australian Essential Oil]',
+					'desc'    => 'Перманентный краситель с натуральными маслами макадамии, сладкого миндаля и оливы.',
+					'arrow'   => true,
+					'cta'     => 'Все продукты',
+					'cta_url' => $shop,
 				),
 				array(
 					'id'    => 'portrait-brunette',
@@ -175,7 +177,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 								</p>
 								<p class="color-teaser__desc"><?php echo esc_html( $temp_product['desc'] ); ?></p>
 								<div class="color-teaser__cta-slot">
-									<?php if ( $is_aeo ) : ?>
+									<?php if ( ! empty( $temp_product['cta'] ) ) : ?>
 										<?php if ( ! empty( $temp_product['cta_url'] ) ) : ?>
 											<a class="color-teaser__shades" href="<?php echo esc_url( $temp_product['cta_url'] ); ?>"><?php echo esc_html( $temp_product['cta'] ); ?></a>
 										<?php else : ?>
