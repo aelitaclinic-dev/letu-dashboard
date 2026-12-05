@@ -269,6 +269,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 }
 .color-teaser__track {
   display: flex;
+  align-items: stretch;
   gap: 14px;
   will-change: transform;
   transition: transform .45s ease;
@@ -276,23 +277,26 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .color-teaser__card {
   position: relative;
   flex: 0 0 calc((100% - 28px) / 3);
-  min-height: 468px;
+  min-height: 0;
   overflow: hidden;
-  background: #d9d9d9;
+  background: #fff;
   display: grid;
-  grid-template-rows: 1fr auto;
+  /* Photo row fixed; caption grows so bottoms of cards stay flush */
+  grid-template-rows: auto 1fr;
 }
 .color-teaser__media {
   position: relative;
-  background: #d9d9d9;
+  height: 352px;
+  background: #fff;
   overflow: hidden;
 }
 .color-teaser__card img {
   width: 100%;
-  height: 352px;
+  height: 100%;
   object-fit: cover;
+  object-position: center center;
   display: block;
-  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+  transition: filter .35s ease, opacity .35s ease;
 }
 .color-teaser__temp {
   position: absolute;
@@ -305,81 +309,55 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   padding: 5px 8px;
 }
 .color-teaser__caption {
-  padding: 14px 16px 14px;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px 14px 12px;
   background: #fff;
-  min-height: 116px;
+  min-height: 0;
   border-top: 0;
 }
 .color-teaser__name {
-  margin: 0 0 8px;
-  font-size: 38px;
-  line-height: 1.1;
-  transform: scale(.5);
-  transform-origin: left top;
-  margin-bottom: -4px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.color-teaser__desc {
   margin: 0;
-  color: #3e3e3e;
-  font-size: 28px;
-  line-height: 1.2;
-  transform: scale(.5);
-  transform-origin: left top;
-  margin-bottom: -12px;
-}
-
-/* Australian Essential Oil card — same plaque size as siblings; tall photo fills 352px slot */
-.color-teaser__card--aeo {
-  background: #fff;
-}
-.color-teaser__card--aeo .color-teaser__media {
-  background: #fff;
-}
-.color-teaser__card--aeo img {
-  width: 100%;
-  height: 352px; /* same slot as Dia Light / Majirel */
-  object-fit: contain;
-  object-position: center center;
-  background: #fff;
-  transform: none;
-  display: block;
-}
-.color-teaser__card--aeo .color-teaser__caption {
-  min-height: 116px;
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 12px 16px 14px; /* ~12px gap under photo */
-  margin: 0;
-}
-.color-teaser__card--aeo .color-teaser__name {
-  transform: none;
-  margin: 0;
+  min-height: calc(1.25em * 2); /* reserve 2 lines so descriptions share one baseline */
   font-size: 18px;
   line-height: 1.25;
   font-weight: 600;
   color: #161616;
   text-decoration: none;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
 }
-.color-teaser__card--aeo .color-teaser__title {
+.color-teaser__title {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.color-teaser__card--aeo .color-teaser__arrow {
-  text-decoration: none;
+.color-teaser__arrow {
+  flex: 0 0 auto;
+  line-height: 1.25;
   font-weight: 500;
+  text-decoration: none;
 }
-.color-teaser__card--aeo .color-teaser__desc {
-  transform: none;
+.color-teaser__desc {
   margin: 0;
+  width: 100%;
+  max-width: none;
+  color: #4a4a4a;
   font-size: 14px;
   line-height: 1.4;
-  color: #4a4a4a;
+  transform: none;
+}
+
+/* Australian Essential Oil — keep full tube; same photo slot as siblings */
+.color-teaser__card--aeo .color-teaser__media,
+.color-teaser__card--aeo img {
+  background: #fff;
+}
+.color-teaser__card--aeo img {
+  object-fit: contain;
+  object-position: center center;
 }
 .color-teaser__shades {
   display: inline-flex;
@@ -387,7 +365,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   justify-content: center;
   width: fit-content;
   min-height: 40px;
-  margin-top: 4px;
+  margin: 0;
   padding: 0 18px;
   border: 0;
   border-radius: 0;
@@ -398,18 +376,24 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   font-weight: 700;
   text-decoration: none !important;
   cursor: pointer;
+  /* Desktop: overlay on photo — no caption gap, no row stretch, no text cover */
+  position: absolute;
+  left: 14px;
+  top: calc(352px - 52px);
+  z-index: 3;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity .25s ease, visibility .25s ease, background-color .2s ease;
 }
-.color-teaser__card--aeo:has(.color-teaser__caption:hover) img,
-.color-teaser__card--aeo:focus-within img {
+.color-teaser__card--aeo:hover img,
+.color-teaser__card--aeo:focus-within img,
+.color-teaser__card--aeo:has(.color-teaser__caption:hover) img {
   filter: blur(2.2px) brightness(.72);
-  transform: none;
 }
-.color-teaser__card--aeo:has(.color-teaser__caption:hover) .color-teaser__shades,
-.color-teaser__card--aeo:focus-within .color-teaser__shades {
+.color-teaser__card--aeo:hover .color-teaser__shades,
+.color-teaser__card--aeo:focus-within .color-teaser__shades,
+.color-teaser__card--aeo:has(.color-teaser__caption:hover) .color-teaser__shades {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -581,27 +565,30 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
     flex-basis: 100%;
     min-height: 0;
   }
-  .color-teaser__card img {
+  .color-teaser__media {
     height: 260px;
   }
-  .color-teaser__card--aeo img {
-    height: 260px; /* same mobile slot as siblings */
-  }
   .color-teaser__name {
-    transform: none;
-    margin-bottom: 8px;
+    min-height: calc(1.25em * 2);
     font-size: 18px;
-    line-height: 1.1;
+    line-height: 1.25;
   }
   .color-teaser__desc {
-    transform: none;
-    margin-bottom: 0;
     font-size: 14px;
   }
-  .color-teaser__card--aeo .color-teaser__shades {
+  /* Mobile: CTA in normal flow, always visible */
+  .color-teaser__shades {
+    position: static;
+    top: auto;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    margin-top: 4px;
+  }
+  .color-teaser__card--aeo:hover img,
+  .color-teaser__card--aeo:focus-within img,
+  .color-teaser__card--aeo:has(.color-teaser__caption:hover) img {
+    filter: none;
   }
   .color-teaser__line {
     width: 120px;
