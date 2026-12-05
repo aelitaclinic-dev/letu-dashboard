@@ -97,7 +97,8 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .burger { display: none; background: none; border: 1px solid var(--line); min-height: 40px; padding: 0 12px; }
 
 /* Hero banner — size/design aligned with L'Oréal Professionnel
-   desktop: 1920/833, tablet ≤1279: 768/380, mobile ≤767: min-height 775px */
+   desktop: 1920/833, tablet ≤1279: 768/380,
+   mobile ≤767: Argan portrait 1019/1543 (no fixed 775px min-height) */
 .hero,
 .hero-slider {
   --hero-pagination-padding: 20px;
@@ -401,19 +402,94 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .hero,
   .hero-slider {
     aspect-ratio: auto;
-    min-height: 775px;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
     margin-bottom: 0;
+    overflow: visible;
+  }
+  .hero-slider__viewport {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 1019 / 1543;
+    flex: 0 0 auto;
+    overflow: hidden;
   }
   .hero-grid {
     padding: 20px 0 110px;
   }
   .hero-thumbs {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    width: 100%;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    padding: 10px 20px 14px;
+    margin: 0;
+    background: #0a080c;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Argan Oil Duo — mobile portrait: text in the dark band between model and bottles */
+  .hero-slide--argan .hero-shade--argan,
+  .hero-slide--argan .hero-shade {
+    background: none;
+  }
+  .hero-slide--argan .hero-grid--argan.wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .hero-slide--argan .hero-grid--argan {
+    display: block;
+    height: 100%;
+    padding: 0;
+    align-items: stretch;
+  }
+  .hero-slide--argan .hero-copy--argan {
+    position: absolute;
     left: 20px;
     right: 20px;
-    bottom: 20px;
+    top: 47%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 10px;
     max-width: none;
-    justify-content: flex-start;
-    width: auto;
+    z-index: 2;
+  }
+  .hero-slide--argan .kicker,
+  .hero-slide--argan .hero-description {
+    display: none;
+  }
+  .hero-slide--argan .hero-title--mobile {
+    display: block;
+    font-family: Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 7.4vw, 32px);
+    line-height: 1.12;
+    letter-spacing: 0;
+    color: #fff;
+    white-space: normal;
+  }
+  .hero-slide--argan .hero-subtitle {
+    display: block;
+    font-family: Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    font-size: clamp(15px, 4.2vw, 18px);
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.92);
   }
 }
 

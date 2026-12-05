@@ -45,14 +45,14 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 			>
 				<?php if ( $is_argan ) : ?>
 					<picture class="hero-photo-picture">
-						<source media="(min-width: 768px)" srcset="<?php echo esc_url( $slide['image'] ); ?>">
+						<source media="(min-width: 768px)" srcset="<?php echo esc_url( $slide['image'] ); ?>" width="1920" height="833">
 						<img
 							class="hero-photo"
 							src="<?php echo esc_url( $slide_mobile ); ?>"
 							alt="<?php echo esc_attr( $slide['title'] ); ?>"
 							style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
-							width="1920"
-							height="833"
+							width="1019"
+							height="1543"
 							<?php echo 0 === $index ? '' : 'loading="lazy"'; ?>
 							decoding="async"
 						>
@@ -75,7 +75,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 						<p class="kicker"><?php echo esc_html( $slide_kicker ); ?></p>
 						<?php if ( $is_argan ) : ?>
 							<h1 class="hero-title hero-title--desktop"><?php echo esc_html( $slide['title'] ); ?></h1>
-							<p class="hero-title hero-title--mobile"><?php esc_html_e( 'Уход за волосами', 'sinko-styling' ); ?></p>
+							<p class="hero-title hero-title--mobile"><?php echo esc_html( $slide['title'] ); ?></p>
 							<?php if ( $slide_subtitle ) : ?>
 								<p class="hero-subtitle"><?php echo esc_html( $slide_subtitle ); ?></p>
 							<?php endif; ?>

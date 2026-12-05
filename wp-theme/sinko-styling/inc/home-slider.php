@@ -27,7 +27,7 @@ function sinko_home_slider_defaults() {
 			'subtitle'      => 'Ваш цвет. В лучшем свете.',
 			'description'   => 'Шампунь и кондиционер с аргановым маслом',
 			'image'         => $img . 'hero-slide-argan-oil-duo.jpg',
-			'image_mobile'  => $img . 'hero-slide-care.jpg',
+			'image_mobile'  => $img . 'hero-slide-argan-oil-duo-mobile.jpg',
 			'image_temp'    => false,
 			'object_pos'    => 'center center',
 			'thumb'         => $img . 'hero-slide-care.jpg',
