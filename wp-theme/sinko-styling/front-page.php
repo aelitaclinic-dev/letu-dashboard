@@ -100,7 +100,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'id'    => 'aeo',
 					'image' => $img . 'slide-aeo-690x1056.jpg',
 					'name'  => '[Australian Essential Oil]',
-					'desc'  => 'Перманентный крем-краситель SINKO STYLING, 100 мл.',
+					'desc'  => 'Перманентный краситель с натуральными маслами макадамии, сладкого миндаля и оливы.',
 					'cta'   => 'Все продукты',
 					// No dedicated shades page yet on sinkostyling.ru.
 					'cta_url' => '',
