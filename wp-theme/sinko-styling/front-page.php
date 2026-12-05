@@ -97,6 +97,11 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'desc'  => 'Краситель-блеск с мягким покрытием и холодным нюансом',
 				),
 				array(
+					'id'    => 'portrait',
+					'image' => $img . 'sinko-portrait-690x1848.webp',
+					'alt'   => 'SINKO STYLING — результат окрашивания',
+				),
+				array(
 					'id'    => 'aeo',
 					'image' => $img . 'slide-aeo-690x1056.jpg',
 					'name'  => '[Australian Essential Oil]',
@@ -121,13 +126,23 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				<div class="color-teaser__track">
 					<?php foreach ( $temp_products as $temp_product ) : ?>
 						<?php
-						$is_aeo = ( 'aeo' === ( $temp_product['id'] ?? '' ) );
-						$card_class = 'color-teaser__card' . ( $is_aeo ? ' color-teaser__card--aeo' : '' );
+						$card_id   = $temp_product['id'] ?? '';
+						$is_aeo    = ( 'aeo' === $card_id );
+						$is_portrait = ( 'portrait' === $card_id );
+						$card_class = 'color-teaser__card';
+						if ( $is_aeo ) {
+							$card_class .= ' color-teaser__card--aeo';
+						}
+						if ( $is_portrait ) {
+							$card_class .= ' color-teaser__card--portrait';
+						}
+						$img_alt = $temp_product['alt'] ?? ( $is_aeo ? 'SINKO STYLING Australian Essential Oil 9/11 — временное фото' : __( 'Временное фото', 'sinko-styling' ) );
 						?>
 						<article class="<?php echo esc_attr( $card_class ); ?>">
 							<div class="color-teaser__media">
-								<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php echo esc_attr( $is_aeo ? 'SINKO STYLING Australian Essential Oil 9/11 — временное фото' : __( 'Временное фото', 'sinko-styling' ) ); ?>" loading="lazy" decoding="async">
+								<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php echo esc_attr( $img_alt ); ?>" loading="lazy" decoding="async">
 							</div>
+							<?php if ( ! $is_portrait ) : ?>
 							<div class="color-teaser__caption">
 								<p class="color-teaser__name">
 									<?php if ( $is_aeo ) : ?>
@@ -146,6 +161,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 									<?php endif; ?>
 								</div>
 							</div>
+							<?php endif; ?>
 						</article>
 					<?php endforeach; ?>
 				</div>

@@ -406,6 +406,27 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .color-teaser__shades[aria-disabled="true"] {
   cursor: default;
 }
+
+/* Full-height portrait tile (no caption) — matches neighbor dye card height */
+.color-teaser__card--portrait {
+  display: block;
+  background: #111;
+  padding: 0;
+}
+.color-teaser__card--portrait .color-teaser__media {
+  height: 100%;
+  min-height: 100%;
+  background: #111;
+}
+.color-teaser__card--portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep crown + face; hair length continues down the tile */
+  object-position: center 12%;
+  display: block;
+}
+
 .color-teaser__controls {
   display: flex;
   align-items: center;
@@ -564,6 +585,17 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   }
   .color-teaser__media {
     height: 260px;
+  }
+  .color-teaser__card--portrait {
+    height: auto !important; /* ignore desktop JS height sync */
+    aspect-ratio: 690 / 1104; /* tall vertical crop on phone */
+  }
+  .color-teaser__card--portrait .color-teaser__media {
+    height: 100%;
+    min-height: 0;
+  }
+  .color-teaser__card--portrait img {
+    object-position: center 10%;
   }
   .color-teaser__name {
     min-height: calc(1.25em * 2);

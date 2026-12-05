@@ -79,7 +79,28 @@
     const visible = () => (window.innerWidth <= 900 ? 1 : 3);
     const maxIndex = () => Math.max(0, cards.length - visible());
 
+    const syncPortraitHeights = () => {
+      const portraits = root.querySelectorAll('.color-teaser__card--portrait');
+      portraits.forEach((portrait) => {
+        if (window.innerWidth <= 900) {
+          portrait.style.height = '';
+          return;
+        }
+        const neighbor =
+          portrait.previousElementSibling ||
+          portrait.nextElementSibling;
+        if (!neighbor || neighbor.classList.contains('color-teaser__card--portrait')) {
+          return;
+        }
+        const h = neighbor.getBoundingClientRect().height;
+        if (h > 0) {
+          portrait.style.height = `${Math.round(h)}px`;
+        }
+      });
+    };
+
     const render = () => {
+      syncPortraitHeights();
       const cardWidth = cards[0].getBoundingClientRect().width;
       const gap = 14;
       track.style.transform = `translateX(${-(cardWidth + gap) * index}px)`;
@@ -107,6 +128,10 @@
     root.addEventListener('mouseenter', () => timer && clearInterval(timer));
     root.addEventListener('mouseleave', startAuto);
 
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => render());
+    }
+    window.addEventListener('load', () => render());
     render();
     startAuto();
   };
