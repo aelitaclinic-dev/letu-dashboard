@@ -119,9 +119,12 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'alt'   => 'SINKO STYLING — результат окрашивания',
 				),
 				array(
-					'image' => $img . 'hero-slide-color.jpg',
-					'name'  => '[Vitamino Color]',
-					'desc'  => 'Уход и поддержка яркости окрашенных волос',
+					'id'    => 'ultra-vibrant',
+					'image' => $img . 'slide-sinko-ultra-vibrant-v2-690x1056.jpg',
+					'name'  => '[Ultra Vibrant]',
+					'desc'  => 'Яркая палитра для творчества и окрашивания',
+					'alt'   => 'SINKO STYLING Ultra Vibrant — Semi Permanent Color',
+					'arrow' => true,
 				),
 			);
 			?>
@@ -132,7 +135,9 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 						$card_id     = $temp_product['id'] ?? '';
 						$is_aeo      = ( 'aeo' === $card_id );
 						$is_aurore   = ( 'aurore' === $card_id );
+						$is_uv       = ( 'ultra-vibrant' === $card_id );
 						$is_portrait = ( 0 === strpos( $card_id, 'portrait' ) );
+						$is_tube     = ( $is_aeo || $is_aurore || $is_uv );
 						$show_arrow  = ! empty( $temp_product['arrow'] ) || $is_aeo;
 						$card_class  = 'color-teaser__card';
 						if ( $is_aeo ) {
@@ -140,6 +145,9 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 						}
 						if ( $is_aurore ) {
 							$card_class .= ' color-teaser__card--aurore';
+						}
+						if ( $is_uv ) {
+							$card_class .= ' color-teaser__card--uv';
 						}
 						if ( $is_portrait ) {
 							$card_class .= ' color-teaser__card--portrait';
@@ -155,7 +163,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 									<?php if ( $is_portrait ) : ?>
 										width="690"
 										height="1608"
-									<?php elseif ( $is_aurore || $is_aeo ) : ?>
+									<?php elseif ( $is_tube ) : ?>
 										width="690"
 										height="1056"
 									<?php endif; ?>

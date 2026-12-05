@@ -359,15 +359,18 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   margin: 0;
 }
 
-/* Tube product shots (AEO, Aurore Blond) — full tube + cap; same photo slot */
+/* Tube product shots (AEO, Aurore Blond, Ultra Vibrant) — full bottle; same photo slot */
 .color-teaser__card--aeo .color-teaser__media,
 .color-teaser__card--aeo img,
 .color-teaser__card--aurore .color-teaser__media,
-.color-teaser__card--aurore img {
+.color-teaser__card--aurore img,
+.color-teaser__card--uv .color-teaser__media,
+.color-teaser__card--uv img {
   background: #fff;
 }
 .color-teaser__card--aeo img,
-.color-teaser__card--aurore img {
+.color-teaser__card--aurore img,
+.color-teaser__card--uv img {
   object-fit: contain;
   object-position: center center;
 }
@@ -611,7 +614,9 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .color-teaser__card--aeo:hover img,
   .color-teaser__card--aeo:focus-within img,
   .color-teaser__card--aurore:hover img,
-  .color-teaser__card--aurore:focus-within img {
+  .color-teaser__card--aurore:focus-within img,
+  .color-teaser__card--uv:hover img,
+  .color-teaser__card--uv:focus-within img {
     filter: none;
   }
   .color-teaser__line {
