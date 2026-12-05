@@ -272,11 +272,14 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   align-items: stretch; /* equal card bottoms across the row */
   gap: 14px;
   will-change: transform;
-  transition: transform .45s ease;
+  transition: transform .6s ease;
 }
 .color-teaser__card {
   position: relative;
   flex: 0 0 calc((100% - 28px) / 3);
+  width: calc((100% - 28px) / 3);
+  max-width: calc((100% - 28px) / 3);
+  min-width: 0;
   min-height: 0;
   overflow: hidden;
   background: #fff;
@@ -284,6 +287,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   /* Photo slot + caption; stretch so all product cards share one bottom edge */
   grid-template-rows: auto 1fr;
   align-content: stretch;
+  box-sizing: border-box;
 }
 .color-teaser__media {
   position: relative;
@@ -455,6 +459,29 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   background: #111;
   opacity: .8;
 }
+.color-teaser__dots {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  min-height: 18px;
+}
+.color-teaser__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c4c4c4;
+  cursor: pointer;
+}
+.color-teaser__dot.is-active {
+  background: #111;
+}
+.color-teaser__dot:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
 .section-head {
   display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px;
 }
@@ -585,11 +612,17 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .color-teaser__right {
     grid-template-columns: 1fr;
   }
+  .color-teaser__viewport {
+    width: 100%;
+    touch-action: pan-y;
+  }
   .color-teaser__track {
     align-items: flex-start; /* do not stretch product cards to tall portraits */
   }
   .color-teaser__card {
-    flex-basis: 100%;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
     min-height: 0;
   }
   .color-teaser__media {
@@ -604,6 +637,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
     min-height: 0;
   }
   .color-teaser__card--portrait img {
+    object-fit: cover;
     object-position: center top;
   }
   .color-teaser__name {
@@ -623,7 +657,13 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
     filter: none;
   }
   .color-teaser__line {
-    width: 120px;
+    display: none; /* mobile uses per-slide dots instead of the desktop rule */
+  }
+  .color-teaser__dots {
+    display: flex;
+  }
+  .color-teaser__controls {
+    padding-right: 72px; /* keep dots clear of the Dea launcher */
   }
   .color-teaser__left p {
     font-size: 20px;

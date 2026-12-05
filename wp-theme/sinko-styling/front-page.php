@@ -210,6 +210,13 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				<button type="button" class="color-teaser__nav" data-color-prev aria-label="<?php esc_attr_e( 'Предыдущие карточки', 'sinko-styling' ); ?>">←</button>
 				<button type="button" class="color-teaser__nav" data-color-next aria-label="<?php esc_attr_e( 'Следующие карточки', 'sinko-styling' ); ?>">→</button>
 				<span class="color-teaser__line" aria-hidden="true"></span>
+				<div
+					class="color-teaser__dots"
+					data-color-dots
+					role="tablist"
+					aria-label="<?php esc_attr_e( 'Слайды продуктов окрашивания', 'sinko-styling' ); ?>"
+					hidden
+				></div>
 			</div>
 		</div>
 	</div>

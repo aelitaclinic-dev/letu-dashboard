@@ -72,22 +72,31 @@
     const cards = Array.from(root.querySelectorAll('.color-teaser__card'));
     const prev = root.querySelector('[data-color-prev]');
     const next = root.querySelector('[data-color-next]');
-    if (!viewport || !track || cards.length < 4 || !prev || !next) return;
+    const dotsRoot = root.querySelector('[data-color-dots]');
+    if (!viewport || !track || cards.length < 2 || !prev || !next) return;
+
+    const AUTO_MS = 4500;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
     let index = 0;
     let timer = null;
-    const visible = () => (window.innerWidth <= 900 ? 1 : 3);
+    let touchX = null;
+    let resumeTimer = null;
+    const dots = [];
+
+    const isMobile = () => window.innerWidth <= 900;
+    const visible = () => (isMobile() ? 1 : 3);
     const maxIndex = () => Math.max(0, cards.length - visible());
 
     const syncPortraitHeights = () => {
       const portraits = Array.from(root.querySelectorAll('.color-teaser__card--portrait'));
-      if (window.innerWidth <= 900) {
+      if (isMobile()) {
         portraits.forEach((portrait) => {
           portrait.style.height = '';
         });
         return;
       }
-      // Match every portrait to the tallest product card so bottoms stay flush.
       let maxH = 0;
       cards.forEach((card) => {
         if (card.classList.contains('color-teaser__card--portrait')) return;
@@ -101,34 +110,160 @@
       });
     };
 
-    const render = () => {
-      syncPortraitHeights();
+    const stepPx = () => {
+      // Prefer viewport width on mobile so one slide == one full step
+      // even if a card's getBoundingClientRect is briefly wrong during layout.
+      if (isMobile()) {
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 14;
+        return viewport.clientWidth + gap;
+      }
       const cardWidth = cards[0].getBoundingClientRect().width;
-      const gap = 14;
-      track.style.transform = `translateX(${-(cardWidth + gap) * index}px)`;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 14;
+      return cardWidth + gap;
     };
 
-    const go = (nextIndex) => {
+    const syncDots = () => {
+      if (!dotsRoot) return;
+      const mobile = isMobile();
+      dotsRoot.hidden = !mobile;
+      dotsRoot.setAttribute('aria-hidden', String(!mobile));
+      if (!mobile) return;
+
+      // One indicator per real slide (sequential mobile mode).
+      while (dots.length < cards.length) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-teaser__dot';
+        btn.setAttribute('role', 'tab');
+        const slideNo = dots.length + 1;
+        btn.setAttribute('aria-label', `Слайд ${slideNo}`);
+        btn.dataset.slideIndex = String(dots.length);
+        btn.addEventListener('click', () => {
+          goTo(Number(btn.dataset.slideIndex), { wrap: false });
+          restartAuto();
+        });
+        dotsRoot.appendChild(btn);
+        dots.push(btn);
+      }
+      dots.forEach((dot, i) => {
+        const active = i === index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+        dot.tabIndex = active ? 0 : -1;
+      });
+    };
+
+    const render = () => {
+      syncPortraitHeights();
       const max = maxIndex();
-      index = nextIndex;
-      if (index < 0) index = max;
-      if (index > max) index = 0;
+      if (index > max) index = max;
+      if (index < 0) index = 0;
+      track.style.transform = `translateX(${-(stepPx() * index)}px)`;
+      syncDots();
+      prev.disabled = false;
+      next.disabled = false;
+    };
+
+    const goTo = (nextIndex, { wrap = true } = {}) => {
+      const max = maxIndex();
+      if (wrap) {
+        let target = nextIndex;
+        if (target < 0) target = max;
+        if (target > max) target = 0;
+        index = target;
+      } else {
+        index = Math.max(0, Math.min(max, nextIndex));
+      }
       render();
     };
 
-    const startAuto = () => {
-      if (timer) clearInterval(timer);
-      timer = setInterval(() => go(index + 1), 4000);
+    const stopAuto = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
     };
 
-    prev.addEventListener('click', () => go(index - 1));
-    next.addEventListener('click', () => go(index + 1));
+    const startAuto = () => {
+      stopAuto();
+      if (reduceMotion || cards.length <= 1) return;
+      timer = setInterval(() => goTo(index + 1), AUTO_MS);
+    };
+
+    const restartAuto = () => {
+      stopAuto();
+      // Resume the 4.5s interval after a short settle so the next slide
+      // still arrives ~AUTO_MS after the gesture (never disable forever).
+      resumeTimer = setTimeout(startAuto, 320);
+    };
+
+    prev.addEventListener('click', () => {
+      goTo(index - 1);
+      restartAuto();
+    });
+    next.addEventListener('click', () => {
+      goTo(index + 1);
+      restartAuto();
+    });
+
+    viewport.addEventListener(
+      'touchstart',
+      (event) => {
+        if (!event.changedTouches?.[0]) return;
+        touchX = event.changedTouches[0].clientX;
+        stopAuto();
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchend',
+      (event) => {
+        if (touchX === null || !event.changedTouches?.[0]) {
+          restartAuto();
+          return;
+        }
+        const dx = event.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) >= 40) {
+          goTo(index + (dx < 0 ? 1 : -1));
+        }
+        restartAuto();
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchcancel',
+      () => {
+        touchX = null;
+        restartAuto();
+      },
+      { passive: true }
+    );
+
+    // Pause on hover only for real pointers — mobile tap must not kill autoplay.
+    const onEnter = () => stopAuto();
+    const onLeave = () => startAuto();
+    const bindHover = () => {
+      root.removeEventListener('mouseenter', onEnter);
+      root.removeEventListener('mouseleave', onLeave);
+      if (canHover.matches) {
+        root.addEventListener('mouseenter', onEnter);
+        root.addEventListener('mouseleave', onLeave);
+      }
+    };
+    bindHover();
+    canHover.addEventListener?.('change', bindHover);
+
     window.addEventListener('resize', () => {
       if (index > maxIndex()) index = maxIndex();
       render();
     });
-    root.addEventListener('mouseenter', () => timer && clearInterval(timer));
-    root.addEventListener('mouseleave', startAuto);
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => render());
