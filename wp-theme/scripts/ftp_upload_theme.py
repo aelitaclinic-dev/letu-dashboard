@@ -51,6 +51,8 @@ FILES = [
     "assets/images/hero-slide-education.jpg",
     "assets/images/slide-inoa-temp.jpg",
     "assets/images/slide-aeo-1200x1450.jpg",
+    "assets/images/slide-aeo-690x1056.jpg",
+    "assets/images/slide-sinko-9-easy-color-690x1056.jpg",
     "assets/images/logo-sinko-styling.jpg",
     "assets/images/logo-sinko-styling.png",
     "assets/images/academy-hero-temp.jpg",

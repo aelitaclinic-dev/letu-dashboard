@@ -87,9 +87,14 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 			<?php
 			$temp_products = array(
 				array(
-					'image' => $img . 'hero-slide-color.jpg',
-					'name'  => '[Blond Studio]',
-					'desc'  => 'Осветляющие продукты. Осветление до 8 уровней тона',
+					'id'    => 'aurore',
+					'image' => $img . 'slide-sinko-9-easy-color-690x1056.jpg',
+					'name'  => '[Aurore Blond]',
+					'desc'  => 'Перманентный краситель · Натуральный блонд',
+					'alt'   => 'SINKO STYLING Aurore Blond — перманентный краситель',
+					'arrow' => true,
+					// Confirmed WooCommerce product card not published yet.
+					'url'   => '',
 				),
 				array(
 					'image' => $img . 'hero-slide-care.jpg',
@@ -101,6 +106,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'image' => $img . 'slide-aeo-690x1056.jpg',
 					'name'  => '[Australian Essential Oil]',
 					'desc'  => 'Перманентный краситель с натуральными маслами макадамии, сладкого миндаля и оливы.',
+					'arrow' => true,
 					'cta'   => 'Все продукты',
 					// No dedicated shades page yet on sinkostyling.ru.
 					'cta_url' => '',
@@ -121,29 +127,48 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				<div class="color-teaser__track">
 					<?php foreach ( $temp_products as $temp_product ) : ?>
 						<?php
-						$card_id   = $temp_product['id'] ?? '';
-						$is_aeo    = ( 'aeo' === $card_id );
+						$card_id     = $temp_product['id'] ?? '';
+						$is_aeo      = ( 'aeo' === $card_id );
+						$is_aurore   = ( 'aurore' === $card_id );
 						$is_portrait = ( 'portrait' === $card_id );
-						$card_class = 'color-teaser__card';
+						$show_arrow  = ! empty( $temp_product['arrow'] ) || $is_aeo;
+						$card_class  = 'color-teaser__card';
 						if ( $is_aeo ) {
 							$card_class .= ' color-teaser__card--aeo';
+						}
+						if ( $is_aurore ) {
+							$card_class .= ' color-teaser__card--aurore';
 						}
 						if ( $is_portrait ) {
 							$card_class .= ' color-teaser__card--portrait';
 						}
 						$img_alt = $temp_product['alt'] ?? ( $is_aeo ? 'SINKO STYLING Australian Essential Oil 9/11 — временное фото' : __( 'Временное фото', 'sinko-styling' ) );
+						$title_url = $temp_product['url'] ?? '';
 						?>
 						<article class="<?php echo esc_attr( $card_class ); ?>">
 							<div class="color-teaser__media">
-								<img src="<?php echo esc_url( $temp_product['image'] ); ?>" alt="<?php echo esc_attr( $img_alt ); ?>" loading="lazy" decoding="async">
+								<img
+									src="<?php echo esc_url( $temp_product['image'] ); ?>"
+									alt="<?php echo esc_attr( $img_alt ); ?>"
+									<?php if ( $is_aurore || $is_aeo ) : ?>
+										width="690"
+										height="1056"
+									<?php endif; ?>
+									loading="lazy"
+									decoding="async"
+								>
 							</div>
 							<?php if ( ! $is_portrait ) : ?>
 							<div class="color-teaser__caption">
 								<p class="color-teaser__name">
-									<?php if ( $is_aeo ) : ?>
+									<?php if ( $show_arrow ) : ?>
 										<span class="color-teaser__arrow" aria-hidden="true">→</span>
 									<?php endif; ?>
-									<span class="color-teaser__title"><?php echo esc_html( $temp_product['name'] ); ?></span>
+									<?php if ( ! empty( $title_url ) ) : ?>
+										<a class="color-teaser__title" href="<?php echo esc_url( $title_url ); ?>"><?php echo esc_html( $temp_product['name'] ); ?></a>
+									<?php else : ?>
+										<span class="color-teaser__title"><?php echo esc_html( $temp_product['name'] ); ?></span>
+									<?php endif; ?>
 								</p>
 								<p class="color-teaser__desc"><?php echo esc_html( $temp_product['desc'] ); ?></p>
 								<div class="color-teaser__cta-slot">
