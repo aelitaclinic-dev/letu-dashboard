@@ -985,15 +985,18 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
     width: 100%;
     max-width: 100%;
     min-height: 0;
-    /* Same outer height as portrait tiles; media grows above caption */
+    /* Same outer height as portrait tiles; photo slot absorbs the extra height */
     aspect-ratio: 690 / 1104;
-    grid-template-rows: minmax(0, 1fr) auto;
-    align-content: stretch;
+    display: flex;
+    flex-direction: column;
   }
   .color-teaser__media {
+    flex: 1 1 auto;
     height: auto;
     min-height: 0;
-    align-self: stretch;
+  }
+  .color-teaser__caption {
+    flex: 0 0 auto;
   }
   .color-teaser__card--portrait {
     height: auto !important; /* ignore desktop JS height sync */
