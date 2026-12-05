@@ -70,7 +70,10 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				data-slide-index="<?php echo (int) $index; ?>"
 				aria-label="<?php echo esc_attr( sprintf( __( 'Показать слайд: %s', 'sinko-styling' ), $slide['title'] ) ); ?>"
 			>
-				<img src="<?php echo esc_url( $slide['thumb'] ); ?>" alt="" width="56" height="56" decoding="async">
+				<span class="hero-thumb__image">
+					<img src="<?php echo esc_url( $slide['thumb'] ); ?>" alt="" width="80" height="80" decoding="async">
+				</span>
+				<span class="hero-thumb__dot" aria-hidden="true"></span>
 			</button>
 		<?php endforeach; ?>
 	</div>
