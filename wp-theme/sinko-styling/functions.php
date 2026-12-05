@@ -17,6 +17,21 @@ require_once get_stylesheet_directory() . '/inc/legal-pages.php';
 require_once get_stylesheet_directory() . '/inc/footer-capture.php';
 require_once get_stylesheet_directory() . '/inc/partnership-capture.php';
 
+/**
+ * Google Search Console verification fallback when mu-plugins are not deployed.
+ * Prefer wp-theme/mu-plugins/sinko-google-site-verification.php on the server.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( function_exists( 'sinko_google_site_verification_meta' ) ) {
+			return;
+		}
+		echo '<meta name="google-site-verification" content="gP5txqbUlBlGF9avpowVXIvTCmUdbFEA69rTrnyUCao" />' . "\n";
+	},
+	1
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
