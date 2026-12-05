@@ -81,7 +81,7 @@
 
     const render = () => {
       const cardWidth = cards[0].getBoundingClientRect().width;
-      const gap = 12;
+      const gap = 14;
       track.style.transform = `translateX(${-(cardWidth + gap) * index}px)`;
     };
 
