@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "orders": [
+    {
+      "id": "mocheqi-rimskiy-2026-12-03",
+      "sourceRevision": 1,
+      "entity": "unknown",
+      "reference": "MOCHEQI — Римский проезд · остатки 03.12.2026",
+      "supplier": "MOCHEQI",
+      "date": "2026-12-03",
+      "receivedDate": "2026-12-03",
+      "expectedDate": "",
+      "status": "received",
+      "warehouse": "MOCHEQI — Римский проезд",
+      "currency": "RUB",
+      "rateUnits": 10000,
+      "deliveryCurrency": "RUB",
+      "deliveryMinor": 0,
+      "deliveryKop": 0,
+      "allocation": "quantity",
+      "correctionDate": "2026-12-03",
+      "sourceFile": "purchase-source/MOCHEQI_Rimskiy_2026-12-03_corrected.csv",
+      "packingDocuments": {
+        "csv": "purchase-source/MOCHEQI_Rimskiy_2026-12-03_corrected.csv",
+        "pdfs": [],
+        "pdfNote": "Три упаковочных PDF в этот импорт не входили. Количества и закупочная стоимость взяты из исправленного CSV. Старые количества коробки №2 из PDF не применяются и повторно не вычитаются."
+      },
+      "corrections": [
+        {
+          "date": "2026-12-03",
+          "box": 2,
+          "sku": "M-102-L",
+          "name": "Шампунь «Ши»",
+          "volumeMl": 738,
+          "action": "removed",
+          "qty": 1,
+          "note": "Удалена 1 шт. из коробки №2. В исправленном CSV этой строки нет. Повторно не вычитать. В коробке №3 шампунь «Ши» 738 мл остаётся: 1 шт."
+        },
+        {
+          "date": "2026-12-03",
+          "box": 2,
+          "sku": "С-112",
+          "searchAliases": [
+            "S112",
+            "S-112"
+          ],
+          "name": "Сыворотка-спрей",
+          "volumeMl": 150,
+          "action": "qty-changed",
+          "fromQty": 2,
+          "toQty": 1,
+          "note": "Осталось 1 шт. вместо 2. Количество в CSV уже исправлено. Повторно не вычитать."
+        }
+      ],
+      "questions": [
+        {
+          "box": 3,
+          "sku": "",
+          "internalId": "mocheqi-rim-keratin-amino-480",
+          "name": "Кератиновая маска с аминокислотами",
+          "volumeMl": 480,
+          "text": "Артикул производителя в CSV пустой. Для учёта сохранён внутренний ID mocheqi-rim-keratin-amino-480. Артикул производителя не придуман и в поле SKU не подставлен."
+        },
+        {
+          "text": "Владелец ИП или ООО и юридическое имя поставщика в исправленном CSV не указаны. Владелец в карточке не назначен, поставщик записан как бренд MOCHEQI."
+        }
+      ],
+      "note": "Начальные остатки склада «MOCHEQI — Римский проезд» по исправленному CSV от 03.12.2026: 20 строк, 110 шт., закупочная стоимость содержимого 85 323,33 ₽. Доставка других поставок не включена и к этой сумме не прибавляется. Коробка №1 и коробка №3 записаны без изменений. В коробке №2 правки уже есть в CSV: шампунь «Ши» M-102-L, 738 мл — удалена 1 шт.; сыворотка-спрей С-112 / S112, 150 мл — 1 шт. вместо 2. Повторно эти две правки не вычитать. У кератиновой маски с аминокислотами 480 мл артикул производителя пустой; внутренний ID mocheqi-rim-keratin-amino-480, артикул не придуман. Цена 5 000 ₽ у С-117 относится к 24 единицам. Неполная упаковка: 5 000 / 24 × 22 = 4 583,33 ₽, без округления цены единицы до расчёта строки. Три упаковочных PDF в этот импорт не входили; количества взяты из CSV. Остатки WB и Ozon не использовались. Склад SINKO «Римский проезд» не изменялся.",
+      "lines": [
+        {
+          "sku": "M-102-L",
+          "name": "Шампунь «Ши»",
+          "brand": "MOCHEQI",
+          "qty": 7,
+          "priceMinor": 150000,
+          "unitsInPrice": 1,
+          "box": 1,
+          "volumeMl": 738,
+          "sourceLine": 1
+        },
+        {
+          "sku": "M-102-M",
+          "name": "Шампунь «Ши»",
+          "brand": "MOCHEQI",
+          "qty": 7,
+          "priceMinor": 116000,
+          "unitsInPrice": 1,
+          "box": 1,
+          "volumeMl": 518,
+          "sourceLine": 2
+        },
+        {
+          "sku": "M-102-S",
+          "name": "Шампунь «Ши»",
+          "brand": "MOCHEQI",
+          "qty": 5,
+          "priceMinor": 91000,
+          "unitsInPrice": 1,
+          "box": 1,
+          "volumeMl": 318,
+          "sourceLine": 3
+        },
+        {
+          "sku": "M-103-L",
+          "name": "Шампунь «Имбирь»",
+          "brand": "MOCHEQI",
+          "qty": 4,
+          "priceMinor": 150000,
+          "unitsInPrice": 1,
+          "box": 1,
+          "volumeMl": 738,
+          "sourceLine": 4
+        },
+        {
+          "sku": "M-104-L",
+          "name": "Шампунь «Чайное дерево»",
+          "brand": "MOCHEQI",
+          "qty": 2,
+          "priceMinor": 150000,
+          "unitsInPrice": 1,
+          "box": 1,
+          "volumeMl": 738,
+          "sourceLine": 5
+        },
+        {
+          "sku": "К-116",
+          "name": "Кондиционер «Авокадо»",
+          "brand": "MOCHEQI",
+          "qty": 2,
+          "priceMinor": 140000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 518,
+          "sourceLine": 6
+        },
+        {
+          "sku": "M-108-L",
+          "name": "Шампунь «Аргана»",
+          "brand": "MOCHEQI",
+          "qty": 2,
+          "priceMinor": 150000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 738,
+          "sourceLine": 7
+        },
+        {
+          "sku": "M-108-S",
+          "name": "Шампунь «Аргана»",
+          "brand": "MOCHEQI",
+          "qty": 14,
+          "priceMinor": 91000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 318,
+          "sourceLine": 8
+        },
+        {
+          "sku": "M-101-L",
+          "name": "Шампунь «Холодный лёд»",
+          "brand": "MOCHEQI",
+          "qty": 1,
+          "priceMinor": 150000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 738,
+          "sourceLine": 9
+        },
+        {
+          "sku": "С-112",
+          "name": "Сыворотка-спрей",
+          "brand": "MOCHEQI",
+          "qty": 1,
+          "priceMinor": 96000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 150,
+          "sourceLine": 10,
+          "searchAliases": [
+            "S112",
+            "S-112"
+          ],
+          "lineNote": "03.12.2026: количество уменьшено с 2 до 1 по указанию владельца. В CSV уже 1 шт. Повторно не вычитать.",
+          "sourceNote": "03.12.2026: количество уменьшено с 2 до 1 по указанию владельца"
+        },
+        {
+          "sku": "M-104-S",
+          "name": "Шампунь «Чайное дерево»",
+          "brand": "MOCHEQI",
+          "qty": 2,
+          "priceMinor": 91000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 318,
+          "sourceLine": 11
+        },
+        {
+          "sku": "M-103-S",
+          "name": "Шампунь «Имбирь»",
+          "brand": "MOCHEQI",
+          "qty": 1,
+          "priceMinor": 91000,
+          "unitsInPrice": 1,
+          "box": 2,
+          "volumeMl": 318,
+          "sourceLine": 12
+        },
+        {
+          "sku": "",
+          "name": "Кератиновая маска с аминокислотами",
+          "brand": "MOCHEQI",
+          "qty": 6,
+          "priceMinor": 140000,
+          "unitsInPrice": 1,
+          "box": 3,
+          "volumeMl": 480,
+          "sourceLine": 13,
+          "internalId": "mocheqi-rim-keratin-amino-480",
+          "skuStatus": "missing",
+          "sourceNote": "Уточнить SKU"
+        },
+        {
+          "sku": "Б-100",
+          "name": "Шёлковая SPA-маска",
+          "brand": "MOCHEQI",
+          "qty": 2,
+          "priceMinor": 146000,
+          "unitsInPrice": 1,
+          "box": 3,
+          "volumeMl": 500,
+          "sourceLine": 14
+        },
+        {
+          "sku": "Б-107",
+          "name": "Маска с пантенолом",
+          "brand": "MOCHEQI",
+          "qty": 1,
+          "priceMinor": 121000,
+          "unitsInPrice": 1,
+          "box": 3,
+          "volumeMl": 500,
+          "sourceLine": 15
+        },
+        {
+          "sku": "Н-200",
+          "name": "Увлажняющая маска Leave-in",
+          "brand": "MOCHEQI",
+          "qty": 5,
+          "priceMinor": 97000,
+          "unitsInPrice": 1,
+          "box": 3,
+          "volumeMl": 250,
+          "sourceLine": 16
+        },
+        {
+          "sku": "С-117",
+          "name": "Лосьон-концентрат, полная упаковка",
+          "brand": "MOCHEQI",
+          "qty": 24,
+          "priceMinor": 500000,
+          "unitsInPrice": 24,
+          "box": 3,
+          "volumeMl": 30,
+          "sourceLine": 17
+        },
+        {
+          "sku": "С-117",
+          "name": "Лосьон-концентрат, неполная упаковка",
+          "brand": "MOCHEQI",
+          "qty": 22,
+          "priceMinor": 500000,
+          "unitsInPrice": 24,
+          "box": 3,
+          "volumeMl": 30,
+          "sourceLine": 18
+        },
+        {
+          "sku": "M-102-L",
+          "name": "Шампунь «Ши»",
+          "brand": "MOCHEQI",
+          "qty": 1,
+          "priceMinor": 150000,
+          "unitsInPrice": 1,
+          "box": 3,
+          "volumeMl": 738,
+          "sourceLine": 19
+        },
+        {
+          "sku": "Н-100",
+          "name": "Формирующий крем для кудрей",
+          "brand": "MOCHEQI",
+          "qty": 1,
+          "priceMinor": 96000,
+          "unitsInPrice": 1,
+          "box": 3,
+          "volumeMl": 280,
+          "sourceLine": 20
+        }
+      ]
+    }
+  ]
+}

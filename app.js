@@ -3253,6 +3253,7 @@
     var directPage = hash === "direct-orders";
     var leadsPage = hash === "leads";
     var bankPage = hash === "bank" || hash.indexOf("bank/") === 0;
+    var mocheqiPage = hash === "purchases/mocheqi-rimskiy";
     var purchasePage = hash === "purchases" || hash.indexOf("purchases/") === 0 || directPage;
     var sitePage = hash === "site" || hash.indexOf("site/") === 0;
     var overview = !hash || hash === "overview";
@@ -3263,12 +3264,13 @@
       : bankPage ? "Банк ООО «КЛМ» · сверка выписки и расходов"
       : leadsPage ? "Демонстрационные оптовые заявки · это не реальные клиенты"
       : directPage ? "Прямые заказы сторонних клиентов · лично или через переписку"
+      : mocheqiPage ? "Склад MOCHEQI — Римский проезд · начальные остатки 03.12.2026"
       : purchasePage ? "Закупки, поставки и собственные склады · ИП и ООО"
       : expensePage ? "Общие расходы бизнеса · раздельный учёт ИП и ООО"
       : sitePage ? "Сайт maat-impera.ru · посещения и цели"
       : channel ? (channel === "wb" ? "Wildberries" : "Ozon") + " · кабинеты ИП и ООО"
       : "Л’Этуаль · ИП Барская Регина Александровна";
-    var current = overview ? "#overview" : hash === "unit" ? "#unit" : sitePage ? "#site" : leadsPage ? "#leads" : bankPage ? "#bank/ooo" : purchasePage ? "#purchases" : expensePage ? "#expenses" : channel ? "#" + channel + "/all/summary" : "#letu";
+    var current = overview ? "#overview" : hash === "unit" ? "#unit" : sitePage ? "#site" : leadsPage ? "#leads" : bankPage ? "#bank/ooo" : mocheqiPage ? "#purchases/mocheqi-rimskiy" : purchasePage ? "#purchases" : expensePage ? "#expenses" : channel ? "#" + channel + "/all/summary" : "#letu";
     document.querySelectorAll(".market-nav a").forEach(function (link) {
       var on = link.getAttribute("href") === current;
       link.classList.toggle("on", on);
@@ -3280,10 +3282,11 @@
       ? "Демонстрационные данные. Это не реальные клиенты. Рабочий список открывается после входа на сайте."
       : directPage
       ? "Журнал прямых заказов. Общий файл открывается на любом устройстве. Правки этой страницы сохраняются в браузере и остаются после обновления."
+      : mocheqiPage ? "Склад MOCHEQI — Римский проезд читается из общего файла поставки. На телефоне и компьютере одни и те же остатки. Анонимно этот файл из браузера не публикуется."
       : purchasePage ? "Личный журнал закупок и складских движений. Записи сохраняются в текущем браузере. Сохраните резервную копию для переноса на другое устройство."
       : sitePage ? "Сводка посещений сайта. Имена, телефоны и почта сюда не попадают. Заявки из мессенджера с визитами не складываются."
       : footer.dataset.originalText;
-    document.title = "MAAT Distribution — " + (overview ? "обзор бизнеса" : bankPage ? "банк ООО КЛМ" : leadsPage ? "входящие оптовые заявки" : directPage ? "прямые заказы клиентов" : purchasePage ? "закупки и склад" : expensePage ? "расходы ИП / ООО" : sitePage ? "сайт" : channel ? (channel === "wb" ? "Wildberries" : "Ozon") : "Л’Этуаль");
+    document.title = "MAAT Distribution — " + (overview ? "обзор бизнеса" : mocheqiPage ? "MOCHEQI — Римский проезд" : bankPage ? "банк ООО КЛМ" : leadsPage ? "входящие оптовые заявки" : directPage ? "прямые заказы клиентов" : purchasePage ? "закупки и склад" : expensePage ? "расходы ИП / ООО" : sitePage ? "сайт" : channel ? (channel === "wb" ? "Wildberries" : "Ozon") : "Л’Этуаль");
   }
 
   function render() {
