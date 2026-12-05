@@ -57,6 +57,8 @@ FILES = [
     "assets/images/sinko-platinum-portrait-690x1608.jpg",
     "assets/images/slide-sinko-ultra-vibrant-v2-690x1056.jpg",
     "assets/images/slide-sinko-ultra-vibrant-v2-690x1056.webp",
+    "assets/images/sinko-vivid-hair-portrait-690x1608.webp",
+    "assets/images/sinko-vivid-hair-portrait-690x1608.jpg",
     "assets/images/logo-sinko-styling.jpg",
     "assets/images/logo-sinko-styling.png",
     "assets/images/academy-hero-temp.jpg",

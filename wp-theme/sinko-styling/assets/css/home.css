@@ -585,6 +585,9 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .color-teaser__right {
     grid-template-columns: 1fr;
   }
+  .color-teaser__track {
+    align-items: flex-start; /* do not stretch product cards to tall portraits */
+  }
   .color-teaser__card {
     flex-basis: 100%;
     min-height: 0;

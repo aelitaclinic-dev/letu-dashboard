@@ -128,6 +128,11 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'cta'     => 'Все продукты',
 					'cta_url' => $shop,
 				),
+				array(
+					'id'    => 'portrait-vivid',
+					'image' => $img . 'sinko-vivid-hair-portrait-690x1608.webp',
+					'alt'   => 'Яркое окрашивание волос SINKO STYLING',
+				),
 			);
 			?>
 			<div class="color-teaser__viewport">
