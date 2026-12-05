@@ -365,7 +365,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   justify-content: center;
   width: fit-content;
   min-height: 40px;
-  margin: 0;
+  margin: 4px 0 0;
   padding: 0 18px;
   border: 0;
   border-radius: 0;
@@ -376,27 +376,16 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   font-weight: 700;
   text-decoration: none !important;
   cursor: pointer;
-  /* Desktop: overlay on photo — no caption gap, no row stretch, no text cover */
-  position: absolute;
-  left: 14px;
-  top: calc(352px - 52px);
-  z-index: 3;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .25s ease, visibility .25s ease, background-color .2s ease;
-}
-.color-teaser__card--aeo:hover img,
-.color-teaser__card--aeo:focus-within img,
-.color-teaser__card--aeo:has(.color-teaser__caption:hover) img {
-  filter: blur(2.2px) brightness(.72);
-}
-.color-teaser__card--aeo:hover .color-teaser__shades,
-.color-teaser__card--aeo:focus-within .color-teaser__shades,
-.color-teaser__card--aeo:has(.color-teaser__caption:hover) .color-teaser__shades {
+  /* Always in caption flow under the description — desktop and mobile */
+  position: static;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition: background-color .2s ease;
+}
+.color-teaser__card--aeo:hover img,
+.color-teaser__card--aeo:focus-within img {
+  filter: blur(2.2px) brightness(.72);
 }
 .color-teaser__shades:hover,
 .color-teaser__shades:focus-visible {
@@ -576,18 +565,8 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .color-teaser__desc {
     font-size: 14px;
   }
-  /* Mobile: CTA in normal flow, always visible */
-  .color-teaser__shades {
-    position: static;
-    top: auto;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    margin-top: 4px;
-  }
   .color-teaser__card--aeo:hover img,
-  .color-teaser__card--aeo:focus-within img,
-  .color-teaser__card--aeo:has(.color-teaser__caption:hover) img {
+  .color-teaser__card--aeo:focus-within img {
     filter: none;
   }
   .color-teaser__line {
