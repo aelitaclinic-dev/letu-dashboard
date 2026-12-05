@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SINKO STYLING — профессиональная косметика для волос</title>
+  <meta name="description" content="Домашний уход и салонные составы SINKO STYLING. Черновик главной страницы для sinkostyling.ru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-words"><span>Sinko</span><small>STYLING</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <div class="drop" id="products-drop">
+          <button class="drop-btn" type="button" aria-expanded="false" aria-controls="products-menu">Продукты</button>
+          <div class="drop-panel" id="products-menu">
+            <a href="#home-care">Домашний уход</a>
+            <a href="#masters">Для мастеров</a>
+          </div>
+        </div>
+        <a href="#academy">Обучение</a>
+        <a href="#partners">Сотрудничество</a>
+        <a href="#care">Подбор ухода</a>
+      </nav>
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Поиск по продукции на этой странице</label>
+        <input id="search" type="search" placeholder="Поиск" autocomplete="off">
+      </form>
+      <button class="icon-btn" id="search-toggle" type="button" aria-label="Открыть поиск">⌕</button>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Первый экран">
+    <img class="hero-photo" src="images/hair-temporary.jpg" alt="Временная иллюстрация гладких волос. Для баннера нужна официальная фотография бренда.">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">SINKO STYLING</p>
+        <h1>Профессиональная косметика для волос</h1>
+        <p class="lead">Домашний уход и салонные составы SINKO STYLING</p>
+        <a class="btn light" href="#catalog">Смотреть продукцию</a>
+      </div>
+      <div class="hero-products">
+        <img src="images/moringa-500.jpg" alt="Шампунь Moringa, 500 мл">
+        <img src="images/fm-free-500.png" alt="Кератиновый состав FM FREE, 500 мл">
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog">
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Продукция</p>
+            <h2>С чего начать</h2>
+          </div>
+          <div class="jumps">
+            <a href="#home-care">Уход</a>
+            <a href="#masters">Для мастеров</a>
+            <a href="https://maat-impera.ru/brand/sinko-styling/">Все продукты</a>
+          </div>
+        </div>
+        <p class="empty" id="search-empty">На этой странице ничего не нашлось. Весь каталог откроется в магазине по ссылке «Все продукты».</p>
+
+        <div class="group" id="home-care">
+          <h3>Домашний уход</h3>
+          <div class="grid">
+            <article class="card" data-search="шампунь moringa моринга 500 уход">
+              <a class="card-media" href="https://maat-impera.ru/product/shampun-glubokogo-ochishcheniya-s-moringoy-500-ml/"><img src="images/moringa-500.jpg" alt="Шампунь глубокого очищения с морингой, 500 мл"></a>
+              <h3>Шампунь Moringa</h3>
+              <p class="vol">500 мл</p>
+              <p class="price">1 540 ₽</p>
+              <p class="stock">Сейчас нет в магазине</p>
+              <div class="card-actions"><a href="https://maat-impera.ru/product/shampun-glubokogo-ochishcheniya-s-moringoy-500-ml/">Подробнее</a></div>
+            </article>
+            <article class="card" data-search="шампунь argan арган 500 уход">
+              <a class="card-media" href="https://maat-impera.ru/product/pitatelnyy-shampun-s-arganovym-maslom-500-ml/"><img src="images/argan-500.jpg" alt="Питательный шампунь с аргановым маслом, 500 мл"></a>
+              <h3>Шампунь Argan</h3>
+              <p class="vol">500 мл</p>
+              <p class="price">1 540 ₽</p>
+              <p class="stock"></p>
+              <div class="card-actions"><a href="https://maat-impera.ru/product/pitatelnyy-shampun-s-arganovym-maslom-500-ml/">Подробнее</a></div>
+            </article>
+            <article class="card" data-search="шампунь argan арган 250 уход">
+              <div class="card-media"><img src="images/placeholder-argan-250.svg" alt="Место для фото шампуня Argan, 250 мл"></div>
+              <h3>Шампунь Argan</h3>
+              <p class="vol">250 мл</p>
+              <p class="price">1 050 ₽</p>
+              <p class="stock">Фото флакона нужно заменить</p>
+              <div class="card-actions"><a href="https://maat-impera.ru/product/pitatelnyy-shampun-s-arganovym-maslom-250-ml/">Подробнее</a></div>
+            </article>
+            <article class="card" data-search="спрей tea tree чайное дерево 100 уход">
+              <a class="card-media" href="https://maat-impera.ru/product/sprey-dlya-volos-s-chaynym-derevom-100-ml/"><img src="images/tea-tree-100.jpg" alt="Питательный спрей для волос с чайным деревом, 100 мл"></a>
+              <h3>Спрей Tea Tree</h3>
+              <p class="vol">100 мл</p>
+              <p class="price">760 ₽</p>
+              <p class="stock"></p>
+              <div class="card-actions"><a href="https://maat-impera.ru/product/sprey-dlya-volos-s-chaynym-derevom-100-ml/">Подробнее</a></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group" id="masters">
+          <h3>Для мастеров</h3>
+          <div class="grid">
+            <article class="card" data-search="fm free кератин мастер 500">
+              <a class="card-media" href="https://maat-impera.ru/product/keratinovyj-sostav-brazilian-keratin-treatment-fm-free-500-ml/"><img src="images/fm-free-500.png" alt="Кератиновый состав Brazilian Keratin Treatment FM FREE, 500 мл"></a>
+              <h3>FM FREE — кератин</h3>
+              <p class="vol">500 мл</p>
+              <p class="price">6 830 ₽</p>
+              <p class="stock">Сейчас нет в магазине</p>
+              <div class="card-actions">
+                <a href="https://maat-impera.ru/product/keratinovyj-sostav-brazilian-keratin-treatment-fm-free-500-ml/">Подробнее</a>
+                <button type="button" data-open-form>Узнать условия для мастеров</button>
+              </div>
+            </article>
+            <article class="card" data-search="healthy curly s1 s2 мастер завивка">
+              <div class="card-media"><img src="images/placeholder-curly.svg" alt="Место для фото двух фиолетовых пакетов Healthy Curly S1 и S2"></div>
+              <h3>Healthy Curly S1/S2</h3>
+              <p class="vol">Профессиональный состав</p>
+              <p class="price"></p>
+              <p class="stock">Объём и цена не подтверждены</p>
+              <div class="card-actions"><button type="button" data-open-form>Узнать условия для мастеров</button></div>
+              <p class="demo-tag">Демонстрационный режим</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="partners">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Сотрудничество</p>
+          <h2>Сотрудничество с SINKO STYLING</h2>
+          <p class="lead">Оптовые условия для мастеров, салонов и магазинов</p>
+          <button class="btn" type="button" data-open-form>Узнать оптовые условия</button>
+        </div>
+        <div class="panel">
+          <h3>Форма заявки</h3>
+          <p>Кнопка открывает форму на этой странице. Отправка заработает после подключения формы в Битриксе.</p>
+          <p class="demo-tag">Демонстрационный режим</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="academy">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Обучение</p>
+          <h2>Академия SINKO STYLING</h2>
+          <p class="lead">Практические курсы для мастеров по кератиновому выпрямлению, ботоксу, нанопластике и биозавивке.</p>
+          <a class="btn" href="https://proestel.ru/courses/">Смотреть программы</a>
+        </div>
+        <div class="panel">
+          <p class="kicker">Ведущий</p>
+          <h3>Валерий Романовский</h3>
+          <ul class="courses">
+            <li>Кератиновое выпрямление</li>
+            <li>Ботокс</li>
+            <li>Нанопластика</li>
+            <li>Биозавивка</li>
+          </ul>
+          <p class="demo-tag">Даты появятся из актуального расписания</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="care">
+      <div class="wrap">
+        <p class="kicker">Подбор ухода</p>
+        <h2>Подберите уход для ваших волос</h2>
+        <p class="lead">Три задачи, с которых можно начать. Подборки подключатся из каталога.</p>
+        <div class="care-grid">
+          <button class="care-card" type="button" data-care="Сухость"><strong>Сухость</strong><span>Демонстрационный переход</span></button>
+          <button class="care-card" type="button" data-care="Пушистость"><strong>Пушистость</strong><span>Демонстрационный переход</span></button>
+          <button class="care-card" type="button" data-care="Уход за блондом"><strong>Уход за блондом</strong><span>Демонстрационный переход</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-words"><span>Sinko</span><small>STYLING</small></span>
+      </a>
+      <nav aria-label="Нижнее меню">
+        <a href="https://maat-impera.ru/brand/sinko-styling/">Где купить</a>
+        <a href="#academy">Обучение</a>
+        <a href="#partners">Сотрудничество</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div id="contacts">
+        <a href="tel:+79254920163">+7 (925) 492-01-63</a>
+        <a href="mailto:prokerastase@yandex.ru">prokerastase@yandex.ru</a>
+        <p class="fine">Контакты и магазин взяты с действующей витрины maat-impera.ru.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="fine">Черновик главной для sinkostyling.ru. На основной домен страница не опубликована.</p>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="form-dialog">
+    <p class="demo-tag">Демонстрационный режим</p>
+    <h3>Оптовые условия</h3>
+    <p>Здесь откроется действующая форма Битрикса. Сейчас заявка никуда не отправляется.</p>
+    <form class="form" id="lead-form">
+      <label>Имя<input name="name" required></label>
+      <label>Телефон<input name="phone" type="tel" required></label>
+      <label>Город<input name="city"></label>
+      <label>Кто обращается
+        <select name="who">
+          <option>Мастер</option>
+          <option>Салон</option>
+          <option>Магазин</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button class="btn" type="submit">Отправить</button>
+        <button class="btn ghost" type="button" data-close>Закрыть</button>
+      </div>
+      <p class="form-note" id="form-note"></p>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="care-dialog">
+    <p class="demo-tag">Демонстрационный режим</p>
+    <h3 id="care-title">Подборка</h3>
+    <p>Готовой подборки в каталоге нет. В Битриксе этот переход откроет товары выбранной задачи.</p>
+    <button class="btn" type="button" data-close>Закрыть</button>
+  </dialog>
+  <script src="main.js"></script>
+</body>
+</html>
