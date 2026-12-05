@@ -101,7 +101,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 				),
 				array(
 					'id'    => 'portrait-platinum',
-					'image' => $img . 'sinko-platinum-portrait-690x1608.webp',
+					'image' => $img . 'sinko-platinum-portrait-690x1608.jpg',
 					'alt'   => 'SINKO STYLING — платиновое каре',
 				),
 				array(
