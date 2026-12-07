@@ -55,12 +55,22 @@ function sinko_home_slider_defaults() {
 			'layout'       => 'keratin',
 		),
 		array(
-			'id'         => 'color',
-			'title'      => 'Окрашивание',
-			'image'      => $img . 'hero-slide-color.jpg',
-			'image_temp' => true,
-			'object_pos' => '40% center',
-			'thumb'      => $img . 'hero-slide-color.jpg',
+			'id'           => 'color',
+			'kicker'       => 'SINKO STYLING',
+			'title'        => 'Профессиональные красители',
+			'subtitle'     => '9 Easy Color и Australian Essential Oil — стойкий цвет для салона.',
+			'description'  => '',
+			'image'        => $img . 'hero-slide-color-dyes.webp',
+			'image_mobile' => $img . 'hero-slide-color-dyes-mobile.webp',
+			'image_temp'   => false,
+			'object_pos'   => 'right center',
+			'thumb'        => $img . 'hero-thumb-color-dyes.webp',
+			'thumb_fit'    => 'cover',
+			'thumb_label'  => 'Окрашивание',
+			'cta_label'    => 'Смотреть каталог',
+			'cta_url'      => 'https://sinkostyling.ru/product-category/okrasivanie-volos/',
+			'image_alt'    => 'Профессиональные красители для волос SINKO STYLING 9 Easy Color и Australian Essential Oil',
+			'layout'       => 'color',
 		),
 		array(
 			'id'         => 'reconstruction',
@@ -89,7 +99,7 @@ function sinko_home_slider_defaults() {
  */
 function sinko_home_slide_is_code_owned( $slide ) {
 	$layout = isset( $slide['layout'] ) ? (string) $slide['layout'] : '';
-	return in_array( $layout, array( 'argan', 'keratin' ), true );
+	return in_array( $layout, array( 'argan', 'keratin', 'color' ), true );
 }
 
 /**
