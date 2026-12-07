@@ -17,6 +17,21 @@ require_once get_stylesheet_directory() . '/inc/legal-pages.php';
 require_once get_stylesheet_directory() . '/inc/footer-capture.php';
 require_once get_stylesheet_directory() . '/inc/partnership-capture.php';
 
+/**
+ * Google Search Console verification fallback when mu-plugins are not deployed.
+ * Prefer wp-theme/mu-plugins/sinko-google-site-verification.php on the server.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( function_exists( 'sinko_google_site_verification_meta' ) ) {
+			return;
+		}
+		echo '<meta name="google-site-verification" content="gP5txqbUlBlGF9avpowVXIvTCmUdbFEA69rTrnyUCao" />' . "\n";
+	},
+	1
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
@@ -47,7 +62,7 @@ add_action(
 		// Header navigation font (Montserrat). display=swap avoids blocking render.
 		wp_enqueue_style(
 			'sinko-montserrat',
-			'https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap',
+			'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap',
 			array(),
 			null
 		);
@@ -231,17 +246,33 @@ add_filter(
 		$tabs['description']['title'] = __( 'Описание', 'sinko-styling' );
 		$tabs['description']['priority'] = 10;
 
-		$tabs['sinko_howto'] = array(
-			'title'    => __( 'Инструкция', 'sinko-styling' ),
-			'priority' => 20,
-			'callback' => 'sinko_render_howto_tab',
-		);
-
-		$tabs['sinko_inci'] = array(
-			'title'    => __( 'Состав', 'sinko-styling' ),
-			'priority' => 30,
-			'callback' => 'sinko_render_inci_tab',
-		);
+		global $product;
+		$howto = '';
+		$inci  = '';
+		if ( $product ) {
+			$howto = get_post_meta( $product->get_id(), '_sinko_howto', true );
+			if ( ! $howto ) {
+				$howto = $product->get_attribute( 'instrukciya' );
+			}
+			$inci = get_post_meta( $product->get_id(), '_sinko_inci', true );
+			if ( ! $inci ) {
+				$inci = $product->get_attribute( 'sostav' );
+			}
+		}
+		if ( $howto ) {
+			$tabs['sinko_howto'] = array(
+				'title'    => __( 'Инструкция', 'sinko-styling' ),
+				'priority' => 20,
+				'callback' => 'sinko_render_howto_tab',
+			);
+		}
+		if ( $inci ) {
+			$tabs['sinko_inci'] = array(
+				'title'    => __( 'Состав', 'sinko-styling' ),
+				'priority' => 30,
+				'callback' => 'sinko_render_inci_tab',
+			);
+		}
 
 		unset( $tabs['additional_information'] );
 		return $tabs;
@@ -361,4 +392,244 @@ add_action(
 			update_post_meta( $post_id, '_sinko_inci', wp_kses_post( wp_unslash( $_POST['_sinko_inci'] ) ) );
 		}
 	}
+);
+
+/**
+ * Shop catalog: category filter, stock line, and the buy button.
+ * Checkout stays honest until shipping and payment are connected.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$css = '
+@media (max-width: 900px) {
+  .sinko-header.is-nav-open .sinko-header__search-link { display: inline-flex !important; }
+}
+.sinko-shop-cats{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px}
+.sinko-shop-cats__link{color:#111;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
+.sinko-shop-cats__link.is-current{border-bottom:2px solid #111}
+.sinko-stock{margin:4px 0 0;font-size:13px;line-height:1.3;color:#3d3d3d}
+.sinko-stock--out{color:#8a3b2b}
+';
+		wp_add_inline_style( 'sinko-styling', $css );
+	},
+	30
+);
+
+add_action( 'woocommerce_before_shop_loop', 'sinko_shop_category_nav', 12 );
+
+function sinko_shop_category_nav() {
+	if ( ! function_exists( 'is_shop' ) || ( ! is_shop() && ! is_product_category() ) ) {
+		return;
+	}
+
+	$exclude = get_term_by( 'slug', 'misc', 'product_cat' );
+	$terms   = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => true,
+			'exclude'    => $exclude ? array( (int) $exclude->term_id ) : array(),
+		)
+	);
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return;
+	}
+
+	$children = array();
+	foreach ( $terms as $term ) {
+		$children[ (int) $term->parent ][] = $term;
+	}
+
+	$current = is_product_category() ? (int) get_queried_object_id() : 0;
+	$shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+
+	echo '<nav class="sinko-shop-cats" aria-label="' . esc_attr__( 'Категории магазина', 'sinko-styling' ) . '">';
+	echo '<a class="sinko-shop-cats__link' . ( is_shop() ? ' is-current' : '' ) . '" href="' . esc_url( $shop ) . '">' . esc_html__( 'Все товары', 'sinko-styling' ) . '</a>';
+
+	$walk = function ( $parent ) use ( &$walk, $children, $current ) {
+		foreach ( $children[ $parent ] ?? array() as $term ) {
+			$class = 'sinko-shop-cats__link' . ( (int) $term->term_id === $current ? ' is-current' : '' );
+			echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>';
+			if ( ! empty( $children[ (int) $term->term_id ] ) ) {
+				$walk( (int) $term->term_id );
+			}
+		}
+	};
+	$walk( 0 );
+	echo '</nav>';
+}
+
+add_action( 'woocommerce_after_shop_loop_item', 'sinko_shop_loop_stock', 9 );
+
+function sinko_shop_loop_stock() {
+	global $product;
+	if ( ! $product ) {
+		return;
+	}
+	if ( ! $product->is_in_stock() ) {
+		echo '<p class="sinko-stock sinko-stock--out">' . esc_html__( 'Нет в наличии', 'sinko-styling' ) . '</p>';
+		return;
+	}
+	$qty = $product->managing_stock() ? $product->get_stock_quantity() : null;
+	if ( null !== $qty ) {
+		echo '<p class="sinko-stock">' . esc_html( sprintf( __( 'В наличии: %d шт.', 'sinko-styling' ), (int) $qty ) ) . '</p>';
+		return;
+	}
+	echo '<p class="sinko-stock">' . esc_html__( 'В наличии', 'sinko-styling' ) . '</p>';
+}
+
+add_filter(
+	'woocommerce_product_add_to_cart_text',
+	function ( $text, $product ) {
+		if ( $product && $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+			return __( 'Купить', 'sinko-styling' );
+		}
+		return $text;
+	},
+	10,
+	2
+);
+
+add_filter(
+	'woocommerce_product_single_add_to_cart_text',
+	function ( $text, $product ) {
+		if ( $product && $product->is_purchasable() && $product->is_in_stock() ) {
+			return __( 'Купить', 'sinko-styling' );
+		}
+		return $text;
+	},
+	10,
+	2
+);
+
+function sinko_shop_order_note() {
+	static $shown = false;
+	if ( $shown ) {
+		return;
+	}
+	if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+		return;
+	}
+	if ( function_exists( 'WC' ) && WC()->cart && WC()->cart->is_empty() && ! ( function_exists( 'is_checkout' ) && is_checkout() ) ) {
+		return;
+	}
+	$shown = true;
+	echo '<div class="woocommerce-info sinko-shop-note">' . wp_kses(
+		sprintf(
+			'Оплата и доставка на сайте пока не подключены, поэтому заказ здесь нельзя завершить. Корзина сохраняет выбранные товары. Чтобы купить, оставьте заявку через <a href="%s">форму на главной странице</a>.',
+			esc_url( home_url( '/#partners' ) )
+		),
+		array( 'a' => array( 'href' => array() ) )
+	) . '</div>';
+}
+
+add_action( 'woocommerce_before_cart', 'sinko_shop_order_note', 5 );
+add_action( 'woocommerce_before_checkout_form', 'sinko_shop_order_note', 5 );
+
+add_filter(
+	'render_block',
+	function ( $content, $block ) {
+		if ( empty( $block['blockName'] ) || ! in_array( $block['blockName'], array( 'woocommerce/cart', 'woocommerce/checkout' ), true ) ) {
+			return $content;
+		}
+		if ( 'woocommerce/cart' === $block['blockName'] && function_exists( 'WC' ) && WC()->cart && WC()->cart->is_empty() ) {
+			return $content;
+		}
+		ob_start();
+		sinko_shop_order_note();
+		return ob_get_clean() . $content;
+	},
+	10,
+	2
+);
+
+/**
+ * Product SEO: a search title and snippet that stay unique when the catalog name is too long.
+ * The visible H1 remains the full product name.
+ */
+function sinko_product_seo_value( $key ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return '';
+	}
+	$value = get_post_meta( get_queried_object_id(), $key, true );
+	return is_string( $value ) ? trim( $value ) : '';
+}
+
+add_filter(
+	'document_title_parts',
+	function ( $parts ) {
+		$title = sinko_product_seo_value( '_sinko_seo_title' );
+		if ( $title ) {
+			$parts['title'] = $title;
+		}
+		return $parts;
+	},
+	20
+);
+
+add_filter(
+	'hello_elementor_description_meta_tag',
+	function ( $enabled ) {
+		if ( sinko_product_seo_value( '_sinko_seo_description' ) ) {
+			return false;
+		}
+		return $enabled;
+	}
+);
+
+add_action(
+	'wp_head',
+	function () {
+		$description = sinko_product_seo_value( '_sinko_seo_description' );
+		if ( ! $description ) {
+			return;
+		}
+		$title = sinko_product_seo_value( '_sinko_seo_title' );
+		if ( ! $title ) {
+			$title = get_the_title();
+		}
+		$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_queried_object_id() ) : null;
+		$image   = '';
+		$price   = '';
+		if ( $product ) {
+			$image_id = $product->get_image_id();
+			$image    = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
+			$price    = $product->get_price();
+		}
+		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
+		echo '<meta property="og:locale" content="ru_RU">' . "\n";
+		echo '<meta property="og:type" content="product">' . "\n";
+		echo '<meta property="og:title" content="' . esc_attr( $title . ' — SINKO STYLING' ) . '">' . "\n";
+		echo '<meta property="og:description" content="' . esc_attr( $description ) . '">' . "\n";
+		echo '<meta property="og:url" content="' . esc_url( get_permalink() ) . '">' . "\n";
+		echo '<meta property="og:site_name" content="SINKO STYLING">' . "\n";
+		if ( $image ) {
+			echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n";
+		}
+		if ( '' !== $price && null !== $price ) {
+			echo '<meta property="product:price:amount" content="' . esc_attr( $price ) . '">' . "\n";
+			echo '<meta property="product:price:currency" content="RUB">' . "\n";
+		}
+		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+		echo '<meta name="twitter:title" content="' . esc_attr( $title . ' — SINKO STYLING' ) . '">' . "\n";
+		echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '">' . "\n";
+	},
+	1
+);
+
+add_filter(
+	'woocommerce_structured_data_product',
+	function ( $markup, $product ) {
+		$markup['brand'] = array(
+			'@type' => 'Brand',
+			'name'  => 'SINKO STYLING',
+		);
+		$description = get_post_meta( $product->get_id(), '_sinko_seo_description', true );
+		if ( is_string( $description ) && '' !== trim( $description ) ) {
+			$markup['description'] = trim( $description );
+		}
+		return $markup;
+	},
+	10,
+	2
 );

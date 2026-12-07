@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Default four temporary slides.
+ * Default hero slides.
  *
  * @return array<int, array<string, mixed>>
  */
@@ -22,37 +22,74 @@ function sinko_home_slider_defaults() {
 	return array(
 		array(
 			'id'           => 'care',
-			'title'        => 'Уход за волосами',
-			'image'        => $img . 'hero-slide-care.jpg',
-			'image_temp'   => true,
-			'object_pos'   => '72% center',
-			'thumb'        => $img . 'hero-slide-care.jpg',
+			'kicker'       => 'SINKO STYLING',
+			'title'        => 'ARGAN OIL DUO',
+			'subtitle'     => 'Ваш цвет. В лучшем свете.',
+			'description'  => 'Шампунь и кондиционер с аргановым маслом',
+			'image'        => $img . 'hero-slide-argan-oil-duo.jpg',
+			'image_mobile' => $img . 'hero-slide-argan-oil-duo-mobile.jpg',
+			'image_temp'   => false,
+			'object_pos'   => 'center center',
+			'thumb'        => $img . 'hero-thumb-argan-oil-duo.jpg',
+			'thumb_fit'    => 'contain',
+			'thumb_label'  => 'ARGAN OIL DUO',
+			'cta_label'    => 'Подробнее',
+			'cta_url'      => 'https://sinkostyling.ru/product/podarochnyj-nabor-sinko-styling-argan-oil-duo/',
+			'layout'       => 'argan',
 		),
 		array(
-			'id'           => 'color',
-			'title'        => 'Окрашивание',
-			'image'        => $img . 'hero-slide-color.jpg',
-			'image_temp'   => true,
-			'object_pos'   => '40% center',
-			'thumb'        => $img . 'hero-slide-color.jpg',
+			'id'           => 'keratin',
+			'kicker'       => 'SINKO STYLING',
+			'title'        => 'Brazilian Keratin',
+			'subtitle'     => 'Гладкость, которую видно. Блеск, который хочется показать.',
+			'description'  => '',
+			'image'        => $img . 'hero-slide-brazilian-keratin-rich.webp',
+			'image_mobile' => $img . 'hero-slide-brazilian-keratin-rich-mobile.webp',
+			'image_temp'   => false,
+			'object_pos'   => 'right center',
+			'thumb'        => $img . 'hero-thumb-brazilian-keratin.webp',
+			'thumb_fit'    => 'cover',
+			'thumb_label'  => 'Реконструкция',
+			'cta_label'    => 'Смотреть линейку',
+			'cta_url'      => 'https://sinkostyling.ru/product-category/keratin/',
+			'layout'       => 'keratin',
 		),
 		array(
-			'id'           => 'reconstruction',
-			'title'        => 'Реконструкция волос',
-			'image'        => $img . 'hero-slide-reconstruction.jpg',
-			'image_temp'   => true,
-			'object_pos'   => '58% center',
-			'thumb'        => $img . 'hero-slide-reconstruction.jpg',
+			'id'         => 'color',
+			'title'      => 'Окрашивание',
+			'image'      => $img . 'hero-slide-color.jpg',
+			'image_temp' => true,
+			'object_pos' => '40% center',
+			'thumb'      => $img . 'hero-slide-color.jpg',
 		),
 		array(
-			'id'           => 'education',
-			'title'        => 'Обучение',
-			'image'        => $img . 'hero-slide-education.jpg',
-			'image_temp'   => true,
-			'object_pos'   => '70% center',
-			'thumb'        => $img . 'hero-slide-education.jpg',
+			'id'         => 'reconstruction',
+			'title'      => 'Реконструкция волос',
+			'image'      => $img . 'hero-slide-reconstruction.jpg',
+			'image_temp' => true,
+			'object_pos' => '58% center',
+			'thumb'      => $img . 'hero-slide-reconstruction.jpg',
+		),
+		array(
+			'id'         => 'education',
+			'title'      => 'Обучение',
+			'image'      => $img . 'hero-slide-education.jpg',
+			'image_temp' => true,
+			'object_pos' => '70% center',
+			'thumb'      => $img . 'hero-slide-education.jpg',
 		),
 	);
+}
+
+/**
+ * Layouts whose creative (images) are owned by theme code.
+ *
+ * @param array<string, mixed> $slide Slide.
+ * @return bool
+ */
+function sinko_home_slide_is_code_owned( $slide ) {
+	$layout = isset( $slide['layout'] ) ? (string) $slide['layout'] : '';
+	return in_array( $layout, array( 'argan', 'keratin' ), true );
 }
 
 /**
@@ -75,24 +112,70 @@ function sinko_get_home_slides( $post_id = 0 ) {
 		return $defaults;
 	}
 
-	$slides = $defaults;
+	$slides   = $defaults;
+	$by_id    = array();
+	foreach ( $slides as $idx => $slide ) {
+		$by_id[ (string) $slide['id'] ] = $idx;
+	}
+	// Pre-keratin meta rows were care, color, reconstruction, education.
+	$legacy_ids = array( 'care', 'color', 'reconstruction', 'education' );
+
 	foreach ( $saved as $i => $row ) {
-		if ( ! isset( $slides[ $i ] ) || ! is_array( $row ) ) {
+		if ( ! is_array( $row ) ) {
 			continue;
 		}
-		if ( ! empty( $row['title'] ) ) {
-			$slides[ $i ]['title'] = sanitize_text_field( $row['title'] );
+
+		$saved_id = isset( $row['slide_id'] ) ? sanitize_key( (string) $row['slide_id'] ) : '';
+		if ( ! $saved_id && count( $saved ) <= 4 && isset( $legacy_ids[ $i ] ) ) {
+			$saved_id = $legacy_ids[ $i ];
 		}
+		if ( ! $saved_id || ! isset( $by_id[ $saved_id ] ) ) {
+			continue;
+		}
+
+		$idx        = $by_id[ $saved_id ];
+		$code_owned = sinko_home_slide_is_code_owned( $slides[ $idx ] );
+
+		// Argan creative stays theme-owned; keratin allows media-library image swap.
+		if ( 'argan' === ( $slides[ $idx ]['layout'] ?? '' ) ) {
+			continue;
+		}
+
 		if ( ! empty( $row['object_pos'] ) ) {
-			$slides[ $i ]['object_pos'] = sanitize_text_field( $row['object_pos'] );
+			$slides[ $idx ]['object_pos'] = sanitize_text_field( $row['object_pos'] );
 		}
 		if ( ! empty( $row['attachment_id'] ) ) {
 			$url = wp_get_attachment_image_url( (int) $row['attachment_id'], 'full' );
 			if ( $url ) {
-				$slides[ $i ]['image']      = $url;
-				$slides[ $i ]['thumb']      = wp_get_attachment_image_url( (int) $row['attachment_id'], 'thumbnail' ) ?: $url;
-				$slides[ $i ]['image_temp'] = false;
+				$slides[ $idx ]['attachment_id'] = (int) $row['attachment_id'];
+				if ( ! $code_owned || 'keratin' === ( $slides[ $idx ]['layout'] ?? '' ) ) {
+					$slides[ $idx ]['image']      = $url;
+					$slides[ $idx ]['image_temp'] = false;
+					$thumb = wp_get_attachment_image_url( (int) $row['attachment_id'], 'thumbnail' );
+					if ( $thumb ) {
+						$slides[ $idx ]['thumb'] = $thumb;
+					}
+				}
 			}
+		}
+
+		if ( ! empty( $row['title'] ) ) {
+			$slides[ $idx ]['title'] = sanitize_text_field( $row['title'] );
+		}
+		if ( array_key_exists( 'subtitle', $row ) ) {
+			$slides[ $idx ]['subtitle'] = sanitize_text_field( $row['subtitle'] );
+		}
+		if ( array_key_exists( 'description', $row ) ) {
+			$slides[ $idx ]['description'] = sanitize_text_field( $row['description'] );
+		}
+		if ( array_key_exists( 'cta_label', $row ) && '' !== trim( (string) $row['cta_label'] ) ) {
+			$slides[ $idx ]['cta_label'] = sanitize_text_field( $row['cta_label'] );
+		}
+		if ( array_key_exists( 'cta_url', $row ) && '' !== trim( (string) $row['cta_url'] ) ) {
+			$slides[ $idx ]['cta_url'] = esc_url_raw( $row['cta_url'] );
+		}
+		if ( array_key_exists( 'thumb_label', $row ) && '' !== trim( (string) $row['thumb_label'] ) ) {
+			$slides[ $idx ]['thumb_label'] = sanitize_text_field( $row['thumb_label'] );
 		}
 	}
 
@@ -102,7 +185,6 @@ function sinko_get_home_slides( $post_id = 0 ) {
 add_action(
 	'add_meta_boxes',
 	function () {
-		$front_id = (int) get_option( 'page_on_front' );
 		add_meta_box(
 			'sinko_home_slider',
 			__( 'Баннер-слайдер главной', 'sinko-styling' ),
@@ -111,8 +193,6 @@ add_action(
 			'normal',
 			'high'
 		);
-		// Also show on any page using front-page template context via notice.
-		unset( $front_id );
 	}
 );
 
@@ -121,7 +201,7 @@ add_action(
  */
 function sinko_render_home_slider_metabox( $post ) {
 	$front_id = (int) get_option( 'page_on_front' );
-	$is_front = ( $front_id && (int) $post->ID === $front_id ) || 'page' === get_option( 'show_on_front' ) && (int) $post->ID === $front_id;
+	$is_front = ( $front_id && (int) $post->ID === $front_id ) || ( 'page' === get_option( 'show_on_front' ) && (int) $post->ID === $front_id );
 
 	if ( ! $is_front && 'front-page.php' !== get_page_template_slug( $post->ID ) ) {
 		echo '<p>' . esc_html__( 'Этот блок применяется к странице, назначенной главной (Настройки → Чтение), когда используется шаблон front-page.php темы SINKO.', 'sinko-styling' ) . '</p>';
@@ -130,13 +210,43 @@ function sinko_render_home_slider_metabox( $post ) {
 	wp_nonce_field( 'sinko_home_slider_save', 'sinko_home_slider_nonce' );
 	$slides = sinko_get_home_slides( $post->ID );
 	?>
-	<p><?php esc_html_e( 'Замените фото через ID вложения из Медиатеки. Миниатюра кружка берётся из того же изображения. Подпись «Временное фото» скрывается после замены attachment ID.', 'sinko-styling' ); ?></p>
+	<p><?php esc_html_e( 'Тексты и ссылки кнопок можно править здесь. Для слайдов Argan / Brazilian Keratin фон задан в теме; ID вложения для Brazilian Keratin подменяет фон из Медиатеки, если указан.', 'sinko-styling' ); ?></p>
 	<?php foreach ( $slides as $i => $slide ) : ?>
 		<fieldset style="border:1px solid #ddd;padding:12px;margin:0 0 12px">
-			<legend><strong><?php echo esc_html( sprintf( __( 'Слайд %d', 'sinko-styling' ), $i + 1 ) ); ?></strong></legend>
+			<legend><strong><?php echo esc_html( sprintf( __( 'Слайд %d', 'sinko-styling' ), $i + 1 ) ); ?></strong>
+				<?php if ( ! empty( $slide['layout'] ) ) : ?>
+					<code><?php echo esc_html( (string) $slide['layout'] ); ?></code>
+				<?php endif; ?>
+			</legend>
+			<input type="hidden" name="sinko_home_slider[<?php echo (int) $i; ?>][slide_id]" value="<?php echo esc_attr( $slide['id'] ); ?>">
 			<p>
 				<label><?php esc_html_e( 'Заголовок', 'sinko-styling' ); ?><br>
 					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr( $slide['title'] ); ?>">
+				</label>
+			</p>
+			<p>
+				<label><?php esc_html_e( 'Подзаголовок', 'sinko-styling' ); ?><br>
+					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][subtitle]" value="<?php echo esc_attr( $slide['subtitle'] ?? '' ); ?>">
+				</label>
+			</p>
+			<p>
+				<label><?php esc_html_e( 'Описание', 'sinko-styling' ); ?><br>
+					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][description]" value="<?php echo esc_attr( $slide['description'] ?? '' ); ?>">
+				</label>
+			</p>
+			<p>
+				<label><?php esc_html_e( 'Текст кнопки', 'sinko-styling' ); ?><br>
+					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][cta_label]" value="<?php echo esc_attr( $slide['cta_label'] ?? '' ); ?>">
+				</label>
+			</p>
+			<p>
+				<label><?php esc_html_e( 'Ссылка кнопки', 'sinko-styling' ); ?><br>
+					<input class="widefat" type="url" name="sinko_home_slider[<?php echo (int) $i; ?>][cta_url]" value="<?php echo esc_attr( $slide['cta_url'] ?? '' ); ?>">
+				</label>
+			</p>
+			<p>
+				<label><?php esc_html_e( 'Подпись круглого переключателя', 'sinko-styling' ); ?><br>
+					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][thumb_label]" value="<?php echo esc_attr( $slide['thumb_label'] ?? ( $slide['title'] ?? '' ) ); ?>">
 				</label>
 			</p>
 			<p>
@@ -146,7 +256,7 @@ function sinko_render_home_slider_metabox( $post ) {
 			</p>
 			<p>
 				<label><?php esc_html_e( 'Положение кадра (object-position), например 70% center', 'sinko-styling' ); ?><br>
-					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][object_pos]" value="<?php echo esc_attr( $slide['object_pos'] ); ?>">
+					<input class="widefat" type="text" name="sinko_home_slider[<?php echo (int) $i; ?>][object_pos]" value="<?php echo esc_attr( $slide['object_pos'] ?? '' ); ?>">
 				</label>
 			</p>
 		</fieldset>
@@ -167,14 +277,20 @@ add_action(
 			return;
 		}
 
-		$raw = isset( $_POST['sinko_home_slider'] ) && is_array( $_POST['sinko_home_slider'] ) ? wp_unslash( $_POST['sinko_home_slider'] ) : array();
+		$raw  = isset( $_POST['sinko_home_slider'] ) && is_array( $_POST['sinko_home_slider'] ) ? wp_unslash( $_POST['sinko_home_slider'] ) : array();
 		$data = array();
 		foreach ( $raw as $row ) {
 			if ( ! is_array( $row ) ) {
 				continue;
 			}
 			$data[] = array(
+				'slide_id'      => sanitize_key( $row['slide_id'] ?? '' ),
 				'title'         => sanitize_text_field( $row['title'] ?? '' ),
+				'subtitle'      => sanitize_text_field( $row['subtitle'] ?? '' ),
+				'description'   => sanitize_text_field( $row['description'] ?? '' ),
+				'cta_label'     => sanitize_text_field( $row['cta_label'] ?? '' ),
+				'cta_url'       => esc_url_raw( $row['cta_url'] ?? '' ),
+				'thumb_label'   => sanitize_text_field( $row['thumb_label'] ?? '' ),
 				'attachment_id' => absint( $row['attachment_id'] ?? 0 ),
 				'object_pos'    => sanitize_text_field( $row['object_pos'] ?? '' ),
 			);
