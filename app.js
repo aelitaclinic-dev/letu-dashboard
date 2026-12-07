@@ -227,8 +227,16 @@
     else if (move === "month" && fin === "month") head = "Полный";
     else if (move === "month") head = "Есть файл заказов, отчёта исполнителя нет";
     if (loaded(move) && loaded(fin)) {
-      const gap = row.deliveredKop - row.realizationKop;
-      let tail = gap === 0 ? "Сверка доставки и реализации сходится." : "Доставка и реализация расходятся на " + money(gap) + ".";
+      const sameWindow = row.analyticsStart === row.financeStart && row.analyticsEnd === row.financeEnd;
+      let tail;
+      if (!sameWindow) {
+        tail = "Аналитика заказов " + dayText(row.analyticsStart) + "–" + dayText(row.analyticsEnd)
+          + ", отчёт исполнителя " + dayText(row.financeStart) + "–" + dayText(row.financeEnd)
+          + ". Доставка и реализация не сверяются: даты разные.";
+      } else {
+        const gap = row.deliveredKop - row.realizationKop;
+        tail = gap === 0 ? "Сверка доставки и реализации сходится." : "Доставка и реализация расходятся на " + money(gap) + ".";
+      }
       if (move === "partial" || fin === "partial") tail += " С полным соседним месяцем не сравнивается.";
       return head + ". " + tail;
     }
@@ -3162,10 +3170,29 @@
         && !loaded(row.movementState) && !loaded(row.financeState);
     });
     if (!missing.length) return "";
-    return "<section class='market-note' aria-label='Актуальность отчётов Л’Этуаль'><h3>Л’Этуаль: отчёты ещё не загружены</h3>"
-      + "<p>" + esc(missing.map(function (row) { return monthTitle(row.month); }).join(", "))
-      + ". Последняя загруженная выгрузка Л’Этуаль — " + esc(dayText(DATA.asOf))
-      + ". За эти месяцы суммы продаж, начислений и прибыли пока не подтверждены. Прочерк означает отсутствие данных.</p></section>";
+    var covered = missing.filter(function (row) {
+      return DATA.months.some(function (other) {
+        return other.month !== row.month && loaded(other.movementState)
+          && other.analyticsStart && other.analyticsEnd
+          && other.analyticsStart <= row.end && other.analyticsEnd >= row.start;
+      });
+    });
+    var open = missing.filter(function (row) { return covered.indexOf(row) < 0; });
+    var html = "";
+    if (open.length) {
+      html += "<section class='market-note' aria-label='Актуальность отчётов Л’Этуаль'><h3>Л’Этуаль: отчёты ещё не загружены</h3>"
+        + "<p>" + esc(open.map(function (row) { return monthTitle(row.month); }).join(", "))
+        + ". Последняя загруженная выгрузка Л’Этуаль — " + esc(dayText(DATA.asOf))
+        + ". За эти месяцы суммы продаж, начислений и прибыли пока не подтверждены. Прочерк означает отсутствие данных.</p></section>";
+    }
+    if (covered.length) {
+      html += "<section class='market-note' aria-label='Даты внутри соседнего файла Л’Этуаль'><h3>Отдельного файла за этот месяц нет</h3>"
+        + "<p>" + esc(covered.map(function (row) { return monthTitle(row.month); }).join(", "))
+        + " своим файлом не закрыт. Заказы и доставки этих дат уже стоят в предварительной аналитике соседнего месяца и второй раз не прибавляются. Отчёта реализации за "
+        + esc(covered.map(function (row) { return monthTitle(row.month).toLowerCase(); }).join(", "))
+        + " нет.</p></section>";
+    }
+    return html;
   }
 
   function renderOverview(state) {

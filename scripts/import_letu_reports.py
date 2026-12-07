@@ -139,11 +139,11 @@ def update(data_path, reports, analytics_path):
     d['profit']['registers']['trips']=[dict(date=d['letuFinance']['deliveries']['2026-10']['dates'][0],site='Л’Этуаль',courierKop=300000,
         fuelKop=None,otherKop=None,totalKop=300000,status='estimate',source='Пояснение пользователя: заявка 29.09, приёмка 01.10 с разногласиями. Доставка оценочная.')]
     for k,key in [('orderedQty','orderedQty'),('orderedKop','orderedKop'),('deliveredQty','deliveredQty'),('deliveredKop','deliveredKop')]:
-        d['span'][k]=sum(r[key] for r in d['months'] if r['movementState'] in ['month','partial'])
+        d['span'][k]=sum(r[key] for r in d['months'] if r['movementState'] in ['month','partial'] and (r.get('analyticsEnd') or '')<='2026-10-31')
     d['span']['end']='2026-10-31'
-    d.update(asOf='2026-11-15',asOfLabel='15 ноября 2026',preparedOn='2026-11-21',preparedLabel='21 ноября 2026',
-        freshness='Обновлено 21 ноября 2026. Аналитика заказов и доставок Л’Этуаль загружена по 31 октября 2026. Финансовый отчёт за октябрь полный, за ноябрь — 1–15 ноября. Это загрузка отчётов, не автоматический сбор. Даты остатков и банковских поступлений показаны отдельно. Для Л’Этуаль с октября учтены одна наклейка, себестоимость, фактическая комиссия, расчётный налог и известные доставки. Декларации и неизвестные расходы не заменены нулём.')
-    d['profit']['coverage'].update(salesThrough='2026-10-31',financeFullThrough='2026-10-31',financeThrough='2026-11-15',todayIsNotCoverage='2026-11-21')
+    d.update(asOf='2026-12-06',asOfLabel='6 декабря 2026',preparedOn='2026-12-07',preparedLabel='7 декабря 2026',
+        freshness='Обновлено 7 декабря 2026. Предварительные заказы и доставки Л’Этуаль за 1 ноября – 6 декабря закрывают ноябрь по аналитике: файл кабинета без подневной разбивки, поэтому 1–6 декабря стоят внутри ноября и в декабрь повторно не переносятся. Отчёта реализации за весь ноябрь нет. Финансовый отчёт за октябрь полный, за ноябрь по-прежнему 1–15 ноября. Доставка аналитики и реализация отчёта исполнителя за ноябрь не сверяются, потому что даты разные. Это загрузка отчётов, не автоматический сбор. Даты остатков и банковских поступлений показаны отдельно. Для Л’Этуаль с октября учтены одна наклейка, себестоимость, фактическая комиссия, расчётный налог и известные доставки. Декларации и неизвестные расходы не заменены нулём.')
+    d['profit']['coverage'].update(salesThrough='2026-12-06',financeFullThrough='2026-10-31',financeThrough='2026-11-15',todayIsNotCoverage='2026-12-07')
     data_path.write_text('window.DASHBOARD = '+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
     return parsed
 
