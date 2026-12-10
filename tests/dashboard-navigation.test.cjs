@@ -27,13 +27,46 @@ function dashboard(at, hash) {
 }
 
 const november = dashboard('2026-11-16T19:00:00Z', '#overview');
-assert.equal(november.data.months.find(r => r.month === '2026-11').movementState, 'missing');
-assert.equal(november.data.months.find(r => r.month === '2026-11').financeState, 'partial');
+const novemberSales = november.data.months.find(r => r.month === '2026-11');
+assert.equal(novemberSales.movementState, 'partial');
+assert.equal(novemberSales.analyticsStart, '2026-11-01');
+assert.equal(novemberSales.analyticsEnd, '2026-12-06');
+assert.equal(novemberSales.orderedQty, 56);
+assert.equal(novemberSales.orderedKop, 16077700);
+assert.equal(novemberSales.deliveredQty, 35);
+assert.equal(novemberSales.deliveredKop, 11541300);
+const lineSum = novemberSales.lines.reduce((acc, line) => ({
+  orderedQty: acc.orderedQty + line.orderedQty,
+  orderedKop: acc.orderedKop + line.orderedKop,
+  deliveredQty: acc.deliveredQty + line.deliveredQty,
+  deliveredKop: acc.deliveredKop + line.deliveredKop,
+}), {orderedQty: 0, orderedKop: 0, deliveredQty: 0, deliveredKop: 0});
+assert.deepEqual(lineSum, {orderedQty: 56, orderedKop: 16077700, deliveredQty: 35, deliveredKop: 11541300});
+assert.equal(novemberSales.financeState, 'partial');
+assert.equal(novemberSales.financeStart, '2026-11-01');
+assert.equal(novemberSales.financeEnd, '2026-11-15');
+assert.equal(novemberSales.realizationKop, 5096000);
+assert.equal(novemberSales.payoutKop, 3812900);
 assert.equal(november.data.profit.months.find(r => r.month === '2026-11').view.partial, true);
 assert.equal(november.data.months.find(r => r.month === '2026-12').movementState, 'future');
+assert.equal(november.data.months.find(r => r.month === '2026-12').orderedQty, null);
 assert(!november.nodes.screen.innerHTML.includes('Л’Этуаль: отчёты ещё не загружены'));
 assert.match(november.nodes.screen.innerHTML, /15\.11\.2026/);
 assert(!november.nodes['fresh-more'].textContent.includes('Ноябрь и декабрь ещё не наступили'));
+november.context.location.hash = '#m/2026-11';
+november.listeners.hashchange();
+assert.match(november.nodes.screen.innerHTML, /160 777 ₽/);
+assert.match(november.nodes.screen.innerHTML, /115 413 ₽/);
+assert.match(november.nodes.screen.innerHTML, /01\.11\.2026–06\.12\.2026/);
+assert.match(november.nodes.screen.innerHTML, /Доставка и реализация не сверяются: даты разные/);
+assert.match(november.nodes.screen.innerHTML, /50 960 ₽/);
+assert.doesNotMatch(november.nodes.screen.innerHTML, /расходятся на/);
+november.context.location.hash = '#profit/2026-11/2026-11';
+november.listeners.hashchange();
+assert.match(november.nodes.screen.innerHTML, /Продажи в аналитике загружены по 06\.12\.2026/);
+assert.match(november.nodes.screen.innerHTML, /Последний финансовый отчёт — по 15\.11\.2026/);
+assert.match(november.nodes.screen.innerHTML, /50 960 ₽/);
+assert.doesNotMatch(november.nodes.screen.innerHTML, /115 413/);
 november.context.location.hash = '#unit';
 november.listeners.hashchange();
 assert.match(november.nodes.screen.innerHTML, /Экономика одного товара/);
@@ -43,5 +76,13 @@ assert.match(november.nodes.screen.innerHTML, /Бизнес на одном эк
 
 const december = dashboard('2026-11-30T21:30:00Z', '#overview');
 assert.equal(december.data.months.find(r => r.month === '2026-12').movementState, 'missing');
+december.context.location.search = '?from=2026-01-01&to=2026-12-06&brand=';
+december.context.location.hash = '#letu';
+december.listeners.hashchange();
+assert.match(december.nodes.screen.innerHTML, /1 183 377 ₽/);
+assert.match(december.nodes.screen.innerHTML, /1 071 840 ₽/);
+assert.match(december.nodes.screen.innerHTML, /Отдельного файла за этот месяц нет/);
+assert.match(december.nodes.screen.innerHTML, /второй раз не прибавляются/);
+assert.doesNotMatch(december.nodes.screen.innerHTML, /Л’Этуаль: отчёты ещё не загружены/);
 console.log('Dashboard: home and unit routes, November partial report, Moscow month rollover, and unchanged financial amounts passed');
 
