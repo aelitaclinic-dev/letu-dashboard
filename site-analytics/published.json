@@ -3960,6 +3960,343 @@
         "Порядок этапов по одним визитам API не отдал. Отдельные итоги целей на конверсию воронки не делю.",
         "Форму начали в 2.0 визитах, заявку подтвердили в 1.0. Первым проверить ошибки заполнения и ответ Fluent Forms."
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "sample": false,
+      "counterId": 99820405,
+      "id": "2026-12-09_2026-12-10",
+      "period": {
+        "start": "2026-12-09",
+        "end": "2026-12-10"
+      },
+      "previousPeriod": {
+        "start": "2026-12-07",
+        "end": "2026-12-08"
+      },
+      "generatedAt": "2026-12-11T00:37:16+03:00",
+      "totals": {
+        "users": 4.0,
+        "visits": 4.0,
+        "pageviews": 4.0,
+        "avgDurationSeconds": 578.0,
+        "sampled": false
+      },
+      "previousTotals": {
+        "users": 15.0,
+        "visits": 20.0,
+        "pageviews": 67.0,
+        "avgDurationSeconds": 223.15,
+        "sampled": false
+      },
+      "sources": [
+        {
+          "id": "yandex",
+          "label": "Яндекс",
+          "visits": 0,
+          "previous": 0
+        },
+        {
+          "id": "social",
+          "label": "Соцсети",
+          "visits": 0,
+          "previous": 2
+        },
+        {
+          "id": "referral",
+          "label": "Переходы с других сайтов",
+          "visits": 0,
+          "previous": 1
+        },
+        {
+          "id": "direct",
+          "label": "Прямые визиты",
+          "visits": 4,
+          "previous": 14
+        },
+        {
+          "id": "utm",
+          "label": "Кампании с UTM",
+          "visits": 0,
+          "previous": 0
+        },
+        {
+          "id": "other_search",
+          "label": "Другие поисковые системы",
+          "visits": 0,
+          "previous": 1
+        },
+        {
+          "id": "unknown",
+          "label": "Неизвестный источник",
+          "visits": 0,
+          "previous": 2
+        }
+      ],
+      "sourceGap": 0,
+      "entrances": [
+        {
+          "url": "https://maat-impera.ru/",
+          "visits": 2.0
+        },
+        {
+          "url": "https://maat-impera.ru/sinko-styling/",
+          "visits": 1.0
+        },
+        {
+          "url": "https://maat-impera.ru/wholesale-leads/",
+          "visits": 1.0
+        }
+      ],
+      "sequences": {
+        "available": false,
+        "rows": [],
+        "reason": "Журнал просмотров Метрики недоступен, типичные последовательности не восстанавливаю."
+      },
+      "pages": [
+        {
+          "id": "home",
+          "label": "Главная",
+          "visits": 2.0,
+          "pageviews": 2.0,
+          "reachedPrice": null,
+          "reachedContacts": null,
+          "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+        },
+        {
+          "id": "catalog",
+          "label": "Каталог",
+          "visits": 0.0,
+          "pageviews": 0.0,
+          "reachedPrice": null,
+          "reachedContacts": null,
+          "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+        },
+        {
+          "id": "sinko",
+          "label": "SINKO STYLING",
+          "visits": 1.0,
+          "pageviews": 1.0,
+          "reachedPrice": null,
+          "reachedContacts": null,
+          "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+        },
+        {
+          "id": "product",
+          "label": "Карточки товаров",
+          "visits": 0.0,
+          "pageviews": 0.0,
+          "reachedPrice": null,
+          "reachedContacts": null,
+          "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+        },
+        {
+          "id": "contacts",
+          "label": "Контакты",
+          "visits": 0.0,
+          "pageviews": 0.0,
+          "reachedPrice": null,
+          "reachedContacts": null,
+          "note": "Визиты страницы и цели приходят разными итогами. Долю «дошли до прайса» из них не делю."
+        }
+      ],
+      "visitDuration": {
+        "label": "Средняя длительность визита",
+        "seconds": 578.0,
+        "previousSeconds": 223.15
+      },
+      "engagement": {
+        "label": "Оценка вовлечённости",
+        "note": "Секунды видимой вкладки на целевой странице. Это не длительность визита и с ней не складывается.",
+        "rows": [
+          {
+            "page": "Главная",
+            "pageviews": 2.0,
+            "seconds": {
+              "15": {
+                "reaches": 0.0,
+                "shareOfPageviews": 0.0,
+                "error": null
+              },
+              "30": {
+                "reaches": 0.0,
+                "shareOfPageviews": 0.0,
+                "error": null
+              },
+              "60": {
+                "reaches": 0.0,
+                "shareOfPageviews": 0.0,
+                "error": null
+              }
+            }
+          },
+          {
+            "page": "Каталог",
+            "pageviews": 0.0,
+            "seconds": {
+              "15": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              },
+              "30": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              },
+              "60": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              }
+            }
+          },
+          {
+            "page": "SINKO STYLING",
+            "pageviews": 1.0,
+            "seconds": {
+              "15": {
+                "reaches": 0.0,
+                "shareOfPageviews": 0.0,
+                "error": null
+              },
+              "30": {
+                "reaches": 0.0,
+                "shareOfPageviews": 0.0,
+                "error": null
+              },
+              "60": {
+                "reaches": 0.0,
+                "shareOfPageviews": 0.0,
+                "error": null
+              }
+            }
+          },
+          {
+            "page": "Карточки товаров",
+            "pageviews": 0.0,
+            "seconds": {
+              "15": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              },
+              "30": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              },
+              "60": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              }
+            }
+          },
+          {
+            "page": "Контакты",
+            "pageviews": 0.0,
+            "seconds": {
+              "15": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              },
+              "30": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              },
+              "60": {
+                "reaches": 0.0,
+                "shareOfPageviews": null,
+                "error": null
+              }
+            }
+          }
+        ]
+      },
+      "funnel": {
+        "mode": "separate_goal_totals",
+        "note": "API отдал отдельные итоги целей. Долю одного итога от другого как конверсию воронки не считаю.",
+        "stages": [
+          {
+            "id": "price_block_view",
+            "label": "Увидели блок прайса",
+            "visits": 0.0,
+            "reaches": 0.0,
+            "shareOfPrevious": null,
+            "error": null
+          },
+          {
+            "id": "price_form_start",
+            "label": "Начали форму",
+            "visits": 0.0,
+            "reaches": 0.0,
+            "shareOfPrevious": null,
+            "error": null
+          },
+          {
+            "id": "price_form_success",
+            "label": "Отправили заявку",
+            "visits": 0.0,
+            "reaches": 0.0,
+            "shareOfPrevious": null,
+            "error": null
+          }
+        ],
+        "separate": [
+          {
+            "id": "price_cta_click",
+            "label": "Нажатие «Получить прайс»",
+            "visits": 0.0,
+            "reaches": 0.0,
+            "error": null,
+            "note": "До формы можно дойти скроллом, поэтому клик по кнопке не входит в воронку."
+          },
+          {
+            "id": "price_download_click",
+            "label": "Клик по скачиванию",
+            "visits": 0.0,
+            "reaches": 0.0,
+            "error": null,
+            "note": "Сайт подтверждает только клик по ссылке на файл, не саму выдачу. Это не шаг воронки заявки."
+          }
+        ]
+      },
+      "contacts": {
+        "page": {
+          "id": "contacts_view",
+          "visits": 0.0,
+          "reaches": 0.0,
+          "error": null
+        },
+        "phone": {
+          "id": "contact_phone_click",
+          "visits": 0.0,
+          "reaches": 0.0,
+          "error": null
+        },
+        "email": {
+          "id": "contact_email_click",
+          "visits": 0.0,
+          "reaches": 0.0,
+          "error": null
+        },
+        "messenger": {
+          "id": "contact_messenger_click",
+          "visits": 0.0,
+          "reaches": 0.0,
+          "error": null
+        }
+      },
+      "errors": [],
+      "apiError": null,
+      "conclusions": [
+        "Визиты: 4.0 против 20.0 за предыдущие два дня, на 16.0 меньше. Трафик небольшой, рядом с любой долей смотрите абсолютное число.",
+        "Порядок этапов по одним визитам API не отдал. Отдельные итоги целей на конверсию воронки не делю.",
+        "Подтверждённых заявок прайса 0.0. Клики по кнопке и по файлу смотреть отдельными строками, не как шаг воронки."
+      ]
     }
   ]
 }
