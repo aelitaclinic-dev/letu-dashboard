@@ -252,7 +252,7 @@
     },
     {
       "id": "direct-valery-romanovskiy-20261211",
-      "sourceRevision": 1,
+      "sourceRevision": 2,
       "number": "1",
       "date": "2026-12-11",
       "client": "Валерий Романовский",
@@ -281,11 +281,19 @@
           "qty": 2,
           "priceMinor": 72000,
           "volume": "300 мл"
+        },
+        {
+          "sku": "C104703",
+          "name": "Разглаживающая сыворотка с макадамией",
+          "brand": "SINKO STYLING",
+          "qty": 3,
+          "priceMinor": 71000,
+          "volume": "100 мл"
         }
       ],
       "compositionStatus": "known",
       "compositionNote": "Текущий состав предварительного заказа. Оптовые цены из первого клиентского прайса SINKO STYLING от 05.11.2026.",
-      "totalKop": 398000,
+      "totalKop": 611000,
       "paymentStatus": "unpaid",
       "paidKop": null,
       "fulfillmentStatus": "new",
