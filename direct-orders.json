@@ -252,7 +252,7 @@
     },
     {
       "id": "direct-valery-romanovskiy-20261211",
-      "sourceRevision": 2,
+      "sourceRevision": 3,
       "number": "1",
       "date": "2026-12-11",
       "client": "Валерий Романовский",
@@ -289,11 +289,19 @@
           "qty": 3,
           "priceMinor": 71000,
           "volume": "100 мл"
+        },
+        {
+          "sku": "C151611",
+          "name": "Очищающий шампунь с морингой",
+          "brand": "SINKO STYLING",
+          "qty": 1,
+          "priceMinor": 108000,
+          "volume": "500 мл"
         }
       ],
       "compositionStatus": "known",
       "compositionNote": "Текущий состав предварительного заказа. Оптовые цены из первого клиентского прайса SINKO STYLING от 05.11.2026.",
-      "totalKop": 611000,
+      "totalKop": 719000,
       "paymentStatus": "unpaid",
       "paidKop": null,
       "fulfillmentStatus": "new",
