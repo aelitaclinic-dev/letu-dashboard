@@ -1007,6 +1007,11 @@
       if (materials == null) return null;
       total += materials;
     }
+    if (source.reserveRub != null && source.reserveRub !== "") {
+      var reserve = knownAmount(source.reserveRub);
+      if (reserve == null) return null;
+      total += reserve;
+    }
     if (!source.filmExcluded) {
       var film = knownAmount(source.filmRub);
       if (film == null) return null;
@@ -1038,6 +1043,8 @@
           boxRub: storedAmount(item, group, "boxRub"),
           packerRub: storedAmount(item, group, "packerRub"),
           materialsRub: storedAmount(item, group, "materialsRub"),
+          reserveRub: storedAmount(item, group, "reserveRub"),
+          taxRate: storedAmount(item, group, "taxRate"),
           filmRub: storedAmount(item, group, "filmRub"),
           filmStatus: item.filmStatus || group.filmStatus || "",
           filmExcluded: item.filmExcluded === true || group.filmExcluded === true,
@@ -1168,7 +1175,7 @@
     var rate = knownAmount(row.commissionRate);
     var cost = knownAmount(row.accountedRub);
     var other = knownAmount(row.otherSellingCostsRub);
-    var taxRate = knownAmount(DATA.unitEconomics && DATA.unitEconomics.taxRate);
+    var taxRate = row.taxRate != null ? knownAmount(row.taxRate) : knownAmount(DATA.unitEconomics && DATA.unitEconomics.taxRate);
     var history = unitReportHistory(row), actual = history.length ? history[history.length-1] : null;
     if (actual) { sale = actual.sale; list = null; rate = actual.rate; }
     var commission = actual ? actual.commission : sale != null && rate != null ? roundMoney(sale * rate) : null;
@@ -1274,7 +1281,7 @@
       + "<p class='note'>" + esc(purchaseNote) + "</p>"
       + unitFacts([["Закупка", rub(row.purchaseRub)], ["Международная доставка", freightText], [baseLabel, rub(row.baseRub), true]])
       + "<h4>2. Подготовка одной штуки</h4>"
-      + unitFacts([["Этикетка на товар", rub(row.productLabelRub)], ["Этикетка на коробку", appliedText(row.boxLabelExcluded, row.boxLabelRub)], ["Коробочка", appliedText(row.boxExcluded, row.boxRub)], ["Упаковщик", rub(row.packerRub)], ["Плёнка для упаковки", filmFact(row)], ["Расходные материалы", rub(row.materialsRub)], [accountedLabel, rub(row.accountedRub), true]])
+      + unitFacts([["Этикетка на товар", rub(row.productLabelRub)], ["Этикетка на коробку", appliedText(row.boxLabelExcluded, row.boxLabelRub)], ["Коробочка", appliedText(row.boxExcluded, row.boxRub)], ["Упаковщик", rub(row.packerRub)], ["Плёнка для упаковки", filmFact(row)], ["Расходные материалы", rub(row.materialsRub)], ...(row.reserveRub != null ? [["Резерв на брак", rub(row.reserveRub)]] : []), [accountedLabel, rub(row.accountedRub), true]])
       + "<h4>3. Продажа одной штуки</h4>"
       + unitFacts([["Витринная цена", rub(econ.list)], ["Цена покупателю после скидки", rub(econ.sale), true], [econ.reportMonth ? "Удержанная комиссия по отчёту" : "Комиссия по модели, " + percentText(econ.rate), rub(econ.commission)], ["Налог по настройке, " + percentText(econ.taxRate), rub(econ.tax)], ["Прочие учтённые расходы продажи", rub(econ.other)], ["Остаток после учтённых затрат", rub(econ.profit), true], ["Доля остатка в цене продажи", percentText(econ.margin)]])
       + "<p class='note'>Скидка второй раз не вычитается. Остаток — предварительная оценка на одну продажу по указанному источнику, до неучтённых расходов; не чистая прибыль за месяц.</p>"
@@ -1284,7 +1291,7 @@
       + (audit.missing.length ? "<li>Для расчёта не хватает: " + esc(audit.missing.join(", ")) + ".</li>" : "")
       + audit.checks.map(function (message) { return "<li>" + esc(message) + "</li>"; }).join("")
       + "<li>Не подтверждены или не выделены отдельно: " + esc(audit.gaps.join(", ")) + ". Нужны сумма либо подтверждение, что статья не применяется или уже включена.</li>"
-      + "<li>Резерв на непредвиденные расходы не задан. В расчёт не включён.</li>"
+      + (row.reserveRub != null ? "<li>Резерв на брак включён в себестоимость: " + esc(rub(row.reserveRub)) + ".</li>" : "<li>Резерв на непредвиденные расходы не задан. В расчёт не включён.</li>")
       + "<li>Закупочные данные: " + esc(row.status || MISSING) + "; вес: " + esc(row.weightStatus || MISSING) + ".</li>"
       + "<li>" + esc(commissionSource) + " Историческая ставка не подтверждает текущий тариф.</li>"
       + (econ.reportMonth ? "<li>Комиссия взята из фактического удержания отчёта; скидка повторно не вычитается.</li>" : "<li>Формула комиссии требует сверки с отчётом: модель умножает цену после скидки на ставку.</li>")
