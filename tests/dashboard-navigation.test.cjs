@@ -4,7 +4,11 @@ const assert = require('assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
 assert.match(html, /<a class="brand-home" href="#overview"[^>]*>MAAT Distribution<\/a>/);
-assert.match(html.match(/<nav class="market-nav"[\s\S]*?<\/nav>/)[0], /href="#unit"/);
+const marketNav = html.match(/<nav class="market-nav"[\s\S]*?<\/nav>/)[0];
+assert.match(marketNav, /href="#unit"/);
+assert.match(marketNav, /href="#purchases\/mocheqi-rimskiy"/);
+assert.match(marketNav, /MOCHEQI — Римский проезд/);
+assert.equal(marketNav.includes('chatgpt.site'), false);
 
 function dashboard(at, hash) {
   const nodes = Object.fromEntries(['screen', 'fresh-visible', 'fresh-more', 'freshness', 'page-context'].map(id => [id, {innerHTML: '', textContent: '', dataset: {}}]));

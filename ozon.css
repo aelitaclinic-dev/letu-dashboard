@@ -9,3 +9,15 @@
 .ozon-sources { margin-top:28px; }
 .ozon-sources p { font-size:13px; line-height:1.7; }
 @media(max-width:640px) { .ozon-table th,.ozon-table td { padding:11px 10px; } }
+.ozon-shea-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.ozon-shea-card { border:1px solid var(--line); border-radius:14px; padding:14px; background:var(--card); }
+.ozon-shea-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin:12px 0; }
+.ozon-shea-facts div { min-width:0; }
+.ozon-shea-facts dt { font-size:12px; color:#395577; }
+.ozon-shea-facts dd { margin:0; font-weight:700; }
+.ozon-shea-final { margin-top:18px; }
+.ozon-shea-final p { font-size:18px; line-height:1.45; }
+@media(max-width:640px) {
+  .ozon-shea-facts { grid-template-columns:1fr; }
+  .ozon-shea-final p { font-size:16px; }
+}

@@ -1,0 +1,26 @@
+{
+  "takenAt": "2026-12-03",
+  "purpose": "Копия складских и закупочных JSON до импорта MOCHEQI — Римский проезд. Сами поставки этим импортом не изменялись.",
+  "files": [
+    {
+      "file": "purchases-data.json",
+      "sha256": "b5d17c93e76d360dc784144b649afaa7bd5c4a56faf9fc19b62d1cc91629715e",
+      "bytes": 11683
+    },
+    {
+      "file": "purchases-orders.json",
+      "sha256": "5726f048819493f3a40c7bdd4af687858ba49f0a37da44ac25bd1428929f0b5e",
+      "bytes": 42401
+    },
+    {
+      "file": "purchase-receipt-2026-05-18.json",
+      "sha256": "23718151133bff5f66e5002890011010e4646df0d3d43ad041b6206185496c7b",
+      "bytes": 9738
+    },
+    {
+      "file": "purchase-receipt-2026-06-29.json",
+      "sha256": "abaf3b0d9a0ad7ae9a78bf6787c8b863c8cae79b272968bad8566c3826a56a1f",
+      "bytes": 10488
+    }
+  ]
+}

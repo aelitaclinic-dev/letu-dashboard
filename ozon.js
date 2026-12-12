@@ -173,6 +173,56 @@
       + table(['Кабинет', 'Заказано, шт.', 'Из них отменено, шт.', 'Продано, шт.', 'Возвращено, шт.'], rows)
       + '<p class="ozon-caption">Заказы — по дате принятия в обработку в выгрузках. Продажи и возвраты — из месячных отчётов о реализации. Продажи могут относиться к заказам прошлых месяцев.</p></section>';
   }
+  var sheaPricing = null;
+  function sheaMoney(v) { return v == null ? 'Не выдана кабинетом' : money(v); }
+  function sheaSection() {
+    if (!sheaPricing || !Array.isArray(sheaPricing.rows)) {
+      return '<section class="ozon-shea"><h3>MOCHEQI Shea · расчёт цены FBS</h3><p>Загружаем общий файл расчёта. Повторное открытие не меняет цены в кабинете.</p></section>';
+    }
+    var rows = sheaPricing.rows.map(function (row) {
+      var c = row.chosen;
+      return '<article class="ozon-shea-card"><h3>' + esc(row.volumeMl) + ' мл · ' + esc(row.offerId) + '</h3>'
+        + '<p>' + esc(row.name) + ' · артикул склада ' + esc(row.sku) + ' · карточка ИП ' + esc(row.offerId) + '</p>'
+        + '<dl class="ozon-shea-facts">'
+        + '<div><dt>Закупочная цена</dt><dd>' + esc(money(row.cogsKop)) + '</dd></div>'
+        + '<div><dt>Остаток</dt><dd>' + esc(String(row.qty)) + ' шт.</dd></div>'
+        + '<div><dt>Точка безубыточности</dt><dd>' + esc(money(row.breakEvenKop)) + '</dd></div>'
+        + '<div><dt>Комиссия Ozon 52%</dt><dd>' + esc(money(c.commissionKop)) + '</dd></div>'
+        + '<div><dt>Прямая логистика</dt><dd>' + esc(money(c.directLogisticsKop)) + '</dd></div>'
+        + '<div><dt>Налог УСН 6%</dt><dd>' + esc(money(c.taxKop)) + '</dd></div>'
+        + '<div><dt>Итоговая цена продавца</dt><dd>' + esc(money(c.sellerPriceKop)) + '</dd></div>'
+        + '<div><dt>Ожидаемая цена покупателя</dt><dd>' + esc(money(c.priceWithoutCardKop)) + '</dd></div>'
+        + '<div><dt>Выплата после удержаний Ozon</dt><dd>' + esc(money(c.payoutKop)) + '</dd></div>'
+        + '<div><dt>Чистая прибыль</dt><dd>' + esc(money(c.netKop)) + '</dd></div>'
+        + '<div><dt>Маржинальность</dt><dd>' + esc((c.marginBps / 100).toFixed(2).replace('.', ',')) + '%</dd></div>'
+        + '</dl><p class="ozon-caption">' + esc(row.qtyNote) + ' ' + esc(row.dimsNote) + ' В кабинете стоит ' + esc(money(row.cabinetPriceRub * 100)) + (row.cabinetOldPriceRub ? ', старая цена ' + esc(money(row.cabinetOldPriceRub * 100)) : ', старая цена не задана') + '.</p></article>';
+    }).join('');
+    var t = sheaPricing.totals;
+    return '<section class="ozon-shea" id="ozon-shea"><h3>MOCHEQI Shea · рекомендуемые цены FBS</h3>'
+      + '<p>Проверка кабинета ИП ' + esc(day(sheaPricing.checkedAt)) + '. Категория: ' + esc(sheaPricing.category) + '. Схема ' + esc(sheaPricing.scheme) + '. Комиссия ' + esc(String(Math.round(Number(sheaPricing.commissionRate) * 100))) + '% от цены продавца. Цены, акции, остатки и реклама в кабинете отсюда не меняются.</p>'
+      + '<div class="ozon-shea-cards">' + rows + '</div>'
+      + '<p>518 мл: на Ozon этот объём невозможно продать по цене 2 942,00 ₽ из индекса кабинета без убытка. Даже при прямой логистике 46,00 ₽ убыток около 90 ₽. Итоговая цена — 3 161,00 ₽, нижняя цена без минуса на московском заказе. К цене конкурента она не подгонялась.</p>'
+      + '<p>318 мл и 738 мл: в индексе цен кабинета минимума нет, витрина Ozon с этой сети не открылась. Цена конкурента не подставлена. Итог — та же нижняя цена без минуса при логистике 46 ₽.</p>'
+      + '<p>В кабинете стоят эти цены: 2 543,00 ₽, 3 161,00 ₽ и 3 990,00 ₽. Акции не включены. На складе Ozon «Склад Римский»: 318 мл — 5 шт., 518 мл — 7 шт., 738 мл — 8 шт.</p>'
+      + '<p class="ozon-caption">На телефоне широкую таблицу можно листать вбок.</p>'
+      + '<div class="ozon-table-wrap"><table class="ozon-table"><thead><tr><th>Объём</th><th>Себестоимость</th><th>Остаток</th><th>Цена конкурента без Ozon Карты</th><th>Зелёная цена конкурента</th><th>Комиссия</th><th>Все расходы Ozon</th><th>Налог</th><th>Точка безубыточности</th><th>Цена +5%</th><th>Цена +10%</th><th>Итоговая цена продавца</th><th>Ожидаемая зелёная цена</th><th>К перечислению</th><th>Чистая прибыль/шт.</th><th>Маржа</th></tr></thead><tbody>'
+      + sheaPricing.rows.map(function (row) {
+        var c = row.chosen;
+        var ozonCosts = c.commissionKop + c.directLogisticsKop + c.processingKop + c.lastMileKop + c.acquiringKop;
+        var rival = row.ozonCompetitorRub ? Number(row.ozonCompetitorRub).toLocaleString('ru-RU') + ' ₽ по индексу кабинета' : 'Не получена';
+        return '<tr><td>' + esc(row.volumeMl) + ' мл</td><td>' + esc(money(row.cogsKop)) + '</td><td>' + esc(String(row.qty)) + '</td><td>' + esc(rival) + '</td><td>Не получена</td><td>' + esc(money(c.commissionKop)) + '</td><td>' + esc(money(ozonCosts)) + '</td><td>' + esc(money(c.taxKop)) + '</td><td>' + esc(money(row.breakEvenKop)) + '</td><td>' + esc(money(row.priceMargin5Kop)) + '</td><td>' + esc(money(row.priceMargin10Kop)) + '</td><td>' + esc(money(c.sellerPriceKop)) + '</td><td>' + esc(sheaMoney(c.greenPriceKop)) + '</td><td>' + esc(money(c.payoutKop)) + '</td><td>' + esc(money(c.netKop)) + '</td><td>' + esc((c.marginBps / 100).toFixed(2).replace('.', ',')) + '%</td></tr>';
+      }).join('')
+      + '</tbody></table></div>'
+      + '<div class="ozon-shea-final"><h3>Финальные цены для Ozon</h3>'
+      + sheaPricing.rows.map(function (row) {
+        var c = row.chosen;
+        return '<p><b>' + esc(row.volumeMl) + ' мл</b><br>Цена продавца — ' + esc(money(c.sellerPriceKop))
+          + '<br>Ожидаемая цена покупателя — ' + esc(money(c.priceWithoutCardKop))
+          + '<br>К перечислению после всех удержаний — ' + esc(money(c.payoutKop))
+          + '<br>Чистая прибыль — ' + esc(money(c.netKop)) + '</p>';
+      }).join('')
+      + '<p>Партия ' + esc(String(t.qty)) + ' шт. Выручка ' + esc(money(t.sellerPriceKop)) + '. Комиссия Ozon ' + esc(money(t.commissionKop)) + '. Прямая логистика ' + esc(money(t.directLogisticsKop)) + '. Налог ' + esc(money(t.taxKop)) + '. Резерв на возвраты ' + esc(money(t.returnReserveKop)) + '. К перечислению ' + esc(money(t.payoutKop)) + '. Чистая прибыль ' + esc(money(t.netKop)) + '. Себестоимость остатков ' + esc(money(t.cogsKop)) + '.</p></div></section>';
+  }
   function render(section, state, store) {
     var allowed=['summary','unit','profit','payouts','stock','expenses','fines'];
     var active=allowed.indexOf(section)>=0?section:'summary';
@@ -182,7 +232,9 @@
     var octoberHtml = active === 'summary' ? octoberSummary(state, store) : '';
     html += octoberHtml;
     if (store === 'ip') {
-      return octoberHtml ? html : html + '<section class="market-empty-state"><h3>Ozon ИП ещё не подключён</h3><p>В сводке доступны загруженные отчёты ИП за октябрь 2026.</p></section>';
+      if (active === 'unit') return html + sheaSection();
+      var ipBase = octoberHtml ? html : html + '<section class="market-empty-state"><h3>Ozon ИП ещё не подключён</h3><p>В сводке доступны загруженные отчёты ИП за октябрь 2026.</p></section>';
+      return ipBase + '<p class="ozon-caption"><a href="#ozon/ip/unit">Расчёт цен трёх шампуней MOCHEQI Shea</a>. Кабинет Ozon эта страница не изменяет.</p>';
     }
     if(store==='all') html+='<p class="ozon-caption">Финансовые и складские показатели ниже относятся к ООО «КЛМ».</p>';
     if(!snapshot) return html+'<section class="market-empty-state"><div><h3>Загрузка отчётов подготовлена</h3><p>Сводные цифры пока не опубликованы. Отсутствующие значения не считаются нулевыми продажами или выплатами.</p></div></section>';
@@ -204,7 +256,8 @@
     if(!data || data.schemaVersion!==1 || data.owner!=='ooo' || !Number.isInteger(data.year) || !Array.isArray(data.months) || data.months.length!==12 || typeof data.generatedAt!=='string') return false;
     return data.months.every(function(m){if(m.state==='future') return /^\d{4}-\d{2}$/.test(m.month);var s=m.sales,b=m.balance;return /^\d{4}-\d{2}$/.test(m.month)&&typeof m.fromDate==='string'&&typeof m.toDate==='string'&&s&&b&&(!ready(s)||(['salesQty','returnsQty','salesKop','returnsKop','reportAccruedKop'].every(function(k){return Number.isSafeInteger(s[k]);})&&Array.isArray(s.products)))&&(!ready(b)||(['openingKop','closingKop','accruedKop','reportedPaymentsKop'].every(function(k){return Number.isSafeInteger(b[k]);})&&(b.paidKop===null||Number.isSafeInteger(b.paidKop))));}) && data.stocks && (!ready(data.stocks)||Array.isArray(data.stocks.rows)&&data.stocks.rows.every(function(r){return typeof r.article==='string'&&Number.isSafeInteger(r.available)&&r.available>=0&&((r.present===null&&r.reserved===null&&r.scheme==='FBO')||(Number.isSafeInteger(r.present)&&Number.isSafeInteger(r.reserved)&&r.present>=0&&r.reserved>=0&&r.present-r.reserved===r.available));}));
   }
-  window.OzonDashboard={render:render,tile:tile,ready:function(){return !!snapshot;},asOf:function(){return snapshot&&snapshot.toDate;},core:{validate:validate,totals:totals,setData:function(d){if(!validate(d)) throw new Error('Invalid Ozon snapshot');snapshot=d;}}};
+  window.OzonDashboard={render:render,tile:tile,ready:function(){return !!snapshot;},asOf:function(){return snapshot&&snapshot.toDate;},core:{validate:validate,totals:totals,setData:function(d){if(!validate(d)) throw new Error('Invalid Ozon snapshot');snapshot=d;},setShea:function(d){sheaPricing=d;}}};
   var url=location.hostname==='aelitaclinic-dev.github.io'?'https://raw.githubusercontent.com/aelitaclinic-dev/letu-dashboard/main/ozon-data.json':'ozon-data.json';
   fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(validate(d)){snapshot=d;window.dispatchEvent(new Event('ozondataready'));}}).catch(function(){/* Preserve explicit unavailable state. */});
+  fetch('ozon-shea-pricing.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.schemaVersion===1&&Array.isArray(d.rows)){sheaPricing=d;window.dispatchEvent(new Event('ozondataready'));}}).catch(function(){});
 }());
