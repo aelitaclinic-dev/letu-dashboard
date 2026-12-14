@@ -3,20 +3,20 @@
   'use strict';
   const STAGES = [
     ['01_new', '01 Новый диалог'],
-    ['02_consulting', '02 Консультация'],
-    ['03_interested', '03 Интерес'],
-    ['04_contact_requested', '04 Запрос контакта'],
-    ['05_contact_received', '05 Контакт получен'],
-    ['06_qualified', '06 Квалифицирован'],
-    ['07_manager', '07 У менеджера'],
-    ['08_proposal', '08 Предложение'],
-    ['09_negotiation', '09 Переговоры'],
-    ['10_won', '10 Сделка'],
-    ['needs_manual_review', 'Нужна ручная проверка'],
-    ['refused_contact', 'Отказ от контакта'],
-    ['lost', 'Закрыт без сделки'],
-    ['nurture', 'Отложенный интерес'],
-    ['spam', 'Спам']
+    ['02_need', '02 Потребность выявлена'],
+    ['03_interested', '03 Клиент заинтересован'],
+    ['04_contact_received', '04 Контакт получен'],
+    ['05_qualified', '05 Клиент квалифицирован'],
+    ['06_offer', '06 Предложение или подборка'],
+    ['07_awaiting', '07 Ожидается решение'],
+    ['08_ordered', '08 Заказ оформлен'],
+    ['09_purchased', '09 Покупка совершена'],
+    ['10_repeat', '10 Повторная продажа'],
+    ['contact_missing', 'Контакт не получен'],
+    ['nurture', 'Отложенный спрос'],
+    ['refused_contact', 'Отказ клиента'],
+    ['manager_help', 'Требуется помощь менеджера'],
+    ['needs_manual_review', 'Нужна ручная проверка']
   ];
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const state = {customers: [], logs: [], tasks: [], analytics: null, openId: '', error: '', demo: true, api: '', nonce: ''};
@@ -72,40 +72,62 @@
     const a = state.analytics || {};
     const temp = a.by_temperature || {};
     const items = [
-      ['Клиенты', a.customers || 0],
-      ['Сессии', a.sessions || 0],
-      ['Открытые задачи', a.tasks_open || 0],
-      ['Записи журнала', a.logs || 0],
-      ['Ручная проверка', a.needs_manual_review || 0],
-      ['Горячие', temp.hot || 0],
-      ['Тёплые', temp.warm || 0],
-      ['Холодные', temp.cold || 0]
+      ['Уникальные диалоги', a.dialogs || a.sessions || 0],
+      ['Заинтересованные', a.interested || 0],
+      ['Контакты', a.contacts || a.customers || 0],
+      ['Диалог → контакт', a.dialog_to_contact || 0],
+      ['Оптовые заявки', a.wholesale_leads || 0],
+      ['Розничные заявки', a.retail_leads || 0],
+      ['Дистрибуция', a.distribution || 0],
+      ['Горячие', a.hot || temp.hot || 0],
+      ['Заказы', a.orders || 0],
+      ['Покупки', a.purchases || 0],
+      ['Контакт → покупка', a.contact_to_purchase || 0],
+      ['Без контакта', a.without_contact || 0]
     ];
     return '<div class="dea-analytics">' + items.map(item => '<article><span>' + esc(item[0]) + '</span><strong>' + esc(item[1]) + '</strong></article>').join('') + '</div>';
   }
 
   function kanbanHtml() {
     return '<div class="dea-kanban">' + STAGES.map(stage => {
-      const cards = state.customers.filter(card => card.stage === stage[0]);
+      const cards = visibleCustomers().filter(card => card.stage === stage[0]);
       return '<section class="dea-col"><h3>' + esc(stage[1]) + ' <b>' + cards.length + '</b></h3>' + cards.map(card => {
         return '<button type="button" class="dea-card" data-open="' + esc(card.id) + '"><strong>' + esc([card.surname, card.name].filter(Boolean).join(' ') || card.id) + '</strong><span>' + esc(card.temperature || '') + ' · ' + esc(card.kind || '') + '</span></button>';
       }).join('') + '</section>';
     }).join('') + '</div>';
   }
 
+  function visibleCustomers() {
+    const f = state.filters || {};
+    return state.customers.filter(card => {
+      if (f.site && String(card.site || card.source || '') !== f.site) return false;
+      if (f.stage && card.stage !== f.stage) return false;
+      if (f.priority && String(card.priority || card.temperature || '') !== f.priority) return false;
+      if (f.brand && String(card.brand || '').toLowerCase().indexOf(f.brand.toLowerCase()) < 0) return false;
+      if (f.kind && String(card.client_type || card.kind || '').toLowerCase().indexOf(f.kind.toLowerCase()) < 0) return false;
+      return true;
+    });
+  }
+
+  function filtersHtml() {
+    const f = state.filters || {};
+    return '<div class="dea-filters"><input data-filter="brand" placeholder="Бренд" value="' + esc(f.brand || '') + '"><input data-filter="site" placeholder="Сайт" value="' + esc(f.site || '') + '"><input data-filter="kind" placeholder="Категория" value="' + esc(f.kind || '') + '"><select data-filter="stage"><option value="">Стадия</option>' + STAGES.map(stage => '<option value="' + esc(stage[0]) + '"' + (f.stage === stage[0] ? ' selected' : '') + '>' + esc(stage[1]) + '</option>').join('') + '</select><select data-filter="priority"><option value="">Приоритет</option><option value="hot"' + (f.priority === 'hot' ? ' selected' : '') + '>горячий</option><option value="warm"' + (f.priority === 'warm' ? ' selected' : '') + '>тёплый</option><option value="cold"' + (f.priority === 'cold' ? ' selected' : '') + '>холодный</option></select></div>';
+  }
+
   function listHtml() {
-    if (!state.customers.length) {
+    const rows = visibleCustomers();
+    if (!rows.length) {
       return '<p class="dea-empty">' + (state.demo ? 'Список пуст. Рабочие карточки Деи открываются после входа на maat.' : 'Карточек пока нет.') + '</p>';
     }
-    return '<table class="dea-table"><thead><tr><th>Клиент</th><th>Стадия</th><th>Оценка</th><th>Сайт</th></tr></thead><tbody>' + state.customers.map(card => {
+    return '<table class="dea-table"><thead><tr><th>Клиент</th><th>Стадия</th><th>Оценка</th><th>Сайт</th></tr></thead><tbody>' + rows.map(card => {
       return '<tr data-open="' + esc(card.id) + '"><td>' + esc([card.surname, card.name].filter(Boolean).join(' ')) + (card.is_test ? ' · ТЕСТ CRM' : '') + '</td><td>' + esc(card.stage || '') + '</td><td>' + esc(card.temperature || '') + ' ' + esc(card.score || 0) + '</td><td>' + esc(card.site || '') + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
 
   function logsHtml() {
     if (!state.logs.length) return '<p class="dea-empty">Записей журнала нет.</p>';
-    return '<table class="dea-table dea-logs"><thead><tr><th>Время</th><th>Функция</th><th>Результат</th></tr></thead><tbody>' + state.logs.slice().reverse().map(row => {
-      return '<tr><td>' + esc(row.at || '') + '</td><td>' + esc(row.function || '') + '</td><td>' + esc(row.ok ? 'успех' : 'ошибка') + '</td></tr>';
+    return '<table class="dea-table dea-logs"><thead><tr><th>Время</th><th>Сессия</th><th>Функция</th><th>Причина</th><th>Клиент</th><th>Было</th><th>Стало</th><th>Статус</th><th>Ошибка</th></tr></thead><tbody>' + state.logs.slice().reverse().map(row => {
+      return '<tr><td>' + esc(row.at || '') + '</td><td>' + esc(row.session_id || '') + '</td><td>' + esc(row.function || '') + '</td><td>' + esc(row.reason || '') + '</td><td>' + esc(row.customer_id || '') + '</td><td>' + esc(row.from_stage || '') + '</td><td>' + esc(row.to_stage || '') + '</td><td>' + esc(row.status || (row.ok ? 'SUCCESS' : 'ERROR')) + '</td><td>' + esc(row.error || '') + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
 
@@ -113,7 +135,8 @@
     const card = state.customers.find(item => item.id === state.openId);
     if (!card) return '';
     const options = STAGES.map(stage => '<option value="' + esc(stage[0]) + '"' + (card.stage === stage[0] ? ' selected' : '') + '>' + esc(stage[1]) + '</option>').join('');
-    return '<aside class="dea-drawer" role="dialog" aria-label="Карточка клиента"><button type="button" class="dea-close" data-close="1">Закрыть</button><h3>' + esc([card.surname, card.name].filter(Boolean).join(' ')) + '</h3><p>' + esc(card.phone || '') + ' · ' + esc(card.email || '') + '</p><p>Стадия: ' + esc(card.stage || '') + '</p><p>Оценка: ' + esc(card.temperature || '') + ' · ' + esc(card.score || 0) + '</p><p>' + esc(card.summary || 'Краткого содержания пока нет.') + '</p><label>Сменить стадию <select data-stage="' + esc(card.id) + '">' + options + '</select></label></aside>';
+    const history = Array.isArray(card.history) ? card.history.map(item => esc((item.at || '') + ' ' + (item.kind || '') + ' ' + (item.from || '') + ' → ' + (item.to || '') + ' ' + (item.request || ''))).join('<br>') : '';
+    return '<aside class="dea-drawer" role="dialog" aria-label="Карточка клиента"><button type="button" class="dea-close" data-close="1">Закрыть</button><h3>' + esc([card.surname, card.name].filter(Boolean).join(' ')) + (card.is_test ? ' · ТЕСТ CRM' : '') + '</h3><p>ID: ' + esc(card.id || '') + ' · сессия ' + esc(card.session_id || '') + '</p><p>' + esc(card.phone || '') + ' · ' + esc(card.email || '') + '</p><p>Город: ' + esc(card.city || '—') + ' · источник: ' + esc(card.source || card.site || '') + '</p><p>Тип: ' + esc(card.client_type || card.classification || card.kind || '') + '</p><p>Стадия: ' + esc(card.stage || '') + '</p><p>Приоритет: ' + esc(card.priority || card.temperature || '') + ' · ' + esc(card.score || 0) + '</p><p>Следующее действие: ' + esc(card.next_action || '—') + '</p><p>Согласие: ' + esc(card.consent ? 'да' : 'нет') + ' · ' + esc(card.consent_at || '') + '</p><p>' + esc(card.summary || 'Краткого содержания пока нет.') + '</p><p>История:<br>' + (history || '—') + '</p><label>Сменить стадию <select data-stage="' + esc(card.id) + '">' + options + '</select></label></aside>';
   }
 
   function render(root) {
@@ -121,8 +144,9 @@
       + (state.error ? '<p class="dea-error">' + esc(state.error) + '</p>' : '')
       + analyticsHtml()
       + '<h3>Воронка</h3>' + kanbanHtml()
-      + '<h3>Клиенты</h3>' + listHtml()
-      + '<h3>Журнал функций</h3>' + logsHtml()
+      + '<h3>Клиенты</h3>' + filtersHtml() + listHtml()
+      + '<h3>Задачи менеджера</h3>' + (state.tasks.length ? '<ul class="dea-tasks">' + state.tasks.map(task => '<li>' + esc(task.title || '') + ' · ' + esc(task.customer_id || '') + ' · ' + esc(task.status || '') + '</li>').join('') + '</ul>' : '<p class="dea-empty">Открытых задач нет.</p>')
+      + '<h3>Логи Деи</h3>' + logsHtml()
       + drawerHtml()
       + '</section>';
     root.querySelectorAll('[data-open]').forEach(node => {
@@ -133,6 +157,13 @@
     });
     const close = root.querySelector('[data-close]');
     if (close) close.addEventListener('click', () => { state.openId = ''; render(root); });
+    root.querySelectorAll('[data-filter]').forEach(node => {
+      node.addEventListener('change', () => {
+        state.filters = state.filters || {};
+        state.filters[node.getAttribute('data-filter')] = node.value;
+        render(root);
+      });
+    });
     const select = root.querySelector('[data-stage]');
     if (select) select.addEventListener('change', () => {
       moveStage(select.getAttribute('data-stage'), select.value);
