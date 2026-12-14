@@ -3259,15 +3259,17 @@
     var expensePage = hash === "expenses" || hash.indexOf("expenses/") === 0;
     var directPage = hash === "direct-orders";
     var leadsPage = hash === "leads";
+    var deaPage = hash === "dea";
     var bankPage = hash === "bank" || hash.indexOf("bank/") === 0;
     var purchasePage = hash === "purchases" || hash.indexOf("purchases/") === 0 || directPage;
     var sitePage = hash === "site" || hash.indexOf("site/") === 0;
     var overview = !hash || hash === "overview";
-    var isLetu = !overview && !channel && !expensePage && !purchasePage && !bankPage && !sitePage && !leadsPage;
+    var isLetu = !overview && !channel && !expensePage && !purchasePage && !bankPage && !sitePage && !leadsPage && !deaPage;
     document.querySelector("nav.menu").hidden = !isLetu;
     document.getElementById("freshness").hidden = !isLetu;
     document.getElementById("page-context").textContent = overview ? "Все площадки · единый обзор бизнеса"
       : bankPage ? "Банк ООО «КЛМ» · сверка выписки и расходов"
+      : deaPage ? "DE — ДЕЯ · карточки консультанта"
       : leadsPage ? "Демонстрационные оптовые заявки · это не реальные клиенты"
       : directPage ? "Прямые заказы сторонних клиентов · лично или через переписку"
       : purchasePage ? "Закупки, поставки и собственные склады · ИП и ООО"
@@ -3275,7 +3277,7 @@
       : sitePage ? "Сайт maat-impera.ru · посещения и цели"
       : channel ? (channel === "wb" ? "Wildberries" : "Ozon") + " · кабинеты ИП и ООО"
       : "Л’Этуаль · ИП Барская Регина Александровна";
-    var current = overview ? "#overview" : hash === "unit" ? "#unit" : sitePage ? "#site" : leadsPage ? "#leads" : bankPage ? "#bank/ooo" : purchasePage ? "#purchases" : expensePage ? "#expenses" : channel ? "#" + channel + "/all/summary" : "#letu";
+    var current = overview ? "#overview" : hash === "unit" ? "#unit" : sitePage ? "#site" : deaPage ? "#dea" : leadsPage ? "#leads" : bankPage ? "#bank/ooo" : purchasePage ? "#purchases" : expensePage ? "#expenses" : channel ? "#" + channel + "/all/summary" : "#letu";
     document.querySelectorAll(".market-nav a").forEach(function (link) {
       var on = link.getAttribute("href") === current;
       link.classList.toggle("on", on);
@@ -3312,6 +3314,12 @@
     const channel = route[0] === "wb" || route[0] === "ozon" ? route[0] : null;
     updateMarketNavigation(hash, channel);
     if (!hash || hash === "overview") screen.innerHTML = renderOverview(state);
+    else if (hash === "dea" && window.DeaCrm) {
+      screen.dataset.purchaseView = "";
+      var deaApi = window.DeaCrm.apiBase ? window.DeaCrm.apiBase() : "";
+      window.DeaCrm.mount(screen, window.MAAT_DASH && deaApi ? {demo: false, api: deaApi, nonce: window.MAAT_DASH.nonce} : {demo: true});
+      window.scrollTo({top: 0, left: 0, behavior: "instant"});
+    }
     else if (hash === "leads" && window.WholesaleLeads) {
       screen.dataset.purchaseView = "";
       if (!screen.querySelector("#wl-root")) {

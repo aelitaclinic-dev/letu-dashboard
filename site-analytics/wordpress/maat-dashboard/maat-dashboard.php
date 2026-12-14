@@ -430,6 +430,8 @@ function maat_dash_document() {
         'expenses' => rest_url('maat/v1/dashboard/expenses'),
         'migrate' => rest_url('maat/v1/dashboard/migrate'),
         'leads' => rest_url('maat/v1/wholesale-leads'),
+        'deaCrm' => rest_url('maat/v1/dea-crm'),
+        'rest_url' => rest_url(),
         'nonce' => wp_create_nonce('wp_rest'),
         'origin' => $origin,
     ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -442,15 +444,15 @@ function maat_dash_document() {
     echo '<link rel="stylesheet" href="' . esc_url($origin . 'purchases.css?v=20261128-leads-review') . '">';
     echo '<link rel="stylesheet" href="' . esc_url($origin . 'ozon.css?v=20261116-ozon-ooo') . '">';
     echo '</head><body><header class="top"><h1><a class="brand-home" href="#overview">MA Distribution</a></h1><p id="page-context">Закрытый дашборд</p></header>';
-    echo '<nav class="market-nav" aria-label="Площадки"><a href="#overview">Обзор бизнеса</a><a href="#letu">Л’Этуаль</a><a href="#wb/all/summary">Wildberries</a><a href="#ozon/all/summary">Ozon</a><a href="#purchases">Закупки и склад</a><a href="#unit">Юнит-экономика</a><a href="#bank/ooo">Банк ООО</a><a href="#expenses">Расходы ИП / ООО</a><a href="#leads">Оптовые заявки</a><a href="#site">Сайт</a></nav>';
+    echo '<nav class="market-nav" aria-label="Площадки"><a href="#overview">Обзор бизнеса</a><a href="#letu">Л’Этуаль</a><a href="#wb/all/summary">Wildberries</a><a href="#ozon/all/summary">Ozon</a><a href="#purchases">Закупки и склад</a><a href="#unit">Юнит-экономика</a><a href="#bank/ooo">Банк ООО</a><a href="#expenses">Расходы ИП / ООО</a><a href="#leads">Оптовые заявки</a><a href="#site">Сайт</a><a href="#dea">DE — ДЕЯ</a></nav>';
     echo '<nav class="menu" aria-label="Разделы Л’Этуаль" hidden><a class="on" href="#letu">Сводка</a><a href="#year">Месяцы</a><a href="#profit">Прибыль</a><a href="#unit">Юнит-экономика</a><a href="#stock">Остатки</a></nav>';
     echo '<main id="top"><details class="fold" id="freshness"><summary><span id="fresh-visible">Данные загружаются после входа</span></summary><p id="fresh-more"></p></details><div id="screen"></div>';
     echo '<footer class="foot">Сводки площадок читаются из прежних отчётов. Закупки, склад, прямые заказы и правки расходов записываются на сервер.</footer></main>';
     echo '<script>window.MAAT_DASH=' . $settings . ';window.MAAT_DASH.request=function(method,url,body){var xhr=new XMLHttpRequest();xhr.open(method,url,false);xhr.withCredentials=true;xhr.setRequestHeader("Content-Type","application/json");xhr.setRequestHeader("X-WP-Nonce",window.MAAT_DASH.nonce);xhr.send(body?JSON.stringify(body):null);var data={};try{data=JSON.parse(xhr.responseText||"{}");}catch(e){}return {status:xhr.status,data:data};};var nativeFetch=window.fetch.bind(window);window.fetch=function(input,init){if(typeof input==="string"&&!/^[a-z]+:/i.test(input)&&input.charAt(0)!=="/"){input=window.MAAT_DASH.origin+input;}return nativeFetch(input,init);};</script>';
-    foreach (array('data.js?v=20261127-skuk502-2080', 'letu-finance.js?v=20261121-letu-reports', 'purchases.js?v=' . $version, 'direct-orders.js?v=' . $version, 'wholesale-leads.js?v=20261128-leads-review', 'bank.js?v=20261116-duty', 'ozon.js?v=20261127-october', 'site.js?v=20261119-site', 'app.js?v=' . $version) as $file) {
+    foreach (array('data.js?v=20261127-skuk502-2080', 'letu-finance.js?v=20261121-letu-reports', 'purchases.js?v=' . $version, 'direct-orders.js?v=' . $version, 'wholesale-leads.js?v=20261128-leads-review', 'dea-crm.js?v=20261214-dea-crm', 'bank.js?v=20261116-duty', 'ozon.js?v=20261127-october', 'site.js?v=20261119-site', 'app.js?v=' . $version) as $file) {
         echo '<script src="' . esc_url($origin . $file) . '"></script>';
     }
-    echo '<script>(function(){function openLeads(){if((location.hash||"")!=="#leads"||!window.WholesaleLeads)return;var screen=document.getElementById("screen");if(!screen||screen.querySelector("#wl-root"))return;window.WholesaleLeads.mount(screen,{demo:false,api:window.MAAT_DASH.leads,nonce:window.MAAT_DASH.nonce});}window.addEventListener("hashchange",function(){setTimeout(openLeads,0);});setTimeout(openLeads,0);})();</script></body></html>';
+    echo '<script>(function(){function openLeads(){if((location.hash||"")!=="#leads"||!window.WholesaleLeads)return;var screen=document.getElementById("screen");if(!screen||screen.querySelector("#wl-root"))return;window.WholesaleLeads.mount(screen,{demo:false,api:window.MAAT_DASH.leads,nonce:window.MAAT_DASH.nonce});}function openDea(){if((location.hash||"")!=="#dea"||!window.DeaCrm)return;var screen=document.getElementById("screen");if(!screen)return;var api=window.DeaCrm.apiBase?window.DeaCrm.apiBase():"";window.DeaCrm.mount(screen,window.MAAT_DASH&&api?{demo:false,api:api,nonce:window.MAAT_DASH.nonce}:{demo:true});}window.addEventListener("hashchange",function(){setTimeout(openLeads,0);setTimeout(openDea,0);});setTimeout(openLeads,0);setTimeout(openDea,0);})();</script></body></html>';
 }
 
 add_action('template_redirect', function () {
