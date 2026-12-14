@@ -26,6 +26,7 @@
   <a href="#expenses">Расходы ИП / ООО</a>
   <a href="https://maat-impera.ru/wholesale-leads/">Оптовые заявки</a>
   <a href="#site">Сайт</a>
+  <a href="#dea">DE — ДЕЯ</a>
 </nav>
 <nav class="menu" aria-label="Разделы Л’Этуаль" hidden>
   <a class="on" href="#letu">Сводка</a>
@@ -47,6 +48,7 @@
 <script src="purchases.js?v=20261203-nm5276"></script>
 <script src="direct-orders.js?v=20261202-server"></script>
 <script src="wholesale-leads.js?v=20261128-leads-review"></script>
+<script src="dea-crm.js?v=20261214-dea-crm"></script>
 <script src="bank.js?v=20261116-duty"></script>
 <script src="ozon.js?v=20261127-october"></script>
 <script src="site.js?v=20261119-site"></script>
@@ -59,8 +61,16 @@
     if (!screen || screen.querySelector("#wl-root")) return;
     window.WholesaleLeads.mount(screen, window.MAAT_DASH ? {demo: false, api: window.MAAT_DASH.leads, nonce: window.MAAT_DASH.nonce} : {demo: true});
   }
-  window.addEventListener("hashchange", function () { setTimeout(openLeads, 0); });
+  function openDea() {
+    if ((location.hash || "") !== "#dea" || !window.DeaCrm) return;
+    var screen = document.getElementById("screen");
+    if (!screen) return;
+    var api = window.DeaCrm.apiBase ? window.DeaCrm.apiBase() : "";
+    window.DeaCrm.mount(screen, window.MAAT_DASH && api ? {demo: false, api: api, nonce: window.MAAT_DASH.nonce} : {demo: true});
+  }
+  window.addEventListener("hashchange", function () { setTimeout(openLeads, 0); setTimeout(openDea, 0); });
   setTimeout(openLeads, 0);
+  setTimeout(openDea, 0);
 })();
 </script>
 </body>
