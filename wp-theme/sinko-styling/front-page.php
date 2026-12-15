@@ -38,8 +38,11 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 			$slide_cta_label = ! empty( $slide['cta_label'] ) ? (string) $slide['cta_label'] : __( 'Подробнее', 'sinko-styling' );
 			$is_argan        = ( 'argan' === $slide_layout );
 			$is_keratin      = ( 'keratin' === $slide_layout );
-			$is_rich         = ( $is_argan || $is_keratin );
-			$slide_mod       = $is_argan ? 'argan' : ( $is_keratin ? 'keratin' : '' );
+			$is_color        = ( 'color' === $slide_layout );
+			$is_rich         = ( $is_argan || $is_keratin || $is_color );
+			$slide_mod       = $is_argan ? 'argan' : ( $is_keratin ? 'keratin' : ( $is_color ? 'color' : '' ) );
+			$cta_dark        = ( $is_keratin || $is_color );
+			$slide_image_alt = ! empty( $slide['image_alt'] ) ? (string) $slide['image_alt'] : (string) $slide['title'];
 			?>
 			<article
 				class="hero-slide<?php echo 0 === $index ? ' is-active' : ''; ?><?php echo $slide_mod ? ' hero-slide--' . esc_attr( $slide_mod ) : ''; ?>"
@@ -53,13 +56,13 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 						<source
 							media="(min-width: 768px)"
 							srcset="<?php echo esc_url( $slide['image'] ); ?>"
-							width="<?php echo $is_keratin ? '1905' : '1920'; ?>"
-							height="<?php echo $is_keratin ? '826' : '833'; ?>"
+							width="<?php echo ( $is_keratin || $is_color ) ? '1905' : '1920'; ?>"
+							height="<?php echo ( $is_keratin || $is_color ) ? '826' : '833'; ?>"
 						>
 						<img
 							class="hero-photo"
 							src="<?php echo esc_url( $slide_mobile ); ?>"
-							alt="<?php echo esc_attr( $slide['title'] ); ?>"
+							alt="<?php echo esc_attr( $slide_image_alt ); ?>"
 							style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
 							width="1019"
 							height="1543"
@@ -71,7 +74,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					<img
 						class="hero-photo"
 						src="<?php echo esc_url( $slide['image'] ); ?>"
-						alt="<?php echo esc_attr( $slide['title'] ); ?>"
+						alt="<?php echo esc_attr( $slide_image_alt ); ?>"
 						style="object-position: <?php echo esc_attr( $slide['object_pos'] ); ?>"
 						width="2400"
 						height="1030"
@@ -99,7 +102,7 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 							<?php endif; ?>
 							<?php if ( $slide_cta_url ) : ?>
 								<a
-									class="hero-cta<?php echo $is_keratin ? ' hero-cta--dark' : ''; ?>"
+									class="hero-cta<?php echo $cta_dark ? ' hero-cta--dark' : ''; ?>"
 									href="<?php echo esc_url( $slide_cta_url ); ?>"
 								>
 									<span><?php echo esc_html( $slide_cta_label ); ?></span>
@@ -152,9 +155,9 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 <section class="color-teaser" aria-label="<?php esc_attr_e( 'Продукты окрашивания', 'sinko-styling' ); ?>">
 	<div class="wrap color-teaser__grid">
 		<div class="color-teaser__left">
-			<h2><?php esc_html_e( 'Продукты окрашивания', 'sinko-styling' ); ?></h2>
-			<p><?php esc_html_e( 'Широкие палитры и запатентованные составы', 'sinko-styling' ); ?></p>
-			<span class="color-teaser__btn" aria-disabled="true"><?php esc_html_e( 'В каталог', 'sinko-styling' ); ?></span>
+			<h2><?php esc_html_e( 'Профессиональные красители для волос', 'sinko-styling' ); ?></h2>
+			<p><?php esc_html_e( 'Палитра профессиональных красителей SINKO STYLING для салонов', 'sinko-styling' ); ?></p>
+			<a class="color-teaser__btn" href="<?php echo esc_url( home_url( '/product-category/okrasivanie-volos/' ) ); ?>"><?php esc_html_e( 'В каталог', 'sinko-styling' ); ?></a>
 		</div>
 		<div class="color-teaser__right" id="color-mini-slider">
 			<?php
@@ -164,47 +167,47 @@ $partner_lead_status = isset( $_GET['partner_lead'] ) ? sanitize_text_field( wp_
 					'image'   => $img . 'slide-sinko-9-easy-color-690x1056.jpg',
 					'name'    => '[Aurore Blond]',
 					'desc'    => 'Перманентный краситель · Натуральный блонд',
-					'alt'     => 'SINKO STYLING Aurore Blond — перманентный краситель',
+					'alt'     => 'Перманентный краситель для волос SINKO STYLING 9 Easy Color, тюбик 100 мл',
 					'arrow'   => true,
-					// Confirmed WooCommerce product card not published yet.
-					'url'     => '',
+					'url'     => home_url( '/product/kraska-dlya-volos-sinko-styling-9-easy-color/' ),
 					'cta'     => 'Все продукты',
-					// Same catalog target as Australian Essential Oil.
-					'cta_url' => $shop,
+					'cta_url' => home_url( '/product-category/okrasivanie-volos/' ),
 				),
 				array(
 					'id'    => 'portrait-platinum',
 					'image' => $img . 'sinko-platinum-portrait-690x1608.jpg',
-					'alt'   => 'SINKO STYLING — платиновое каре',
+					'alt'   => 'Результат профессионального окрашивания волос SINKO STYLING — платиновое каре',
 				),
 				array(
 					'id'      => 'aeo',
 					'image'   => $img . 'slide-aeo-690x1056.jpg',
 					'name'    => '[Australian Essential Oil]',
 					'desc'    => 'Перманентный краситель с натуральными маслами макадамии, сладкого миндаля и оливы.',
+					'alt'     => 'Перманентный краситель для волос SINKO STYLING Australian Essential Oil, тюбик 100 мл',
 					'arrow'   => true,
+					'url'     => home_url( '/product/kraska-dlya-volos-sinko-styling-australian-essential-oil/' ),
 					'cta'     => 'Все продукты',
-					'cta_url' => $shop,
+					'cta_url' => home_url( '/product-category/okrasivanie-volos/' ),
 				),
 				array(
 					'id'    => 'portrait-brunette',
 					'image' => $img . 'sinko-portrait-690x1608.webp',
-					'alt'   => 'SINKO STYLING — результат окрашивания',
+					'alt'   => 'Результат профессионального окрашивания волос SINKO STYLING',
 				),
 				array(
 					'id'      => 'ultra-vibrant',
 					'image'   => $img . 'slide-sinko-ultra-vibrant-v2-690x1056.jpg',
 					'name'    => '[Ultra Vibrant]',
 					'desc'    => 'Яркая палитра для творчества и окрашивания',
-					'alt'     => 'SINKO STYLING Ultra Vibrant — Semi Permanent Color',
+					'alt'     => 'Крем-краска для волос SINKO STYLING Ultra Vibrant — semi permanent color',
 					'arrow'   => true,
 					'cta'     => 'Все продукты',
-					'cta_url' => $shop,
+					'cta_url' => home_url( '/product-category/okrasivanie-volos/' ),
 				),
 				array(
 					'id'    => 'portrait-vivid',
 					'image' => $img . 'sinko-vivid-hair-portrait-690x1608.webp',
-					'alt'   => 'Яркое окрашивание волос SINKO STYLING',
+					'alt'   => 'Яркое профессиональное окрашивание волос SINKO STYLING',
 				),
 			);
 			?>

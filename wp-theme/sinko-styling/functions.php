@@ -544,8 +544,9 @@ add_filter(
 );
 
 /**
- * Product SEO: a search title and snippet that stay unique when the catalog name is too long.
- * The visible H1 remains the full product name.
+ * Product / term SEO helpers.
+ * Site uses custom `_sinko_seo_*` meta (no Yoast/Rank Math installed).
+ * Visible H1 stays the full product or category name.
  */
 function sinko_product_seo_value( $key ) {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
@@ -555,10 +556,25 @@ function sinko_product_seo_value( $key ) {
 	return is_string( $value ) ? trim( $value ) : '';
 }
 
+function sinko_term_seo_value( $key ) {
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) {
+		return '';
+	}
+	$term = get_queried_object();
+	if ( ! $term || empty( $term->term_id ) ) {
+		return '';
+	}
+	$value = get_term_meta( (int) $term->term_id, $key, true );
+	return is_string( $value ) ? trim( $value ) : '';
+}
+
 add_filter(
 	'document_title_parts',
 	function ( $parts ) {
 		$title = sinko_product_seo_value( '_sinko_seo_title' );
+		if ( ! $title ) {
+			$title = sinko_term_seo_value( '_sinko_seo_title' );
+		}
 		if ( $title ) {
 			$parts['title'] = $title;
 		}
@@ -570,7 +586,7 @@ add_filter(
 add_filter(
 	'hello_elementor_description_meta_tag',
 	function ( $enabled ) {
-		if ( sinko_product_seo_value( '_sinko_seo_description' ) ) {
+		if ( sinko_product_seo_value( '_sinko_seo_description' ) || sinko_term_seo_value( '_sinko_seo_description' ) ) {
 			return false;
 		}
 		return $enabled;
@@ -580,28 +596,64 @@ add_filter(
 add_action(
 	'wp_head',
 	function () {
+		// Ensure product category archives expose a self-canonical when WC/theme omit it.
+		if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+			$term = get_queried_object();
+			if ( $term && ! empty( $term->term_id ) ) {
+				$canonical = get_term_link( $term );
+				if ( ! is_wp_error( $canonical ) ) {
+					echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";
+				}
+			}
+		}
+
 		$description = sinko_product_seo_value( '_sinko_seo_description' );
+		$title       = sinko_product_seo_value( '_sinko_seo_title' );
+		$og_type     = 'product';
+		$url         = '';
+		$image       = '';
+		$price       = '';
+
+		if ( $description || $title ) {
+			if ( ! $title ) {
+				$title = get_the_title();
+			}
+			$url     = get_permalink();
+			$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_queried_object_id() ) : null;
+			if ( $product ) {
+				$image_id = $product->get_image_id();
+				$image    = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
+				$price    = $product->get_price();
+			}
+		} else {
+			$description = sinko_term_seo_value( '_sinko_seo_description' );
+			$title       = sinko_term_seo_value( '_sinko_seo_title' );
+			if ( ! $description && ! $title ) {
+				return;
+			}
+			$og_type = 'website';
+			$term    = get_queried_object();
+			if ( $term && ! empty( $term->term_id ) ) {
+				$url   = get_term_link( $term );
+				$title = $title ? $title : $term->name;
+				$thumb = get_term_meta( (int) $term->term_id, 'thumbnail_id', true );
+				$image = $thumb ? wp_get_attachment_image_url( (int) $thumb, 'full' ) : '';
+			}
+		}
+
 		if ( ! $description ) {
 			return;
 		}
-		$title = sinko_product_seo_value( '_sinko_seo_title' );
-		if ( ! $title ) {
-			$title = get_the_title();
+		if ( is_wp_error( $url ) ) {
+			$url = home_url( '/' );
 		}
-		$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_queried_object_id() ) : null;
-		$image   = '';
-		$price   = '';
-		if ( $product ) {
-			$image_id = $product->get_image_id();
-			$image    = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
-			$price    = $product->get_price();
-		}
+
 		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 		echo '<meta property="og:locale" content="ru_RU">' . "\n";
-		echo '<meta property="og:type" content="product">' . "\n";
+		echo '<meta property="og:type" content="' . esc_attr( $og_type ) . '">' . "\n";
 		echo '<meta property="og:title" content="' . esc_attr( $title . ' — SINKO STYLING' ) . '">' . "\n";
 		echo '<meta property="og:description" content="' . esc_attr( $description ) . '">' . "\n";
-		echo '<meta property="og:url" content="' . esc_url( get_permalink() ) . '">' . "\n";
+		echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 		echo '<meta property="og:site_name" content="SINKO STYLING">' . "\n";
 		if ( $image ) {
 			echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n";
@@ -615,6 +667,43 @@ add_action(
 		echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '">' . "\n";
 	},
 	1
+);
+
+add_action(
+	'add_meta_boxes',
+	function () {
+		add_meta_box(
+			'sinko_product_seo',
+			__( 'SINKO SEO', 'sinko-styling' ),
+			function ( $post ) {
+				wp_nonce_field( 'sinko_product_seo_save', 'sinko_product_seo_nonce' );
+				$title = get_post_meta( $post->ID, '_sinko_seo_title', true );
+				$desc  = get_post_meta( $post->ID, '_sinko_seo_description', true );
+				echo '<p><label>SEO Title<br><input class="widefat" type="text" name="sinko_seo_title" value="' . esc_attr( (string) $title ) . '"></label></p>';
+				echo '<p><label>Meta Description<br><textarea class="widefat" rows="4" name="sinko_seo_description">' . esc_textarea( (string) $desc ) . '</textarea></label></p>';
+			},
+			'product',
+			'normal',
+			'high'
+		);
+	}
+);
+
+add_action(
+	'save_post_product',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['sinko_product_seo_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sinko_product_seo_nonce'] ) ), 'sinko_product_seo_save' ) ) {
+			return;
+		}
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		update_post_meta( $post_id, '_sinko_seo_title', sanitize_text_field( wp_unslash( $_POST['sinko_seo_title'] ?? '' ) ) );
+		update_post_meta( $post_id, '_sinko_seo_description', sanitize_textarea_field( wp_unslash( $_POST['sinko_seo_description'] ?? '' ) ) );
+	}
 );
 
 add_filter(
