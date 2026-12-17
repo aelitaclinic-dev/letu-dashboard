@@ -149,7 +149,7 @@ const file = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'wholesale-le
 assert.deepEqual(file.leads, []);
 const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 assert.match(index, /href="https:\/\/maat-impera\.ru\/wholesale-leads\/"/);
-assert.match(index, /wholesale-leads\.js\?v=20261128-leads-review/);
+assert.match(index, /wholesale-leads\.js\?v=20261215-dea-hygiene/);
 assert.match(index, /localStorage\.removeItem\("ma-distribution-wholesale-leads-v1"\)/);
 assert.match(index, /: \{demo: true\}/);
 assert.match(index, /window\.MAAT_DASH \? \{demo: false/);
