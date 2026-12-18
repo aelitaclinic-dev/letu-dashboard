@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FM FREE — кератин 500 мл | SINKO STYLING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-words"><span>Sinko</span><small>STYLING</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="index.html#catalog">Продукты</a>
+        <a href="index.html#academy">Обучение</a>
+        <a href="index.html#partners">Сотрудничество</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-controls="nav">Меню</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="product-layout">
+      <div class="product-gallery">
+        <img src="images/fm-free-500.png" alt="SINKO STYLING Brazilian Keratin Treatment FM FREE, 500 мл">
+      </div>
+      <div class="product-summary">
+        <p class="kicker">Brazilian Keratin</p>
+        <h1>FM FREE — кератиновый состав</h1>
+        <p class="lead" style="margin-bottom:12px">Профессиональный состав для бразильского кератинового выпрямления, разглаживания и восстановления волос.</p>
+        <div class="meta-grid">
+          <div class="meta-item"><span>Объём</span><strong>500 мл</strong></div>
+          <div class="meta-item"><span>Назначение</span><strong>Выпрямление</strong></div>
+          <div class="meta-item"><span>Артикул</span><strong>SKUK502</strong></div>
+        </div>
+        <p class="price">6 830 ₽</p>
+        <p class="stock">Наличие и цена правятся в WooCommerce → Товары</p>
+        <a class="btn" href="index.html#partners">Узнать условия для мастеров</a>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Информация о товаре">
+      <button type="button" class="active" data-tab="desc" role="tab" aria-selected="true">Описание</button>
+      <button type="button" data-tab="howto" role="tab" aria-selected="false">Инструкция</button>
+      <button type="button" data-tab="inci" role="tab" aria-selected="false">Состав</button>
+    </div>
+
+    <section class="tab-panel" id="panel-desc" role="tabpanel">
+      <h3>Описание</h3>
+      <p>SINKO STYLING Brazilian Keratin Treatment FM FREE — профессиональный состав для салонной процедуры кератинового выпрямления. Помогает разгладить завиток, уменьшить пушистость и пористость, сделать волосы более прямыми, гладкими и блестящими.</p>
+      <p>Подходит для кудрявых, волнистых, жёстких, пушистых и пористых волос. Только для профессионального применения.</p>
+    </section>
+    <section class="tab-panel" id="panel-howto" role="tabpanel" hidden>
+      <h3>Инструкция</h3>
+      <p>1. Глубокое очищение шампунем Brazilian Keratin Purifying Shampoo.</p>
+      <p>2. Подсушите волосы примерно до 80% и разделите на зоны.</p>
+      <p>3. Нанесите состав с отступом 1–2 см от кожи головы, выдержите 30–50 минут.</p>
+      <p>4. Высушите на 100% и проработайте утюжком 180–230 °C по тест-пряди.</p>
+      <p>5. Смойте тёплой водой и завершите уходом SINKO STYLING.</p>
+    </section>
+    <section class="tab-panel" id="panel-inci" role="tabpanel" hidden>
+      <h3>Состав</h3>
+      <p>Полный INCI заполняется в карточке WooCommerce (атрибут или отдельное поле «Состав») и выводится в этой вкладке. На согласовании макета достаточно структуры блока.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="fine">Образец карточки товара SINKO STYLING для согласования перед тиражированием на каталог.</p>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger?.addEventListener('click', () => nav.classList.toggle('open'));
+    const buttons = [...document.querySelectorAll('.tabs button')];
+    const panels = {
+      desc: document.getElementById('panel-desc'),
+      howto: document.getElementById('panel-howto'),
+      inci: document.getElementById('panel-inci'),
+    };
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+          panel.hidden = key !== btn.dataset.tab;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
