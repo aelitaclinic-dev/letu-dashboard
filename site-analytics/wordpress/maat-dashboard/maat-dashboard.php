@@ -423,7 +423,7 @@ add_action('wp_update_nav_menu_item', function ($menu_id, $item_id, $args) {
 
 function maat_dash_document() {
     $origin = 'https://aelitaclinic-dev.github.io/letu-dashboard/';
-    $version = '20261202-server';
+    $version = '20261214-nov-debt';
     $settings = wp_json_encode(array(
         'purchases' => rest_url('maat/v1/dashboard/purchases'),
         'directOrders' => rest_url('maat/v1/dashboard/direct-orders'),
@@ -441,7 +441,7 @@ function maat_dash_document() {
     echo '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<title>MA Distribution — дашборд</title>';
     echo '<link rel="stylesheet" href="' . esc_url($origin . 'app.css?v=20261119-site') . '">';
-    echo '<link rel="stylesheet" href="' . esc_url($origin . 'purchases.css?v=20261128-leads-review') . '">';
+    echo '<link rel="stylesheet" href="' . esc_url($origin . 'purchases.css?v=20261214-nov-debt') . '">';
     echo '<link rel="stylesheet" href="' . esc_url($origin . 'ozon.css?v=20261116-ozon-ooo') . '">';
     echo '</head><body><header class="top"><h1><a class="brand-home" href="#overview">MA Distribution</a></h1><p id="page-context">Закрытый дашборд</p></header>';
     echo '<nav class="market-nav" aria-label="Площадки"><a href="#overview">Обзор бизнеса</a><a href="#letu">Л’Этуаль</a><a href="#wb/all/summary">Wildberries</a><a href="#ozon/all/summary">Ozon</a><a href="#purchases">Закупки и склад</a><a href="#unit">Юнит-экономика</a><a href="#bank/ooo">Банк ООО</a><a href="#expenses">Расходы ИП / ООО</a><a href="#leads">Оптовые заявки</a><a href="#site">Сайт</a><a href="#dea">DE — ДЕЯ</a></nav>';
