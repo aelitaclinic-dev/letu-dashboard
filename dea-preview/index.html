@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шампунь Moringa — SINKO STYLING</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif; color: #161616; background: #fff; }
+    header { height: 72px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #e8e4de; font-weight: 700; letter-spacing: 0.08em; }
+    main { width: min(720px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 80px; }
+    .photo { height: 620px; background: #f7f5f2; border-radius: 16px; }
+    h1 { font-size: 32px; margin: 18px 0 8px; }
+    .price { font-size: 22px; margin: 0 0 8px; }
+    .short { color: #5e5954; }
+    .cart { display: flex; gap: 10px; align-items: center; margin: 18px 0; }
+    .qty { width: 64px; height: 48px; border: 1px solid #e8e4de; border-radius: 8px; text-align: center; }
+    .single_add_to_cart_button { flex: 1; height: 48px; border: 0; border-radius: 8px; background: #161616; color: #fff; font: 600 15px/1 inherit; cursor: pointer; }
+    p { line-height: 1.5; }
+  </style>
+  <link rel="stylesheet" href="/widget.css">
+</head>
+<body>
+  <header>SINKO STYLING</header>
+  <main>
+    <div class="photo" role="img" aria-label="Шампунь Moringa"></div>
+    <h1>Шампунь Moringa</h1>
+    <p class="price">1 540 ₽</p>
+    <p class="short">500 мл · глубокое очищение</p>
+    <form class="cart" action="#cart">
+      <input class="qty" type="number" value="1" min="1" aria-label="Количество">
+      <button type="submit" class="single_add_to_cart_button button alt">В корзину</button>
+    </form>
+    <p>Локальная проверка чата Деи. Эта страница повторяет карточку товара, чтобы кнопка чата не закрывала «В корзину».</p>
+    <p>Ниже длинный текст, чтобы кнопку можно было прокрутить к нижнему краю экрана и проверить, что чат её не перекрывает.</p>
+    <p>Домашний уход SINKO STYLING. Шампунь для глубокого очищения, без изменения цены и остатка на боевом сайте.</p>
+    <p>Прокрутите карточку так, чтобы «В корзину» оказалась у нижнего края. Кнопка «Дея» должна остаться выше неё.</p>
+  </main>
+  <script>
+    window.sinkoDea = { endpoint: '/api/message' };
+  </script>
+  <script src="/widget.js"></script>
+</body>
+</html>
