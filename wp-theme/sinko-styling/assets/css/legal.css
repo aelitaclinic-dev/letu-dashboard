@@ -1,0 +1,62 @@
+.sinko-legal-main {
+  background: #fff;
+  color: #222;
+  padding: 40px 0 72px;
+}
+
+.sinko-legal-wrap {
+  width: min(800px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.sinko-legal h1 {
+  margin: 0 0 18px;
+  font-family: Montserrat, Manrope, sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.sinko-legal h2 {
+  margin: 28px 0 12px;
+  font-family: Montserrat, Manrope, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sinko-legal p,
+.sinko-legal li {
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3a3a3a;
+}
+
+.sinko-legal p {
+  margin: 0 0 12px;
+}
+
+.sinko-legal ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.sinko-legal li {
+  margin: 0 0 6px;
+}
+
+.sinko-legal a {
+  color: #222;
+  text-underline-offset: 3px;
+}
+
+.sinko-legal__lead {
+  color: #6b645c;
+}
+
+.sinko-legal__source {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #8a8a8a;
+}

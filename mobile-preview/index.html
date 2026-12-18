@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINKO — mobile review</title>
+<link rel="stylesheet" href="home.css">
+<style>
+:root{--header:64px} body{margin:0;font-family:Manrope,sans-serif;background:#fff}
+.wrap{width:min(1200px,calc(100% - 32px));margin:0 auto}
+img{background:#ddd;max-width:100%}
+.top{padding:16px;border-bottom:1px solid #e8e4de;font-weight:700}
+</style>
+<link rel="stylesheet" href="/widget.css">
+</head><body>
+<div class="top">SINKO STYLING — превью мобильных правок</div>
+<section class="color-teaser">
+  <div class="wrap color-teaser__grid">
+    <div class="color-teaser__left"><h2>Продукты окрашивания</h2><p>Широкие палитры и запатентованные составы</p><span class="color-teaser__btn">В каталог</span></div>
+    <div class="color-teaser__right" id="color-mini-slider">
+      <div class="color-teaser__viewport">
+        <div class="color-teaser__track">
+          <article class="color-teaser__card color-teaser__card--aurore"><div class="color-teaser__media"><img src="https://sinkostyling.ru/wp-content/themes/sinko-styling/assets/images/slide-sinko-9-easy-color-690x1056.jpg" width="690" height="1056"></div><div class="color-teaser__caption"><p class="color-teaser__name"><span class="color-teaser__title">[Aurore Blond]</span></p><p class="color-teaser__desc">Перманентный краситель · Натуральный блонд</p><div class="color-teaser__cta-slot"><a class="color-teaser__shades" href="#">Все продукты</a></div></div></article>
+          <article class="color-teaser__card color-teaser__card--portrait"><div class="color-teaser__media"><img src="https://sinkostyling.ru/wp-content/themes/sinko-styling/assets/images/sinko-platinum-portrait-690x1608.jpg" width="690" height="1608" alt="platinum"></div></article>
+          <article class="color-teaser__card color-teaser__card--aeo"><div class="color-teaser__media"><img src="https://sinkostyling.ru/wp-content/themes/sinko-styling/assets/images/slide-aeo-690x1056.jpg" width="690" height="1056"></div><div class="color-teaser__caption"><p class="color-teaser__name"><span class="color-teaser__title">[Australian Essential Oil]</span></p><p class="color-teaser__desc">Перманентный краситель с натуральными маслами</p><div class="color-teaser__cta-slot"><a class="color-teaser__shades" href="#">Все продукты</a></div></div></article>
+          <article class="color-teaser__card color-teaser__card--portrait"><div class="color-teaser__media"><img src="https://sinkostyling.ru/wp-content/themes/sinko-styling/assets/images/sinko-portrait-690x1608.webp" width="690" height="1608" alt="brunette"></div></article>
+          <article class="color-teaser__card color-teaser__card--uv"><div class="color-teaser__media"><img src="https://sinkostyling.ru/wp-content/themes/sinko-styling/assets/images/slide-sinko-ultra-vibrant-v2-690x1056.jpg" width="690" height="1056"></div><div class="color-teaser__caption"><p class="color-teaser__name"><span class="color-teaser__title">[Ultra Vibrant]</span></p><p class="color-teaser__desc">Яркая палитра для творчества и окрашивания</p><div class="color-teaser__cta-slot"><a class="color-teaser__shades" href="#">Все продукты</a></div></div></article>
+          <article class="color-teaser__card color-teaser__card--portrait"><div class="color-teaser__media"><img src="https://sinkostyling.ru/wp-content/themes/sinko-styling/assets/images/sinko-vivid-hair-portrait-690x1608.webp" width="690" height="1608" alt="Яркое окрашивание волос SINKO STYLING"></div></article>
+        </div>
+      </div>
+      <div class="color-teaser__controls">
+        <button type="button" class="color-teaser__nav" data-color-prev>←</button>
+        <button type="button" class="color-teaser__nav" data-color-next>→</button>
+        <span class="color-teaser__line" aria-hidden="true"></span>
+        <div class="color-teaser__dots" data-color-dots role="tablist" aria-label="Слайды" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+<p style="padding:16px;color:#5e5954">Превью: слайдер + чат Дея. На боевой сайт не выкладывалось.</p>
+<script src="home.js"></script>
+<script>
+window.sinkoDea={endpoint:'/api/message'};
+// local mock for preview without PHP
+const _fetch = window.fetch.bind(window);
+window.fetch = async function(url, opts){
+  if(String(url).includes('/api/message')){
+    return new Response(JSON.stringify({
+      session:'preview',
+      messages:['Шампунь для ухода после кератинового выпрямления, 500 мл\nКрем для формирования и фиксации кудрей и локонов, 150 мл\nПитательный кондиционер с аргановым маслом, 500 мл'],
+      suggestions:[
+        'Крем для формирования и фиксации кудрей и локонов, 150 мл',
+        'Шампунь для ухода после кератинового выпрямления, 500 мл',
+        'Питательный кондиционер с аргановым маслом, 500 мл',
+        'Маска интенсивное восстановление, 250 мл',
+        'Спрей термозащита для окрашенных волос, 200 мл'
+      ],
+      products:[]
+    }), {headers:{'Content-Type':'application/json'}});
+  }
+  return _fetch(url, opts);
+};
+</script>
+<script src="/widget.js"></script>
+<script>
+// Open chat with long suggestions for visual QA after short delay
+setTimeout(async()=>{
+  document.querySelector('.sinko-dea__launcher')?.click();
+  await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'уход',session:''})}).then(r=>r.json()).then(data=>{
+    // widget owns its own send; simulate by dispatching through UI
+  });
+  // Type and send via UI
+  const input=document.querySelector('.sinko-dea__input');
+  const form=document.querySelector('.sinko-dea__form');
+  if(input&&form){input.value='уход'; form.requestSubmit();}
+},800);
+</script>
+</body></html>
