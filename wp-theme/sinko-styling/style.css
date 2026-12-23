@@ -1,0 +1,62 @@
+/*
+Theme Name: SINKO STYLING
+Theme URI: https://sinkostyling.ru/
+Description: Лёгкая дочерняя тема Hello Elementor для бренда SINKO STYLING. Главная собирается в Elementor, товары — через WooCommerce.
+Author: SINKO STYLING
+Template: hello-elementor
+Version: 1.7.32
+Text Domain: sinko-styling
+*/
+
+:root {
+  --sinko-ink: #161616;
+  --sinko-muted: #5e5954;
+  --sinko-line: #e8e4de;
+  --sinko-paper: #ffffff;
+  --sinko-well: #f7f5f2;
+}
+
+body {
+  background: var(--sinko-paper);
+  color: var(--sinko-ink);
+  font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.woocommerce ul.products li.product img,
+.woocommerce-page ul.products li.product img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  background: var(--sinko-well);
+}
+
+.woocommerce div.product div.images img {
+  background: var(--sinko-well);
+}
+
+.sinko-product-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+
+.sinko-product-meta .item {
+  border-top: 1px solid var(--sinko-line);
+  padding-top: 10px;
+}
+
+.sinko-product-meta .label {
+  display: block;
+  color: var(--sinko-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  .sinko-product-meta {
+    grid-template-columns: 1fr;
+  }
+}
