@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SINKO STYLING — профессиональная косметика для волос</title>
+  <meta name="description" content="Домашний уход и салонные составы SINKO STYLING. Превью главной для sinkostyling.ru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-words"><span>Sinko</span><small>STYLING</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <div class="drop" id="products-drop">
+          <button class="drop-btn" type="button" aria-expanded="false" aria-controls="products-menu">Продукты</button>
+          <div class="drop-panel" id="products-menu">
+            <a href="#home-care">Домашний уход</a>
+            <a href="#masters">Для мастеров</a>
+            <a href="#care">По потребности волос</a>
+          </div>
+        </div>
+        <a href="#academy">Обучение</a>
+        <a href="#partners">Сотрудничество</a>
+      </nav>
+      <form class="search" role="search">
+        <label class="visually-hidden" for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Поиск</label>
+        <input id="search" type="search" placeholder="Поиск" autocomplete="off">
+      </form>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Первый экран">
+    <img class="hero-photo" src="images/hair-temporary.jpg" alt="Гладкие волосы — баннер SINKO STYLING. Фото заменяется в Elementor.">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">SINKO STYLING</p>
+        <h1>Профессиональная косметика для волос</h1>
+        <p class="lead">Домашний уход и салонные составы для мастеров, салонов и тех, кто выбирает профессиональный результат.</p>
+        <a class="btn light" href="#catalog">Смотреть продукцию</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section band" id="care">
+      <div class="wrap">
+        <p class="kicker">Подбор ухода</p>
+        <h2>Профессиональные решения для ваших волос</h2>
+        <p class="lead">Выберите задачу — откроется подборка из каталога WooCommerce.</p>
+        <div class="care-grid">
+          <a class="care-card" href="#home-care"><strong>Сухость</strong><span>Питание и восстановление</span></a>
+          <a class="care-card" href="#masters"><strong>Пушистость</strong><span>Гладкость и контроль</span></a>
+          <a class="care-card" href="#home-care"><strong>Уход за блондом</strong><span>Блеск и защита</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Продукция</p>
+            <h2>С чего начать</h2>
+          </div>
+          <div class="jumps">
+            <a href="#home-care">Уход</a>
+            <a href="#masters">Для мастеров</a>
+            <a href="product.html">Карточка товара</a>
+          </div>
+        </div>
+
+        <div class="group" id="home-care">
+          <h3>Домашний уход</h3>
+          <div class="grid">
+            <article class="card">
+              <a class="card-media" href="product.html"><img src="images/moringa-500.jpg" alt="Шампунь Moringa, 500 мл"></a>
+              <h3>Шампунь Moringa</h3>
+              <p class="vol">500 мл · глубокое очищение</p>
+              <p class="price">1 540 ₽</p>
+              <div class="card-actions"><a href="product.html">Подробнее</a></div>
+            </article>
+            <article class="card">
+              <a class="card-media" href="product.html"><img src="images/argan-500.jpg" alt="Шампунь Argan, 500 мл"></a>
+              <h3>Шампунь Argan</h3>
+              <p class="vol">500 мл · питание</p>
+              <p class="price">1 540 ₽</p>
+              <div class="card-actions"><a href="product.html">Подробнее</a></div>
+            </article>
+            <article class="card">
+              <a class="card-media" href="product.html"><img src="images/tea-tree-100.jpg" alt="Спрей Tea Tree, 100 мл"></a>
+              <h3>Спрей Tea Tree</h3>
+              <p class="vol">100 мл · несмываемый уход</p>
+              <p class="price">760 ₽</p>
+              <div class="card-actions"><a href="product.html">Подробнее</a></div>
+            </article>
+            <article class="card">
+              <div class="card-media"><img src="images/placeholder-argan-250.svg" alt="Шампунь Argan, 250 мл"></div>
+              <h3>Шампунь Argan</h3>
+              <p class="vol">250 мл · питание</p>
+              <p class="price">1 050 ₽</p>
+              <div class="card-actions"><a href="product.html">Подробнее</a></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group" id="masters" style="margin-top:48px">
+          <h3>Для мастеров</h3>
+          <div class="grid">
+            <article class="card">
+              <a class="card-media" href="product.html"><img src="images/fm-free-500.png" alt="FM FREE кератин, 500 мл"></a>
+              <h3>FM FREE — кератин</h3>
+              <p class="vol">500 мл · Brazilian Keratin</p>
+              <p class="price">6 830 ₽</p>
+              <div class="card-actions">
+                <a href="product.html">Подробнее</a>
+                <a href="#partners">Условия для мастеров</a>
+              </div>
+            </article>
+            <article class="card">
+              <a class="card-media" href="product.html"><img src="images/curly-front.jpg" alt="Healthy Curly S1/S2"></a>
+              <h3>Healthy Curly S1/S2</h3>
+              <p class="vol">2 × 800 мл · завивка</p>
+              <p class="price">3 300 ₽</p>
+              <div class="card-actions"><a href="product.html">Подробнее</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="academy">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Обучение</p>
+          <h2>Академия SINKO STYLING</h2>
+          <p class="lead">Практические курсы для мастеров по кератиновому выпрямлению, ботоксу, нанопластике и биозавивке.</p>
+          <a class="btn" href="https://proestel.ru/courses/">Смотреть программы</a>
+        </div>
+        <div class="panel">
+          <p class="kicker">Ведущий</p>
+          <h3>Валерий Романовский</h3>
+          <ul class="courses">
+            <li>Кератиновое выпрямление</li>
+            <li>Ботокс</li>
+            <li>Нанопластика</li>
+            <li>Биозавивка</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Сотрудничество</p>
+          <h2>Сотрудничество с SINKO STYLING</h2>
+          <p class="lead">Оптовые условия для мастеров, салонов и магазинов. Заявка уходит в Битрикс24.</p>
+          <a class="btn" href="#lead-form">Узнать оптовые условия</a>
+        </div>
+        <div class="panel" id="lead-form">
+          <h3>Форма заявки</h3>
+          <p class="lead" style="margin-bottom:0">На WordPress здесь будет форма Elementor / Fluent Forms с полями имя, телефон, город и роль.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-words"><span>Sinko</span><small>STYLING</small></span>
+      </a>
+      <nav aria-label="Нижнее меню">
+        <a href="#catalog">Продукция</a>
+        <a href="#academy">Обучение</a>
+        <a href="#partners">Сотрудничество</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div id="contacts">
+        <a href="tel:+79254920163">+7 (925) 492-01-63</a>
+        <a href="mailto:prokerastase@yandex.ru">prokerastase@yandex.ru</a>
+        <p class="fine">Контакты правятся в админке WordPress.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    const drop = document.getElementById('products-drop');
+    burger?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    drop?.querySelector('.drop-btn')?.addEventListener('click', () => {
+      drop.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
