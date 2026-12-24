@@ -1,0 +1,28 @@
+name: Ежедневный отчёт Деи
+
+# 09:00 Москвы = 06:00 UTC. Запрос wp-cron.php запускает отчёт даже без посетителей сайта.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Запустить WP-Cron на обоих сайтах
+        run: |
+          set -euo pipefail
+          for host in maat-impera.ru sinkostyling.ru; do
+            code=$(curl -sS -o /tmp/dea-cron-"$host".out -w "%{http_code}" \
+              -H "Cookie: beget=begetok" \
+              -A "sinko-dea-daily-report" \
+              "https://${host}/wp-cron.php?doing_wp_cron")
+            echo "$host $code"
+            test "$code" = "200" -o "$code" = "204"
+          done

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SINKO Дея
  * Description: Подключает чат Деи на витрине. Цены, остатки, тексты и заказы не меняет. Профиль сайта задаётся константой SINKO_DEA_PROFILE.
- * Version: 1.4.1
+ * Version: 1.4.2
  * Author: SINKO STYLING
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -23,7 +23,7 @@ add_action('wp_enqueue_scripts', 'sinko_dea_enqueue');
 add_action('rest_api_init', 'sinko_dea_register_routes');
 
 function sinko_dea_enqueue() {
-    $version = '1.4.1';
+    $version = '1.4.2';
     $profile = sinko_dea_profile();
     wp_enqueue_style('sinko-dea', plugins_url('assets/widget.css', __FILE__), array(), $version);
     wp_enqueue_script('sinko-dea', plugins_url('assets/widget.js', __FILE__), array(), $version, true);

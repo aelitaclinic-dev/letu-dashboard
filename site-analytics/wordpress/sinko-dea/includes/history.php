@@ -40,21 +40,158 @@ function sinko_dea_history_read() {
     return sinko_dea_history_empty_store();
 }
 
+function sinko_dea_history_errors_option_key() {
+    return 'sinko_dea_history_errors_v1';
+}
+
+function sinko_dea_history_pending_option_key() {
+    return 'sinko_dea_history_pending_v1';
+}
+
+function sinko_dea_history_text_is_test($text) {
+    $text = (string) $text;
+    if (function_exists('mb_stripos')) {
+        return mb_stripos($text, 'тест', 0, 'UTF-8') !== false;
+    }
+    return stripos($text, 'тест') !== false || strpos($text, 'ТЕСТ') !== false || strpos($text, 'Тест') !== false;
+}
+
+function sinko_dea_history_dialog_is_test($dialog) {
+    $dialog = is_array($dialog) ? $dialog : array();
+    if (!empty($dialog['is_test'])) {
+        return true;
+    }
+    if (!empty($dialog['customer_id']) && function_exists('sinko_dea_crm_get_customer')) {
+        $card = sinko_dea_crm_get_customer($dialog['customer_id']);
+        if (is_array($card) && !empty($card['is_test'])) {
+            return true;
+        }
+    }
+    $messages = isset($dialog['messages']) && is_array($dialog['messages']) ? $dialog['messages'] : array();
+    foreach ($messages as $message) {
+        if (!is_array($message) || empty($message['role']) || $message['role'] !== 'visitor') {
+            continue;
+        }
+        if (sinko_dea_history_text_is_test(isset($message['text']) ? $message['text'] : '')) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function sinko_dea_history_write($store) {
     $store = sinko_dea_history_normalize($store);
+    if (!empty($GLOBALS['sinko_dea_history_fail_writes'])) {
+        $left = (int) $GLOBALS['sinko_dea_history_fail_writes'];
+        if ($left > 0) {
+            $GLOBALS['sinko_dea_history_fail_writes'] = $left - 1;
+            return false;
+        }
+    }
     if (defined('ABSPATH') && function_exists('update_option')) {
         if (function_exists('get_option') && get_option(sinko_dea_history_option_key(), null) === null && function_exists('add_option')) {
             add_option(sinko_dea_history_option_key(), $store, '', false);
-            return true;
+        } else {
+            update_option(sinko_dea_history_option_key(), $store, false);
         }
-        update_option(sinko_dea_history_option_key(), $store, false);
-        return true;
+        $saved = sinko_dea_history_read();
+        return wp_json_encode($saved['dialogs']) === wp_json_encode($store['dialogs']);
     }
     if (!empty($GLOBALS['sinko_dea_history_memory'])) {
         $GLOBALS['sinko_dea_history_memory_store'] = $store;
+        $saved = sinko_dea_history_read();
+        return json_encode($saved['dialogs']) === json_encode($store['dialogs']);
+    }
+    return false;
+}
+
+function sinko_dea_history_errors_read() {
+    if (defined('ABSPATH') && function_exists('get_option')) {
+        $data = get_option(sinko_dea_history_errors_option_key(), array());
+        return is_array($data) ? $data : array();
+    }
+    if (!empty($GLOBALS['sinko_dea_history_memory'])) {
+        if (!isset($GLOBALS['sinko_dea_history_errors']) || !is_array($GLOBALS['sinko_dea_history_errors'])) {
+            $GLOBALS['sinko_dea_history_errors'] = array();
+        }
+        return $GLOBALS['sinko_dea_history_errors'];
+    }
+    return array();
+}
+
+function sinko_dea_history_errors_write($log) {
+    $log = is_array($log) ? array_values($log) : array();
+    if (count($log) > 300) {
+        $log = array_slice($log, -300);
+    }
+    if (defined('ABSPATH') && function_exists('update_option')) {
+        if (function_exists('get_option') && get_option(sinko_dea_history_errors_option_key(), null) === null && function_exists('add_option')) {
+            add_option(sinko_dea_history_errors_option_key(), $log, '', false);
+            return true;
+        }
+        update_option(sinko_dea_history_errors_option_key(), $log, false);
+        return true;
+    }
+    if (!empty($GLOBALS['sinko_dea_history_memory'])) {
+        $GLOBALS['sinko_dea_history_errors'] = $log;
         return true;
     }
     return false;
+}
+
+function sinko_dea_history_error_append($entry) {
+    $entry = is_array($entry) ? $entry : array();
+    $safe = array(
+        'at' => isset($entry['at']) ? (string) $entry['at'] : gmdate('c'),
+        'session_id' => isset($entry['session_id']) ? preg_replace('/[^a-f0-9]/', '', (string) $entry['session_id']) : '',
+        'reason' => isset($entry['reason']) ? (string) $entry['reason'] : 'write',
+        'attempts' => isset($entry['attempts']) ? (int) $entry['attempts'] : 0,
+        'pending' => !empty($entry['pending']),
+    );
+    $log = sinko_dea_history_errors_read();
+    $log[] = $safe;
+    sinko_dea_history_errors_write($log);
+    return $safe;
+}
+
+function sinko_dea_history_pending_read() {
+    if (defined('ABSPATH') && function_exists('get_option')) {
+        $data = get_option(sinko_dea_history_pending_option_key(), array());
+        return is_array($data) ? $data : array();
+    }
+    if (!empty($GLOBALS['sinko_dea_history_memory'])) {
+        if (!isset($GLOBALS['sinko_dea_history_pending']) || !is_array($GLOBALS['sinko_dea_history_pending'])) {
+            $GLOBALS['sinko_dea_history_pending'] = array();
+        }
+        return $GLOBALS['sinko_dea_history_pending'];
+    }
+    return array();
+}
+
+function sinko_dea_history_pending_write($items) {
+    $items = is_array($items) ? array_values($items) : array();
+    if (count($items) > 200) {
+        $items = array_slice($items, -200);
+    }
+    if (defined('ABSPATH') && function_exists('update_option')) {
+        if (function_exists('get_option') && get_option(sinko_dea_history_pending_option_key(), null) === null && function_exists('add_option')) {
+            add_option(sinko_dea_history_pending_option_key(), $items, '', false);
+            return true;
+        }
+        update_option(sinko_dea_history_pending_option_key(), $items, false);
+        return true;
+    }
+    if (!empty($GLOBALS['sinko_dea_history_memory'])) {
+        $GLOBALS['sinko_dea_history_pending'] = $items;
+        return true;
+    }
+    return false;
+}
+
+function sinko_dea_history_pending_push($item) {
+    $items = sinko_dea_history_pending_read();
+    $items[] = $item;
+    return sinko_dea_history_pending_write($items);
 }
 
 function sinko_dea_history_reset() {
@@ -168,6 +305,72 @@ function sinko_dea_history_record_turn($session_id, $visitor_text, $bot_messages
     if ($session_id === '' || !preg_match('/^[a-f0-9]{32}$/', $session_id)) {
         return array('ok' => false, 'reason' => 'session');
     }
+    $last = array('ok' => false, 'reason' => 'write', 'session_id' => $session_id);
+    for ($attempt = 1; $attempt <= 3; $attempt++) {
+        $last = sinko_dea_history_record_turn_once($session_id, $visitor_text, $bot_messages, $state);
+        if (!empty($last['ok'])) {
+            $last['attempts'] = $attempt;
+            if (empty($GLOBALS['sinko_dea_history_flushing'])) {
+                sinko_dea_history_flush_pending();
+            }
+            return $last;
+        }
+        if ($attempt < 3) {
+            usleep(80000);
+        }
+    }
+    sinko_dea_history_pending_push(array(
+        'session_id' => $session_id,
+        'visitor_text' => sinko_dea_history_clip($visitor_text),
+        'bot_messages' => is_array($bot_messages) ? $bot_messages : array(),
+        'state' => is_array($state) ? $state : array(),
+        'queued_at' => gmdate('c'),
+    ));
+    sinko_dea_history_error_append(array(
+        'session_id' => $session_id,
+        'reason' => isset($last['reason']) ? $last['reason'] : 'write',
+        'attempts' => 3,
+        'pending' => true,
+    ));
+    $last['attempts'] = 3;
+    $last['pending'] = true;
+    return $last;
+}
+
+function sinko_dea_history_flush_pending() {
+    if (!empty($GLOBALS['sinko_dea_history_flushing'])) {
+        return 0;
+    }
+    $GLOBALS['sinko_dea_history_flushing'] = true;
+    $pending = sinko_dea_history_pending_read();
+    $left = array();
+    $saved = 0;
+    foreach ($pending as $item) {
+        if (!is_array($item) || empty($item['session_id'])) {
+            continue;
+        }
+        $result = sinko_dea_history_record_turn_once(
+            $item['session_id'],
+            isset($item['visitor_text']) ? $item['visitor_text'] : '',
+            isset($item['bot_messages']) ? $item['bot_messages'] : array(),
+            isset($item['state']) ? $item['state'] : array()
+        );
+        if (!empty($result['ok'])) {
+            $saved++;
+            continue;
+        }
+        $left[] = $item;
+    }
+    sinko_dea_history_pending_write($left);
+    $GLOBALS['sinko_dea_history_flushing'] = false;
+    return $saved;
+}
+
+function sinko_dea_history_record_turn_once($session_id, $visitor_text, $bot_messages, $state = array()) {
+    $session_id = preg_replace('/[^a-f0-9]/', '', strtolower((string) $session_id));
+    if ($session_id === '' || !preg_match('/^[a-f0-9]{32}$/', $session_id)) {
+        return array('ok' => false, 'reason' => 'session');
+    }
     $locked = sinko_dea_history_lock();
     if (!$locked) {
         return array('ok' => false, 'reason' => 'lock', 'session_id' => $session_id);
@@ -240,10 +443,16 @@ function sinko_dea_history_record_turn($session_id, $visitor_text, $bot_messages
     $dialog['updated_at'] = $clock['at'];
     $dialog['updated_date'] = $clock['date'];
     $dialog['updated_time'] = $clock['time'];
+    if (sinko_dea_history_text_is_test($visitor_text) || sinko_dea_history_dialog_is_test($dialog)) {
+        $dialog['is_test'] = true;
+    }
     $store['dialogs'][$session_id] = $dialog;
     $ok = sinko_dea_history_write($store);
     sinko_dea_history_unlock();
-    return array('ok' => $ok, 'session_id' => $session_id, 'messages' => count($dialog['messages']), 'locked' => true);
+    if (!$ok) {
+        return array('ok' => false, 'reason' => 'write', 'session_id' => $session_id, 'locked' => true);
+    }
+    return array('ok' => true, 'session_id' => $session_id, 'messages' => count($dialog['messages']), 'locked' => true);
 }
 
 function sinko_dea_history_list() {
@@ -280,7 +489,7 @@ function sinko_dea_history_admin_page() {
             return;
         }
         echo '<p><a href="' . esc_url(admin_url('admin.php?page=sinko-dea-dialogs')) . '">К списку</a></p>';
-        echo '<p>Сессия: ' . esc_html($dialog['session_id']) . '</p>';
+        echo '<p>Сессия: ' . esc_html($dialog['session_id']) . (!empty($dialog['is_test']) || sinko_dea_history_dialog_is_test($dialog) ? ' · ТЕСТ' : '') . '</p>';
         echo '<p>Сайт: ' . esc_html(isset($dialog['site']) ? $dialog['site'] : '') . ' · источник: ' . esc_html(isset($dialog['source']) ? $dialog['source'] : '') . '</p>';
         echo '<p>Начало: ' . esc_html((isset($dialog['created_date']) ? $dialog['created_date'] : '') . ' ' . (isset($dialog['created_time']) ? $dialog['created_time'] : '')) . '</p>';
         echo '<p>Потребности: ' . esc_html(isset($dialog['needs']) && $dialog['needs'] !== '' ? $dialog['needs'] : 'не указаны') . '</p>';
@@ -320,6 +529,24 @@ function sinko_dea_history_admin_page() {
         echo '<td>' . esc_html((isset($dialog['updated_date']) ? $dialog['updated_date'] : '') . ' ' . (isset($dialog['updated_time']) ? $dialog['updated_time'] : '')) . '</td>';
         echo '<td>' . esc_html((string) $count) . '</td>';
         echo '<td>' . esc_html($contacts) . '</td></tr>';
+    }
+    echo '</tbody></table>';
+    $errors = array_reverse(sinko_dea_history_errors_read());
+    echo '<h2>Журнал ошибок записи</h2>';
+    if (!$errors) {
+        echo '<p>Ошибок записи нет.</p></div>';
+        return;
+    }
+    echo '<table class="widefat"><thead><tr><th>Время</th><th>Сессия</th><th>Причина</th><th>Попытки</th><th>Очередь</th></tr></thead><tbody>';
+    foreach ($errors as $entry) {
+        if (!is_array($entry)) {
+            continue;
+        }
+        echo '<tr><td>' . esc_html(isset($entry['at']) ? $entry['at'] : '') . '</td>';
+        echo '<td>' . esc_html(isset($entry['session_id']) ? $entry['session_id'] : '') . '</td>';
+        echo '<td>' . esc_html(isset($entry['reason']) ? $entry['reason'] : '') . '</td>';
+        echo '<td>' . esc_html(isset($entry['attempts']) ? (string) $entry['attempts'] : '') . '</td>';
+        echo '<td>' . esc_html(!empty($entry['pending']) ? 'сохранено для повтора' : '') . '</td></tr>';
     }
     echo '</tbody></table></div>';
 }

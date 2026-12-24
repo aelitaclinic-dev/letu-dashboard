@@ -2291,7 +2291,7 @@ function sinko_dea_http_json($url) {
             'redirection' => 3,
             'headers' => array(
                 'Accept' => 'application/json',
-                'User-Agent' => 'sinko-dea/1.4.1',
+                'User-Agent' => 'sinko-dea/1.4.2',
                 'Cookie' => 'beget=begetok',
             ),
         ));
@@ -2307,7 +2307,7 @@ function sinko_dea_http_json($url) {
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 20,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_HTTPHEADER => array('Accept: application/json', 'Cookie: beget=begetok', 'User-Agent: sinko-dea/1.4.1'),
+        CURLOPT_HTTPHEADER => array('Accept: application/json', 'Cookie: beget=begetok', 'User-Agent: sinko-dea/1.4.2'),
     ));
     $body = curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);

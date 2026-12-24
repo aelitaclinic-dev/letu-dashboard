@@ -353,6 +353,9 @@ function sinko_dea_ingest_wholesale_lead($payload) {
     );
     $crm = new Sinko_Dea_Own_Crm();
     $result = $crm->submit($lead);
+    if (function_exists('sinko_dea_form_log_append')) {
+        sinko_dea_form_log_append($payload, $result);
+    }
     if (empty($result['recorded']) || empty($result['id'])) {
         return $result;
     }

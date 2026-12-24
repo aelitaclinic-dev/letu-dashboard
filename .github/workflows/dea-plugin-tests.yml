@@ -1,0 +1,36 @@
+name: Тесты плагина Деи
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'cursor/**'
+
+permissions:
+  contents: read
+
+jobs:
+  dea:
+    name: PHP, JavaScript, CRM и история диалогов
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: mbstring, json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Проверить синтаксис PHP
+        run: |
+          php -l site-analytics/wordpress/sinko-dea/sinko-dea.php
+          for file in site-analytics/wordpress/sinko-dea/includes/*.php; do
+            php -l "$file"
+          done
+      - name: Запустить проверки CRM, истории и ежедневного отчёта
+        run: php tests/dea-plugin.test.php
+      - name: Запустить проверки виджета
+        run: node tests/dea-widget.test.cjs

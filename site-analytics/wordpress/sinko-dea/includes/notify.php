@@ -137,6 +137,15 @@ function sinko_dea_notify_mail_headers() {
     return $headers;
 }
 
+function sinko_dea_notify_smtp_ready() {
+    if (!defined('SINKO_DEA_SMTP_USER') || !defined('SINKO_DEA_SMTP_PASS')) {
+        return false;
+    }
+    $user = trim((string) SINKO_DEA_SMTP_USER);
+    $pass = (string) SINKO_DEA_SMTP_PASS;
+    return $user !== '' && $pass !== '';
+}
+
 function sinko_dea_notify_phpmailer($phpmailer) {
     if (empty($GLOBALS['sinko_dea_mail_sending']) || !is_object($phpmailer)) {
         return;
@@ -149,12 +158,109 @@ function sinko_dea_notify_phpmailer($phpmailer) {
     $phpmailer->FromName = 'Dea';
     $phpmailer->Sender = $from;
     $phpmailer->CharSet = 'UTF-8';
+    $site = function_exists('sinko_dea_source') ? sinko_dea_source() : '';
+    if ($site === '' && strpos($from, '@') !== false) {
+        $site = substr(strrchr($from, '@'), 1);
+    }
+    if ($site !== '' && empty($phpmailer->MessageID)) {
+        $phpmailer->MessageID = '<dea.' . bin2hex(random_bytes(8)) . '@' . $site . '>';
+    }
+    if (sinko_dea_notify_smtp_ready() && method_exists($phpmailer, 'isSMTP')) {
+        $phpmailer->isSMTP();
+        $phpmailer->Host = defined('SINKO_DEA_SMTP_HOST') && SINKO_DEA_SMTP_HOST !== '' ? (string) SINKO_DEA_SMTP_HOST : 'smtp.beget.com';
+        $phpmailer->Port = defined('SINKO_DEA_SMTP_PORT') ? (int) SINKO_DEA_SMTP_PORT : 465;
+        $phpmailer->SMTPAuth = true;
+        $phpmailer->SMTPSecure = defined('SINKO_DEA_SMTP_SECURE') && SINKO_DEA_SMTP_SECURE !== '' ? (string) SINKO_DEA_SMTP_SECURE : 'ssl';
+        $phpmailer->Username = (string) SINKO_DEA_SMTP_USER;
+        $phpmailer->Password = (string) SINKO_DEA_SMTP_PASS;
+    }
     if (method_exists($phpmailer, 'clearReplyTos')) {
         $phpmailer->clearReplyTos();
     }
     if (method_exists($phpmailer, 'addReplyTo')) {
         $phpmailer->addReplyTo($from, 'Dea');
     }
+    $GLOBALS['sinko_dea_mail_transport'] = array(
+        'mailer' => isset($phpmailer->Mailer) ? (string) $phpmailer->Mailer : '',
+        'smtp_auth' => !empty($phpmailer->SMTPAuth),
+        'host_set' => !empty($phpmailer->Host),
+    );
+}
+
+function sinko_dea_form_log_option_key() {
+    return 'sinko_dea_form_log_v1';
+}
+
+function sinko_dea_form_log_read() {
+    if (defined('ABSPATH') && function_exists('get_option')) {
+        $data = get_option(sinko_dea_form_log_option_key(), array());
+        return is_array($data) ? $data : array();
+    }
+    if (!empty($GLOBALS['sinko_dea_form_memory'])) {
+        if (!isset($GLOBALS['sinko_dea_form_log']) || !is_array($GLOBALS['sinko_dea_form_log'])) {
+            $GLOBALS['sinko_dea_form_log'] = array();
+        }
+        return $GLOBALS['sinko_dea_form_log'];
+    }
+    return array();
+}
+
+function sinko_dea_form_log_write($log) {
+    $log = is_array($log) ? array_values($log) : array();
+    if (count($log) > 1000) {
+        $log = array_slice($log, -1000);
+    }
+    if (defined('ABSPATH') && function_exists('update_option')) {
+        if (function_exists('get_option') && get_option(sinko_dea_form_log_option_key(), null) === null && function_exists('add_option')) {
+            add_option(sinko_dea_form_log_option_key(), $log, '', false);
+            return true;
+        }
+        update_option(sinko_dea_form_log_option_key(), $log, false);
+        return true;
+    }
+    if (!empty($GLOBALS['sinko_dea_form_memory'])) {
+        $GLOBALS['sinko_dea_form_log'] = $log;
+        return true;
+    }
+    return false;
+}
+
+function sinko_dea_form_payload_is_test($payload) {
+    $payload = is_array($payload) ? $payload : array();
+    $blob = '';
+    foreach (array('name', 'first_name', 'last_name', 'message', 'interest', 'email') as $key) {
+        if (!empty($payload[$key]) && !is_array($payload[$key])) {
+            $blob .= ' ' . $payload[$key];
+        }
+    }
+    if (function_exists('sinko_dea_history_text_is_test')) {
+        return sinko_dea_history_text_is_test($blob);
+    }
+    return strpos($blob, 'ТЕСТ') !== false || strpos($blob, 'Тест') !== false || strpos($blob, 'тест') !== false;
+}
+
+function sinko_dea_form_log_append($payload, $result = array()) {
+    $payload = is_array($payload) ? $payload : array();
+    $result = is_array($result) ? $result : array();
+    $clock = function_exists('sinko_dea_history_clock') ? sinko_dea_history_clock() : array('date' => gmdate('Y-m-d'), 'at' => gmdate('c'));
+    $is_test = sinko_dea_form_payload_is_test($payload);
+    if (!$is_test && !empty($result['customer']['is_test'])) {
+        $is_test = true;
+    }
+    $entry = array(
+        'at' => isset($clock['at']) ? $clock['at'] : gmdate('c'),
+        'date' => isset($clock['date']) ? $clock['date'] : gmdate('Y-m-d'),
+        'site' => isset($payload['site']) ? (string) $payload['site'] : (function_exists('sinko_dea_source') ? sinko_dea_source() : ''),
+        'source_channel' => isset($payload['source_channel']) ? (string) $payload['source_channel'] : 'форма обратной связи',
+        'submission_id' => isset($payload['submission_id']) ? (string) $payload['submission_id'] : '',
+        'is_test' => $is_test,
+        'duplicate' => !empty($result['duplicate']) || !empty($result['replay']),
+        'recorded' => !empty($result['recorded']),
+    );
+    $log = sinko_dea_form_log_read();
+    $log[] = $entry;
+    sinko_dea_form_log_write($log);
+    return $entry;
 }
 
 function sinko_dea_notify_mail_error() {
@@ -357,6 +463,7 @@ function sinko_dea_ingest_feedback_lead($payload) {
     );
     $crm = new Sinko_Dea_Own_Crm();
     $result = $crm->submit($lead);
+    sinko_dea_form_log_append($payload, $result);
     if (!empty($result['recorded']) && !empty($result['id']) && $submission_id !== '' && function_exists('sinko_dea_qual_apply')) {
         sinko_dea_qual_apply($result['id'], array(
             'submission_id' => $submission_id,
