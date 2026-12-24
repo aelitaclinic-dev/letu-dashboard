@@ -557,8 +557,20 @@ function sinko_dea_product_directions($product) {
     return array_values(array_unique($dirs));
 }
 
+function sinko_dea_array_value($value) {
+    if (is_array($value)) {
+        return $value;
+    }
+    if (is_object($value)) {
+        $converted = json_decode(json_encode($value), true);
+        return is_array($converted) ? $converted : array();
+    }
+    return array();
+}
+
 function sinko_dea_normalize_product($raw, $store) {
-    $prices = isset($raw['prices']) && is_array($raw['prices']) ? $raw['prices'] : array();
+    $raw = sinko_dea_array_value($raw);
+    $prices = sinko_dea_array_value(isset($raw['prices']) ? $raw['prices'] : array());
     $minor = isset($prices['currency_minor_unit']) ? (int) $prices['currency_minor_unit'] : 0;
     $amount = isset($prices['price']) ? (float) $prices['price'] : 0;
     if ($minor > 0) {
@@ -567,9 +579,11 @@ function sinko_dea_normalize_product($raw, $store) {
     $short = trim(html_entity_decode(strip_tags(isset($raw['short_description']) ? $raw['short_description'] : ''), ENT_QUOTES, 'UTF-8'));
     $categories = array();
     $category_urls = array();
-    if (!empty($raw['categories']) && is_array($raw['categories'])) {
-        foreach ($raw['categories'] as $category) {
-            if (!is_array($category) || empty($category['name'])) {
+    $raw_categories = sinko_dea_array_value(isset($raw['categories']) ? $raw['categories'] : array());
+    if ($raw_categories) {
+        foreach ($raw_categories as $category) {
+            $category = sinko_dea_array_value($category);
+            if (empty($category['name'])) {
                 continue;
             }
             $name = html_entity_decode($category['name'], ENT_QUOTES, 'UTF-8');
@@ -582,9 +596,11 @@ function sinko_dea_normalize_product($raw, $store) {
         }
     }
     $brands = array();
-    if (!empty($raw['attributes']) && is_array($raw['attributes'])) {
-        foreach ($raw['attributes'] as $attribute) {
-            if (!is_array($attribute)) {
+    $raw_attributes = sinko_dea_array_value(isset($raw['attributes']) ? $raw['attributes'] : array());
+    if ($raw_attributes) {
+        foreach ($raw_attributes as $attribute) {
+            $attribute = sinko_dea_array_value($attribute);
+            if (!$attribute) {
                 continue;
             }
             $taxonomy = isset($attribute['taxonomy']) ? (string) $attribute['taxonomy'] : '';
@@ -592,17 +608,19 @@ function sinko_dea_normalize_product($raw, $store) {
             if ($taxonomy !== 'pa_brand' && $attr_name !== 'Бренд') {
                 continue;
             }
-            if (empty($attribute['terms']) || !is_array($attribute['terms'])) {
+            $terms = sinko_dea_array_value(isset($attribute['terms']) ? $attribute['terms'] : array());
+            if (!$terms) {
                 continue;
             }
-            foreach ($attribute['terms'] as $term) {
-                if (is_array($term) && !empty($term['name'])) {
+            foreach ($terms as $term) {
+                $term = sinko_dea_array_value($term);
+                if (!empty($term['name'])) {
                     $brands[] = html_entity_decode((string) $term['name'], ENT_QUOTES, 'UTF-8');
                 }
             }
         }
     }
-    $stock = isset($raw['stock_availability']) && is_array($raw['stock_availability']) ? $raw['stock_availability'] : array();
+    $stock = sinko_dea_array_value(isset($raw['stock_availability']) ? $raw['stock_availability'] : array());
     $name = html_entity_decode(isset($raw['name']) ? $raw['name'] : '', ENT_QUOTES, 'UTF-8');
     $sku = isset($raw['sku']) ? (string) $raw['sku'] : '';
     $product = array(

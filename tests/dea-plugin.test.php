@@ -51,6 +51,25 @@ $plugin = file_get_contents($root . '/sinko-dea.php');
 dea_assert(strpos($plugin, 'Version: 1.4.2') !== false, 'plugin header is 1.4.2');
 dea_assert(strpos($plugin, "\$version = '1.4.2'") !== false, 'asset version is 1.4.2');
 
+$object_product = sinko_dea_normalize_product(array(
+    'id' => 15,
+    'name' => 'Шампунь тест',
+    'sku' => 'SKU-1',
+    'permalink' => 'https://sinkostyling.ru/product/test/',
+    'prices' => (object) array('price' => '1970', 'currency_minor_unit' => 0),
+    'stock_availability' => (object) array('text' => '4 в наличии'),
+    'is_in_stock' => true,
+    'categories' => array((object) array('name' => 'Шампуни', 'slug' => 'shampuni')),
+), 'https://sinkostyling.ru');
+dea_assert((int) $object_product['price_rub'] === 1970, 'catalog keeps the retail price when Store API returns price objects');
+dea_assert($object_product['stock_text'] === '4 в наличии', 'catalog keeps stock text when Store API returns stock objects');
+$minor_product = sinko_dea_normalize_product(array(
+    'name' => 'Шампунь MAAT',
+    'prices' => (object) array('price' => '182000', 'currency_minor_unit' => 2),
+    'is_in_stock' => true,
+), 'https://maat-impera.ru');
+dea_assert((int) $minor_product['price_rub'] === 1820, 'catalog converts minor currency units from object prices');
+
 $crm = new Sinko_Dea_Own_Crm();
 $lead = $crm->submit(array(
     'name' => 'Анна',
