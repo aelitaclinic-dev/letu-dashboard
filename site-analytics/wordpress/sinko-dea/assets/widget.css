@@ -1,0 +1,503 @@
+#sinko-dea {
+  --sinko-dea-ink: #161616;
+  --sinko-dea-muted: #5e5954;
+  --sinko-dea-line: #e8e4de;
+  --sinko-dea-paper: #ffffff;
+  --sinko-dea-well: #f7f5f2;
+  --sinko-dea-lift: 0px;
+  --sinko-dea-vvh: 100dvh;
+  --sinko-dea-vv-bottom: 0px;
+  font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--sinko-dea-ink);
+}
+
+#sinko-dea button {
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.sinko-dea__launcher {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom) + var(--sinko-dea-vv-bottom) + var(--sinko-dea-lift));
+  z-index: 100000;
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--sinko-dea-ink) !important;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  box-shadow: 0 8px 20px rgba(22, 22, 22, 0.18);
+  cursor: pointer;
+}
+
+.sinko-dea__launcher svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.sinko-dea__invite {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(74px + env(safe-area-inset-bottom) + var(--sinko-dea-vv-bottom) + var(--sinko-dea-lift));
+  z-index: 100000;
+  width: min(260px, calc(100vw - 74px));
+  max-width: 260px;
+  box-sizing: border-box;
+  background: var(--sinko-dea-paper);
+  color: var(--sinko-dea-ink);
+  border: 1px solid var(--sinko-dea-line);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(22, 22, 22, 0.12);
+  padding: 12px 32px 12px 14px;
+}
+
+.sinko-dea__invite[hidden],
+.sinko-dea__panel[hidden],
+.sinko-dea__fields[hidden] {
+  display: none !important;
+}
+
+.sinko-dea__invite-text,
+.sinko-dea__invite-sign {
+  margin: 0;
+}
+
+.sinko-dea__invite-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sinko-dea__invite-sign {
+  margin-top: 6px;
+  color: var(--sinko-dea-muted);
+  font-size: 12px;
+}
+
+.sinko-dea__invite-close,
+.sinko-dea__close,
+.sinko-dea__fold,
+.sinko-dea__send,
+.sinko-dea__suggest,
+.sinko-dea__fields button {
+  font-family: inherit;
+}
+
+.sinko-dea__invite-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50%;
+  background: transparent !important;
+  color: var(--sinko-dea-ink) !important;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sinko-dea__panel {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom) + var(--sinko-dea-vv-bottom) + var(--sinko-dea-lift));
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 24px));
+  height: min(680px, calc(var(--sinko-dea-vvh) - 24px - env(safe-area-inset-bottom)));
+  max-height: calc(var(--sinko-dea-vvh) - 24px);
+  box-sizing: border-box;
+  background: var(--sinko-dea-paper);
+  color: var(--sinko-dea-ink);
+  border: 1px solid var(--sinko-dea-line);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(22, 22, 22, 0.16);
+  overflow: hidden;
+}
+
+.sinko-dea__launcher:focus-visible,
+.sinko-dea__send:focus-visible,
+.sinko-dea__close:focus-visible,
+.sinko-dea__fold:focus-visible,
+.sinko-dea__invite-close:focus-visible,
+.sinko-dea__suggest:focus-visible {
+  outline: 2px solid #161616;
+  outline-offset: 3px;
+}
+
+.sinko-dea__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 12px 10px 12px 14px;
+  border-bottom: 1px solid var(--sinko-dea-line);
+  background: var(--sinko-dea-well);
+}
+
+.sinko-dea__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.sinko-dea__subtitle {
+  margin: 2px 0 0;
+  color: var(--sinko-dea-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.sinko-dea__tools {
+  display: flex;
+  gap: 2px;
+}
+
+.sinko-dea__close,
+.sinko-dea__fold {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sinko-dea-ink) !important;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sinko-dea__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sinko-dea__log {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sinko-dea__msg {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sinko-dea__msg--bot {
+  align-self: flex-start;
+  background: var(--sinko-dea-well);
+}
+
+.sinko-dea__msg--user {
+  align-self: flex-end;
+  background: var(--sinko-dea-ink);
+  color: #fff;
+}
+
+.sinko-dea__products {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sinko-dea__card {
+  border: 1px solid var(--sinko-dea-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.sinko-dea__card strong,
+.sinko-dea__card a,
+.sinko-dea__card div {
+  overflow-wrap: anywhere;
+}
+
+.sinko-dea__card a {
+  display: inline-block;
+  color: #163a2a;
+  margin-top: 4px;
+}
+
+.sinko-dea__note {
+  margin: 6px 0 0;
+  color: var(--sinko-dea-muted);
+  font-size: 13px;
+}
+
+.sinko-dea__suggests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 0 12px 8px;
+}
+
+.sinko-dea__suggest {
+  border: 1px solid var(--sinko-dea-line) !important;
+  background: #fff !important;
+  color: var(--sinko-dea-ink) !important;
+  border-radius: 999px;
+  min-width: 0 !important;
+  padding: 6px 10px !important;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sinko-dea__contact {
+  display: inline-block;
+  margin: 4px 12px 8px;
+  color: var(--sinko-dea-ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.sinko-dea__form,
+.sinko-dea__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--sinko-dea-line);
+  background: #fff;
+}
+
+.sinko-dea__fields {
+  flex-direction: column;
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+  border-top: 0;
+  padding: 8px 10px 4px;
+}
+
+.sinko-dea__fields--compact {
+  gap: 0;
+  padding-top: 4px;
+}
+
+.sinko-dea__lead-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid var(--sinko-dea-line);
+  border-radius: 14px;
+  background: var(--sinko-dea-well);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.sinko-dea__lead-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sinko-dea__lead-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--sinko-dea-muted);
+}
+
+.sinko-dea__lead-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.sinko-dea__lead-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--sinko-dea-muted);
+}
+
+.sinko-dea__lead-field span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sinko-dea__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--sinko-dea-muted);
+}
+
+.sinko-dea__check input {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+}
+
+.sinko-dea__lead-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sinko-dea__input,
+.sinko-dea__fields input,
+.sinko-dea__lead-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--sinko-dea-line) !important;
+  border-radius: 8px;
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 13px !important;
+  color: var(--sinko-dea-ink);
+  background: #fff !important;
+}
+
+.sinko-dea__fields--compact input[type="text"],
+.sinko-dea__fields--compact input[type="tel"],
+.sinko-dea__fields--compact input[type="email"],
+.sinko-dea__fields--compact input:not([type]) {
+  padding: 7px 8px;
+  font-size: 13px !important;
+}
+
+.sinko-dea__mic {
+  flex: 0 0 auto;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 !important;
+  border: 1px solid var(--sinko-dea-line) !important;
+  border-radius: 12px;
+  background: #fff !important;
+  color: var(--sinko-dea-ink) !important;
+  cursor: pointer;
+}
+
+.sinko-dea__mic[aria-pressed="true"] {
+  background: var(--sinko-dea-ink) !important;
+  color: #fff !important;
+}
+
+.sinko-dea__mic svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  margin: 0 auto;
+}
+
+.sinko-dea__listen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 10px;
+  background: #fff;
+}
+
+.sinko-dea__listen[hidden] {
+  display: none !important;
+}
+
+.sinko-dea__listen-label {
+  flex: 1 1 auto;
+  font-size: 14px;
+}
+
+.sinko-dea__done,
+.sinko-dea__cancel,
+.sinko-dea__audio button {
+  border: 1px solid var(--sinko-dea-line) !important;
+  border-radius: 999px;
+  background: #fff !important;
+  color: var(--sinko-dea-ink) !important;
+  min-height: 32px;
+  padding: 0 10px !important;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sinko-dea__audio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sinko-dea__audio button[hidden] {
+  display: none !important;
+}
+
+.sinko-dea__send,
+.sinko-dea__fields button,
+.sinko-dea__lead-submit {
+  border: 0 !important;
+  border-radius: 12px;
+  background: var(--sinko-dea-ink) !important;
+  color: #fff !important;
+  padding: 0 14px !important;
+  min-width: 0 !important;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sinko-dea__lead-submit {
+  align-self: stretch;
+  min-height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  .sinko-dea__lead-row {
+    flex-wrap: wrap;
+  }
+  .sinko-dea__lead-field {
+    flex: 1 1 calc(50% - 6px);
+  }
+}
+
+@media (min-width: 768px) {
+  .sinko-dea__launcher,
+  .sinko-dea__panel,
+  .sinko-dea__invite {
+    right: 16px;
+  }
+}
