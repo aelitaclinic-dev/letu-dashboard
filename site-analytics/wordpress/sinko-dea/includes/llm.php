@@ -207,6 +207,9 @@ function sinko_dea_llm_remember_contacts(&$state, $text) {
     if ($email !== '' && $state['email'] === '') {
         $state['email'] = $email;
     }
+    if (preg_match('/согласие\s*:\s*да/ui', $text)) {
+        $state['crm_consent'] = true;
+    }
     if ($name !== '') {
         $state['name'] = $name;
     }
@@ -621,9 +624,27 @@ function sinko_dea_llm_consult($state, $text, $ctx) {
     if ($visible === '' && $cards) {
         $visible = 'Нашла такие позиции:';
     }
+    if (!$cards && sinko_dea_has_named_product($text)) {
+        $cards = sinko_dea_llm_catalog_cards($text, $ctx);
+        if ($cards && preg_match('/не нашла|нет в каталоге|в каталоге нет|отсутству/ui', $visible)) {
+            $lines = array();
+            foreach (array_slice($cards, 0, 2) as $card) {
+                $line = $card['name'] . ', ' . $card['price'];
+                if (!empty($card['note'])) {
+                    $line .= ', ' . $card['note'];
+                }
+                $lines[] = $line;
+            }
+            $visible = implode('. ', $lines) . '.';
+        } elseif ($cards) {
+            $visible = 'Нашла такие позиции:';
+        }
+    }
     if (!$cards && sinko_dea_profile_id() === 'maat' && sinko_dea_has_named_product($text)) {
         $label = trim($text);
-        $visible = 'Не нашла «' . $label . '» в актуальном каталоге. Напишите название иначе или выберите категорию.';
+        $visible = !empty($ctx['catalog_error'])
+            ? 'Сейчас не удалось открыть актуальный каталог. Напишите название ещё раз чуть позже.'
+            : 'Не нашла «' . $label . '» в актуальном каталоге. Напишите название иначе или выберите категорию.';
     }
     if ($visible === '') {
         $visible = 'Уточните, пожалуйста, какое средство или какой результат вам нужны.';

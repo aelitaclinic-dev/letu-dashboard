@@ -118,10 +118,59 @@ function sinko_dea_history_contacts($state) {
     return $contacts;
 }
 
+function sinko_dea_history_lock() {
+    if (!empty($GLOBALS['sinko_dea_history_memory']) || !function_exists('add_option')) {
+        return true;
+    }
+    global $wpdb;
+    if (isset($wpdb) && is_object($wpdb) && method_exists($wpdb, 'get_var')) {
+        $got = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, %d)', 'sinko_dea_history_v1', 8));
+        if ((string) $got === '1') {
+            $GLOBALS['sinko_dea_history_lock_mode'] = 'mysql';
+            return true;
+        }
+        if ($got !== null) {
+            return false;
+        }
+    }
+    $key = 'sinko_dea_history_lock';
+    for ($attempt = 0; $attempt < 80; $attempt++) {
+        $held = function_exists('get_option') ? get_option($key, null) : null;
+        if ($held !== null && (time() - (int) $held) > 20) {
+            delete_option($key);
+        }
+        if (add_option($key, (string) time(), '', false)) {
+            $GLOBALS['sinko_dea_history_lock_mode'] = 'option';
+            return true;
+        }
+        usleep(50000);
+    }
+    return false;
+}
+
+function sinko_dea_history_unlock() {
+    $mode = isset($GLOBALS['sinko_dea_history_lock_mode']) ? (string) $GLOBALS['sinko_dea_history_lock_mode'] : '';
+    unset($GLOBALS['sinko_dea_history_lock_mode']);
+    if ($mode === 'mysql') {
+        global $wpdb;
+        if (isset($wpdb) && is_object($wpdb) && method_exists($wpdb, 'get_var')) {
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', 'sinko_dea_history_v1'));
+        }
+        return;
+    }
+    if (function_exists('delete_option')) {
+        delete_option('sinko_dea_history_lock');
+    }
+}
+
 function sinko_dea_history_record_turn($session_id, $visitor_text, $bot_messages, $state = array()) {
     $session_id = preg_replace('/[^a-f0-9]/', '', strtolower((string) $session_id));
     if ($session_id === '' || !preg_match('/^[a-f0-9]{32}$/', $session_id)) {
         return array('ok' => false, 'reason' => 'session');
+    }
+    $locked = sinko_dea_history_lock();
+    if (!$locked) {
+        return array('ok' => false, 'reason' => 'lock', 'session_id' => $session_id);
     }
     $state = is_array($state) ? $state : array();
     $bot_messages = is_array($bot_messages) ? $bot_messages : array();
@@ -193,7 +242,8 @@ function sinko_dea_history_record_turn($session_id, $visitor_text, $bot_messages
     $dialog['updated_time'] = $clock['time'];
     $store['dialogs'][$session_id] = $dialog;
     $ok = sinko_dea_history_write($store);
-    return array('ok' => $ok, 'session_id' => $session_id, 'messages' => count($dialog['messages']));
+    sinko_dea_history_unlock();
+    return array('ok' => $ok, 'session_id' => $session_id, 'messages' => count($dialog['messages']), 'locked' => true);
 }
 
 function sinko_dea_history_list() {

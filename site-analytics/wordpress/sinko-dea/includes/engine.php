@@ -871,6 +871,10 @@ function sinko_dea_search($query, $sinko, $maat) {
             if ($length < 5 || in_array($word, array('волос', 'нужен', 'нужна', 'нужно', 'есть', 'объем', 'объём'), true)) {
                 continue;
             }
+            // Разговорные слова вроде «какие» и «подскажите» не должны отбрасывать товары каталога.
+            if (sinko_dea_canon_word($word) === '') {
+                continue;
+            }
             $raw[] = function_exists('mb_substr') ? mb_substr($word, 0, 5, 'UTF-8') : substr($word, 0, 5);
         }
         $keep = function ($products) use ($distinctive, $raw) {
@@ -2103,6 +2107,14 @@ function sinko_dea_turn($state, $text, $ctx) {
     if (!empty($state['awaiting']) && $state['awaiting'] === 'qualify' && $text !== '' && function_exists('sinko_dea_handle_qualify_answer')) {
         return sinko_dea_handle_qualify_answer($state, $text);
     }
+    $widget_contact = (sinko_dea_phone($text) !== '' || sinko_dea_email($text) !== '')
+        && preg_match('/согласие\s*:\s*да/ui', $text);
+    if ($widget_contact && empty($state['lead_recorded'])) {
+        $state['crm_consent'] = true;
+        if (($state['awaiting'] ?? '') !== 'price_form') {
+            $state['awaiting'] = 'contacts';
+        }
+    }
     $contact = sinko_dea_contact_turn($state, $text, $ctx);
     if (is_array($contact)) {
         return $contact;
@@ -2122,6 +2134,14 @@ function sinko_dea_turn($state, $text, $ctx) {
     if (!empty($ctx['llm']) && empty($ctx['llm_off'])) {
         $consult = sinko_dea_llm_consult($state, $text, $ctx);
         if (is_array($consult)) {
+            $consult_state = isset($consult['state']) && is_array($consult['state']) ? $consult['state'] : $state;
+            $ready = empty($consult_state['lead_recorded'])
+                && !empty($consult_state['crm_consent'])
+                && trim((string) ($consult_state['name'] ?? '')) !== ''
+                && (trim((string) ($consult_state['phone'] ?? '')) !== '' || trim((string) ($consult_state['email'] ?? '')) !== '');
+            if ($ready) {
+                return sinko_dea_submit_lead($consult_state, $ctx, ($consult_state['channel'] ?? '') === 'wholesale' || ($consult_state['awaiting'] ?? '') === 'price_form');
+            }
             return $consult;
         }
         return sinko_dea_unavailable($state, 'provider', true, null);
@@ -2265,6 +2285,20 @@ function sinko_dea_turn($state, $text, $ctx) {
 }
 
 function sinko_dea_http_json($url) {
+    if (function_exists('wp_remote_get')) {
+        $response = wp_remote_get($url, array(
+            'timeout' => 20,
+            'redirection' => 3,
+            'headers' => array(
+                'Accept' => 'application/json',
+                'User-Agent' => 'sinko-dea/1.4.1',
+                'Cookie' => 'beget=begetok',
+            ),
+        ));
+        if (!is_wp_error($response)) {
+            return array((int) wp_remote_retrieve_response_code($response), (string) wp_remote_retrieve_body($response));
+        }
+    }
     if (!function_exists('curl_init')) {
         return array(0, '');
     }
@@ -2272,7 +2306,8 @@ function sinko_dea_http_json($url) {
     curl_setopt_array($ch, array(
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 20,
-        CURLOPT_HTTPHEADER => array('Accept: application/json', 'User-Agent: sinko-dea/1.0'),
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTPHEADER => array('Accept: application/json', 'Cookie: beget=begetok', 'User-Agent: sinko-dea/1.4.1'),
     ));
     $body = curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -2298,7 +2333,45 @@ function sinko_dea_http_post_json($url, $payload) {
     return is_array($decoded) ? $decoded : array('error' => 'crm_unavailable', 'error_description' => 'Empty CRM response');
 }
 
+function sinko_dea_fetch_products_local($origin) {
+    if (!function_exists('rest_do_request') || !class_exists('WP_REST_Request') || !function_exists('home_url')) {
+        return null;
+    }
+    $wanted = strtolower((string) wp_parse_url($origin, PHP_URL_HOST));
+    $home = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
+    if ($wanted === '' || $home === '' || $wanted !== $home) {
+        return null;
+    }
+    $products = array();
+    for ($page = 1; $page <= 3; $page++) {
+        $request = new WP_REST_Request('GET', '/wc/store/v1/products');
+        $request->set_param('per_page', 100);
+        $request->set_param('page', $page);
+        $response = rest_do_request($request);
+        if (!is_object($response) || (int) $response->get_status() !== 200) {
+            return $page === 1 ? null : $products;
+        }
+        $rows = $response->get_data();
+        if (!is_array($rows) || !$rows) {
+            break;
+        }
+        foreach ($rows as $row) {
+            if (is_array($row)) {
+                $products[] = sinko_dea_normalize_product($row, $origin);
+            }
+        }
+        if (count($rows) < 100) {
+            break;
+        }
+    }
+    return $products;
+}
+
 function sinko_dea_fetch_products($origin) {
+    $local = sinko_dea_fetch_products_local($origin);
+    if (is_array($local)) {
+        return $local;
+    }
     $products = array();
     for ($page = 1; $page <= 3; $page++) {
         $url = rtrim($origin, '/') . '/wp-json/wc/store/v1/products?per_page=100&page=' . $page;
@@ -2310,7 +2383,10 @@ function sinko_dea_fetch_products($origin) {
             break;
         }
         $rows = json_decode($body, true);
-        if (!is_array($rows) || !$rows) {
+        if (!is_array($rows)) {
+            return $page === 1 ? null : $products;
+        }
+        if (!$rows) {
             break;
         }
         foreach ($rows as $row) {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SINKO Дея
  * Description: Подключает чат Деи на витрине. Цены, остатки, тексты и заказы не меняет. Профиль сайта задаётся константой SINKO_DEA_PROFILE.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: SINKO STYLING
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -17,12 +17,13 @@ require_once __DIR__ . '/includes/engine.php';
 require_once __DIR__ . '/includes/qualify.php';
 require_once __DIR__ . '/includes/history.php';
 require_once __DIR__ . '/includes/notify.php';
+require_once __DIR__ . '/includes/report.php';
 
 add_action('wp_enqueue_scripts', 'sinko_dea_enqueue');
 add_action('rest_api_init', 'sinko_dea_register_routes');
 
 function sinko_dea_enqueue() {
-    $version = '1.4.0';
+    $version = '1.4.1';
     $profile = sinko_dea_profile();
     wp_enqueue_style('sinko-dea', plugins_url('assets/widget.css', __FILE__), array(), $version);
     wp_enqueue_script('sinko-dea', plugins_url('assets/widget.js', __FILE__), array(), $version, true);
@@ -138,6 +139,21 @@ function sinko_dea_register_crm_routes() {
         'permission_callback' => $auth,
         'callback' => function () {
             return sinko_dea_notify_send_test('тест');
+        },
+    ));
+    register_rest_route('sinko-dea/v1', '/crm/daily-report', array(
+        'methods' => 'GET',
+        'permission_callback' => $auth,
+        'callback' => function () {
+            return sinko_dea_report_collect();
+        },
+    ));
+    register_rest_route('sinko-dea/v1', '/crm/daily-report', array(
+        'methods' => 'POST',
+        'permission_callback' => $auth,
+        'callback' => function ($request) {
+            $test = (string) $request->get_param('test') !== '0';
+            return sinko_dea_report_send('', array('test' => $test));
         },
     ));
 }
@@ -267,7 +283,7 @@ function sinko_dea_catalog() {
     }
     if ($profile['id'] === 'maat') {
         $products = sinko_dea_fetch_products($profile['origin']);
-        if (!is_array($products)) {
+        if (!is_array($products) || !$products) {
             return array('sinko' => array(), 'maat' => array(), 'error' => true);
         }
         $catalog = array('sinko' => $products, 'maat' => $products, 'error' => false);

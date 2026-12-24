@@ -98,11 +98,63 @@ function sinko_dea_notify_card_url($lead_id) {
 
 function sinko_dea_notify_body($site, $request_type, $lead_id, $card_url) {
     return implode("\n", array(
+        'Новая заявка Деи. Контакты клиента открываются только в защищённой карточке CRM после входа.',
         'Сайт: ' . (string) $site,
         'Тип заявки: ' . (string) $request_type,
         'Идентификатор лида: ' . (string) $lead_id,
         'Карточка CRM: ' . (string) $card_url,
     ));
+}
+
+function sinko_dea_notify_from_email() {
+    $site = function_exists('sinko_dea_source') ? sinko_dea_source() : '';
+    if ($site === '' && function_exists('home_url')) {
+        $site = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+    }
+    $site = strtolower(trim((string) $site));
+    if ($site === '') {
+        return '';
+    }
+    if (function_exists('get_option')) {
+        $admin = strtolower(trim((string) get_option('admin_email')));
+        if ($admin !== '' && substr($admin, -strlen('@' . $site)) === '@' . $site) {
+            return $admin;
+        }
+    }
+    return 'noreply@' . $site;
+}
+
+function sinko_dea_notify_mail_headers() {
+    $headers = array('Content-Type: text/plain; charset=UTF-8');
+    $from = sinko_dea_notify_from_email();
+    if ($from !== '') {
+        $headers[] = 'From: Dea <' . $from . '>';
+        $headers[] = 'Reply-To: ' . $from;
+        $headers[] = 'Sender: ' . $from;
+    }
+    $headers[] = 'X-Auto-Response-Suppress: All';
+    $headers[] = 'Auto-Submitted: auto-generated';
+    return $headers;
+}
+
+function sinko_dea_notify_phpmailer($phpmailer) {
+    if (empty($GLOBALS['sinko_dea_mail_sending']) || !is_object($phpmailer)) {
+        return;
+    }
+    $from = sinko_dea_notify_from_email();
+    if ($from === '') {
+        return;
+    }
+    $phpmailer->From = $from;
+    $phpmailer->FromName = 'Dea';
+    $phpmailer->Sender = $from;
+    $phpmailer->CharSet = 'UTF-8';
+    if (method_exists($phpmailer, 'clearReplyTos')) {
+        $phpmailer->clearReplyTos();
+    }
+    if (method_exists($phpmailer, 'addReplyTo')) {
+        $phpmailer->addReplyTo($from, 'Dea');
+    }
 }
 
 function sinko_dea_notify_mail_error() {
@@ -133,7 +185,9 @@ function sinko_dea_notify_deliver($subject, $body) {
     if (!function_exists('wp_mail')) {
         return array('sent' => false, 'error' => 'wp_mail_unavailable');
     }
-    $sent = wp_mail($to, $subject, $body, array('Content-Type: text/plain; charset=UTF-8'));
+    $GLOBALS['sinko_dea_mail_sending'] = true;
+    $sent = wp_mail($to, $subject, $body, sinko_dea_notify_mail_headers());
+    $GLOBALS['sinko_dea_mail_sending'] = false;
     return array('sent' => (bool) $sent, 'error' => $sent ? '' : sinko_dea_notify_mail_error());
 }
 
@@ -188,6 +242,7 @@ function sinko_dea_notify_new_lead($lead_id, $request_type = '', $args = array()
         'request_type' => $request_type,
         'subject' => $subject,
         'to' => sinko_dea_notify_mailbox(),
+        'from' => sinko_dea_notify_from_email(),
         'ok' => !empty($delivery['sent']),
         'error' => isset($delivery['error']) ? (string) $delivery['error'] : '',
         'test' => $test,
@@ -248,6 +303,17 @@ function sinko_dea_feedback_field($data, $keys) {
     }
     foreach ($data as $value) {
         if (is_array($value)) {
+            if (in_array('names', $keys, true) || in_array('name', $keys, true)) {
+                $parts = array();
+                foreach (array('first_name', 'last_name', 'middle_name') as $part) {
+                    if (!empty($value[$part]) && !is_array($value[$part])) {
+                        $parts[] = trim((string) $value[$part]);
+                    }
+                }
+                if ($parts) {
+                    return trim(implode(' ', $parts));
+                }
+            }
             $found = sinko_dea_feedback_field($value, $keys);
             if ($found !== '') {
                 return $found;
@@ -312,7 +378,7 @@ function sinko_dea_fluent_feedback_submission($submission_id, $form_data, $form)
         $form_id = (int) $form;
     }
     $site = function_exists('home_url') ? wp_parse_url(home_url(), PHP_URL_HOST) : '';
-    if ($form_id === 3 && $site === 'maat-impera.ru') {
+    if ($site === 'maat-impera.ru' && ($form_id === 3 || $form_id === 2)) {
         return;
     }
     if (!is_array($form_data)) {
@@ -320,8 +386,8 @@ function sinko_dea_fluent_feedback_submission($submission_id, $form_data, $form)
     }
     sinko_dea_ingest_feedback_lead(array(
         'submission_id' => 'fluentform:' . $form_id . ':' . preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $submission_id),
-        'name' => sinko_dea_feedback_field($form_data, array('names', 'name', 'input_text', 'input_text_1', 'your-name')),
-        'phone' => sinko_dea_feedback_field($form_data, array('phone', 'input_text', 'tel', 'your-phone')),
+        'name' => sinko_dea_feedback_field($form_data, array('names', 'name', 'input_text_1', 'your-name', 'first_name')),
+        'phone' => sinko_dea_feedback_field($form_data, array('phone', 'tel', 'your-phone', 'input_text')),
         'email' => sinko_dea_feedback_field($form_data, array('email', 'your-email')),
         'message' => sinko_dea_feedback_field($form_data, array('message', 'description', 'input_text_2', 'your-message')),
         'site' => $site !== '' ? $site : (function_exists('sinko_dea_source') ? sinko_dea_source() : ''),
@@ -338,14 +404,18 @@ function sinko_dea_wpforms_feedback_submission($fields, $entry, $form_data, $ent
             }
             $type = isset($field['type']) ? (string) $field['type'] : '';
             $value = isset($field['value']) ? $field['value'] : '';
+            $label = isset($field['name']) ? (string) $field['name'] : (isset($field['label']) ? (string) $field['label'] : '');
+            $label_norm = function_exists('mb_strtolower') ? mb_strtolower($label, 'UTF-8') : strtolower($label);
             if ($type === 'name' && $value !== '') {
                 $flat['name'] = is_array($value) ? trim(implode(' ', $value)) : (string) $value;
             } elseif ($type === 'email' && $value !== '') {
                 $flat['email'] = (string) $value;
-            } elseif (($type === 'phone' || $type === 'tel') && $value !== '') {
-                $flat['phone'] = (string) $value;
-            } elseif (($type === 'textarea' || $type === 'text') && empty($flat['message']) && $value !== '') {
+            } elseif (($type === 'phone' || $type === 'tel' || strpos($label_norm, 'телефон') !== false || strpos($label_norm, 'phone') !== false) && $value !== '') {
+                $flat['phone'] = is_array($value) ? trim(implode(' ', $value)) : (string) $value;
+            } elseif (($type === 'textarea' || $type === 'text') && empty($flat['message']) && $value !== '' && empty($flat['phone'])) {
                 $flat['message'] = (string) $value;
+            } elseif (($type === 'textarea' || $type === 'text') && empty($flat['name']) && $value !== '' && strpos($label_norm, 'имя') !== false) {
+                $flat['name'] = (string) $value;
             }
         }
     }
@@ -424,9 +494,35 @@ function sinko_dea_notify_admin_page() {
 
 if (defined('ABSPATH')) {
     add_action('wp_mail_failed', 'sinko_dea_notify_capture_mail_error');
+    add_action('phpmailer_init', 'sinko_dea_notify_phpmailer');
     add_action('fluentform/submission_inserted', 'sinko_dea_fluent_feedback_submission', 30, 3);
     add_action('fluentform_submission_inserted', 'sinko_dea_fluent_feedback_submission', 30, 3);
     add_action('wpforms_process_complete', 'sinko_dea_wpforms_feedback_submission', 20, 4);
     add_action('elementor_pro/forms/new_record', 'sinko_dea_elementor_feedback_submission', 20, 2);
+    add_action('admin_post_nopriv_sinko_footer_capture', 'sinko_dea_footer_feedback_submission', 1);
+    add_action('admin_post_sinko_footer_capture', 'sinko_dea_footer_feedback_submission', 1);
     add_action('admin_menu', 'sinko_dea_notify_admin_menu', 21);
+}
+
+function sinko_dea_footer_feedback_submission() {
+    if (!isset($_POST['sinko_footer_capture_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['sinko_footer_capture_nonce'])), 'sinko_footer_capture')) {
+        return;
+    }
+    $first = isset($_POST['sinko_first_name']) ? trim((string) wp_unslash($_POST['sinko_first_name'])) : '';
+    $last = isset($_POST['sinko_last_name']) ? trim((string) wp_unslash($_POST['sinko_last_name'])) : '';
+    $phone = isset($_POST['sinko_phone']) ? trim((string) wp_unslash($_POST['sinko_phone'])) : '';
+    $email = isset($_POST['sinko_email']) ? trim((string) wp_unslash($_POST['sinko_email'])) : '';
+    $name = trim($last . ' ' . $first);
+    if ($name === '' || ($phone === '' && $email === '')) {
+        return;
+    }
+    sinko_dea_ingest_feedback_lead(array(
+        'submission_id' => 'sinko-footer:' . substr(md5(strtolower($email) . '|' . $phone), 0, 16),
+        'name' => $name,
+        'phone' => $phone,
+        'email' => $email,
+        'message' => 'Заявка из формы подвала',
+        'site' => 'sinkostyling.ru',
+        'source_channel' => 'форма обратной связи',
+    ));
 }
