@@ -217,7 +217,9 @@ function sinko_dea_report_send($date = '', $args = array()) {
     $report['ok'] = !empty($delivery['sent']);
     $report['error'] = isset($delivery['error']) ? (string) $delivery['error'] : '';
     $report['test'] = !empty($args['test']);
-    sinko_dea_report_write($report);
+    if (empty($args['test']) || !sinko_dea_report_already_sent($date)) {
+        sinko_dea_report_write($report);
+    }
     if (function_exists('sinko_dea_notify_log_append')) {
         sinko_dea_notify_log_append(array(
             'at' => gmdate('c'),

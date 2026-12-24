@@ -183,6 +183,11 @@ dea_assert($next_msk->format('H:i') === '09:00', 'daily report is scheduled for 
 $sent = sinko_dea_report_send($today, array('force' => true));
 dea_assert(!empty($sent['ok']) && $sent['subject'] === 'DEA_DAILY_REPORT', 'daily report can be handed to mail without personal data');
 dea_assert(strpos(sinko_dea_report_body($sent), 'maria@example.com') === false, 'daily report body has no client email');
+$test_report = sinko_dea_report_send($today, array('test' => true));
+dea_assert(!empty($test_report['ok']) && $test_report['subject'] === 'DEA_DAILY_REPORT_TEST', 'test daily report can be handed to mail');
+dea_assert(sinko_dea_report_already_sent($today), 'test daily report does not clear the production send marker');
+$again = sinko_dea_report_send($today);
+dea_assert(!empty($again['skipped']), 'daily report is not sent again after a test report');
 
 echo "Passed: $passed\nFailed: $failed\n";
 exit($failed === 0 ? 0 : 1);
