@@ -276,10 +276,12 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   }
 }
 
-/* Brazilian Keratin — dark type on the open white left zone */
+/* Brazilian Keratin + Color dyes — dark type on the open white left zone */
 @media screen and (min-width: 768px) {
   .hero-slide--keratin .hero-shade--keratin,
-  .hero-slide--keratin .hero-shade {
+  .hero-slide--keratin .hero-shade,
+  .hero-slide--color .hero-shade--color,
+  .hero-slide--color .hero-shade {
     background: none;
   }
   .hero-grid--keratin.wrap {
@@ -1231,4 +1233,49 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   }
   .grid { grid-template-columns: 1fr 1fr; }
   .hero-products { max-width: 280px; }
+}
+
+
+/* Color dyes slide reuses keratin dark-type spacing */
+@media screen and (min-width: 768px) {
+  .hero-grid--color.wrap { width:100%; max-width:none; margin:0; padding-left:60px; padding-right:60px; box-sizing:border-box; }
+  .hero-grid--color { grid-template-columns:minmax(0, min(44%, 620px)); align-items:center; padding-top:40px; padding-bottom:56px; }
+  .hero-copy--color { display:flex; flex-direction:column; align-items:flex-start; row-gap:24px; max-width:34rem; }
+  .hero-slide--color .kicker { margin:0; font-family:Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:600; font-size:16px; line-height:1.2; letter-spacing:0.04em; text-transform:uppercase; color:#161616; }
+  .hero-slide--color .hero-title { font-family:Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:700; font-size:56px; line-height:1.1; letter-spacing:0; color:#161616; white-space:normal; }
+  .hero-slide--color .hero-subtitle { display:block; max-width:24em; font-family:Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:500; font-size:16px; line-height:1.35; color:#3a3a3a; }
+  .hero-slide--color .hero-description { display:none; }
+}
+@media screen and (min-width: 768px) and (max-width: 1919px) {
+  .hero-grid--color.wrap { padding-left:40px; padding-right:40px; }
+  .hero-slide--color .hero-title { font-size:46px; }
+  .hero-copy--color { row-gap:20px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1279px) {
+  .hero-grid--color.wrap { padding-left:20px; padding-right:20px; }
+  .hero-slide--color .hero-title { font-size:36px; }
+  .hero-slide--color .kicker { font-size:14px; }
+}
+@media screen and (max-width: 767px) {
+  .hero-slide--color .hero-shade--color,
+  .hero-slide--color .hero-shade {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.3) 42%, rgba(255,255,255,0) 62%);
+  }
+  .hero-slide--color .hero-photo { object-position: 78% center; }
+  .hero-slide--color .hero-grid--color.wrap { width:100%; max-width:none; margin:0; padding:0; box-sizing:border-box; }
+  .hero-slide--color .hero-grid--color { display:block; height:100%; padding:0; }
+  .hero-slide--color .hero-copy--color {
+    position:absolute; left:20px; right:20px; top:18px; display:flex; flex-direction:column; align-items:flex-start; row-gap:10px; z-index:2;
+  }
+  .hero-slide--color .kicker,
+  .hero-slide--color .hero-description { display:none; }
+  .hero-slide--color .hero-title--mobile {
+    display:block; font-family:Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:700;
+    font-size:clamp(24px, 7vw, 30px); line-height:1.12; color:#161616;
+  }
+  .hero-slide--color .hero-subtitle {
+    display:block; max-width:18em; font-family:Montserrat, Manrope, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:500;
+    font-size:clamp(14px, 4vw, 17px); line-height:1.35; color:#3a3a3a;
+  }
+  .hero-slide--color .hero-cta { margin-top:2px; padding:10px 14px; font-size:13px; background:#161616; color:#fff; }
 }
